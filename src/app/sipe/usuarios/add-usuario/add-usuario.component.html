@@ -1,0 +1,308 @@
+ 
+      
+
+        <!-- Page Header (comentado)
+        <div class="page-header">
+            <div class="row">
+                <div class="col-sm-12">
+                    <ul class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="#">Usuarios </a></li>
+                        <li class="breadcrumb-item"><i class="feather icon-chevron-right"></i></li>
+                        <li class="breadcrumb-item active">Añadir usuario</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        -->
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="card">
+                    <div class="card-body">
+                        <form>
+                            <div class="row">
+                                <div class="col-12">
+                                    <div class="form-heading">
+                                        <h4>Datos del trabajador</h4>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-6 col-xl-4">
+                                    <div class="form-group local-forms">
+                                        <label>Nombre(s) <span class="login-danger">*</span></label>
+                                        <input class="form-control" [(ngModel)]="nombre" name="nombre" type="text"
+                                            required>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-6 col-xl-4">
+                                    <div class="form-group local-forms">
+                                        <label>Apellido paterno <span class="login-danger">*</span></label>
+                                        <input class="form-control" [(ngModel)]="ap_pa" name="ap_pa" type="text"
+                                            required>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-6 col-xl-4">
+                                    <div class="form-group local-forms">
+                                        <label>Apellido materno <span class="login-danger">*</span></label>
+                                        <input class="form-control" [(ngModel)]="ap_ma" name="ap_ma" type="text"
+                                            required>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-6 col-xl-6">
+                                    <div class="form-group local-forms">
+                                        <label>Fecha nacimiento <span class="login-danger">*</span></label>
+                                        <input class="form-control datetimepicker" [(ngModel)]="fecha_nacimiento"
+                                            name="fecha_nacimiento" type="text" matInput [matDatepicker]="picker">
+                                        <mat-datepicker #picker></mat-datepicker>
+                                        <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-6 col-xl-6">
+                                    <div class="form-group select-gender">
+                                        <label class="gen-label">Género <span class="login-danger">*</span></label>
+                                        <div class="form-check-inline">
+                                            <label class="form-check-label">
+                                                <input type="radio" name="gender" value="1" [(ngModel)]="genero"
+                                                    class="form-check-input">Masculino
+                                            </label>
+                                        </div>
+                                        <div class="form-check-inline">
+                                            <label class="form-check-label">
+                                                <input type="radio" name="gender" value="2" [(ngModel)]="genero"
+                                                    class="form-check-input">Femenino
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-md-6">
+                                    <div class="form-group local-forms">
+                                        <label>Estado civil <span class="login-danger">*</span></label>
+                                        <mat-select [(ngModel)]="estado_civil" [ngModelOptions]="{standalone: true}"
+                                            class="form-control select" placeholder="Seleccionar estado civil">
+                                            <mat-option *ngFor="let data of civil_select" [value]="data.value">
+                                                {{data.value}}
+                                            </mat-option>
+                                        </mat-select>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-sm-6">
+                                    <div class="form-group local-forms">
+                                        <label>Dirección <span class="login-danger">*</span></label>
+                                        <textarea class="form-control" [(ngModel)]="direccion" name="direccion" rows="3"
+                                            cols="30"></textarea>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="form-heading text-center pb-3">
+                                        <h5>Contacto de emergencia</h5>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-6 col-xl-4">
+                                    <div class="form-group local-forms">
+                                        <label>Nombre(s) <span class="login-danger">*</span></label>
+                                        <input class="form-control" [(ngModel)]="nombre_emergencia"
+                                            name="nombre_emergencia" type="text">
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-6 col-xl-4">
+                                    <div class="form-group local-forms">
+                                        <label>Apellido paterno <span class="login-danger">*</span></label>
+                                        <input class="form-control" [(ngModel)]="ap_pa_emergencia"
+                                            name="ap_pa_emergencia" type="text">
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-6 col-xl-4">
+                                    <div class="form-group local-forms">
+                                        <label>Apellido materno <span class="login-danger">*</span></label>
+                                        <input class="form-control" [(ngModel)]="ap_ma_emergencia"
+                                            name="ap_ma_emergencia" type="text">
+                                    </div>
+                                </div>
+                                <div class="col-6 col-md-6 col-xl-6">
+                                    <div class="form-group local-forms">
+                                        <label>Parentesco <span class="login-danger">*</span></label>
+                                        <input class="form-control" [(ngModel)]="parentesco" name="parentesco"
+                                            type="text">
+                                    </div>
+                                </div>
+                                <div class="col-6 col-md-6 col-xl-6">
+                                    <div class="form-group local-forms">
+                                        <label>Número (tel/cel) <span class="login-danger">*</span></label>
+                                        <input class="form-control" [(ngModel)]="num_emergencia" name="num_emergencia"
+                                            type="text">
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="form-heading">
+                                        <h4>Datos laborales</h4>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-6 col-xl-4">
+                                    <div class="form-group local-forms">
+                                        <label>Puesto <span class="login-danger">*</span></label>
+                                        <input class="form-control" [(ngModel)]="puesto" name="puesto" type="text">
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-6 col-xl-4">
+                                    <div class="form-group local-forms">
+                                        <label>Departamento / Área <span class="login-danger">*</span></label>
+                                        <mat-select [(ngModel)]="departamento" [ngModelOptions]="{standalone: true}"
+                                            class="form-control select" placeholder="Selecciona una área">
+                                            <mat-option *ngFor="let data of areas" [value]="data">
+                                                {{data}}
+                                            </mat-option>
+                                        </mat-select>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-6 col-xl-4">
+                                    <div class="form-group local-forms">
+                                        <label>Empresa <span class="login-danger">*</span></label>
+                                        <mat-select [(ngModel)]="id_empresa" [ngModelOptions]="{standalone: true}"
+                                            class="form-control select" placeholder="Selecciona una empresa">
+                                            <mat-option *ngFor="let data of empresas" [value]="data.id_empresa">
+                                                {{data.nombre_empresa}}
+                                            </mat-option>
+                                        </mat-select>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-md-6">
+                                    <div class="form-group local-forms">
+                                        <label>Tipo de contrato <span class="login-danger">*</span></label>
+                                        <mat-select [(ngModel)]="tipo_contratacion"
+                                            [ngModelOptions]="{standalone: true}" class="form-control select"
+                                            placeholder="Selecciona el tipo de contrato">
+                                            <mat-option *ngFor="let data of tipo_trabajo_select" [value]="data.value">
+                                                {{data.value}}
+                                            </mat-option>
+                                        </mat-select>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-md-6 ">
+                                    <div class="form-group local-forms">
+                                        <label>Fecha ingreso <span class="login-danger">*</span></label>
+                                        <input class="form-control datetimepicker" [(ngModel)]="fecha_ingreso"
+                                            name="fecha_ingreso" type="text" matInput [matDatepicker]="picker2">
+                                        <mat-datepicker #picker2></mat-datepicker>
+                                        <mat-datepicker-toggle matIconSuffix [for]="picker2"></mat-datepicker-toggle>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group local-forms">
+                                        <label>Días de Vacaciones <span class="star-red">*</span></label>
+                                        <input type="number" class="form-control" [(ngModel)]="dias_vacaciones"
+                                            name="dias_vacaciones" placeholder="No. Días" min='0'>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group local-forms">
+                                        <label>Incremento Anual <span class="star-red">*</span></label>
+                                        <input type="number" class="form-control" [(ngModel)]="incremento_dias"
+                                            name="incremento_dias" placeholder="No. Días" min='0'>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="form-heading">
+                                        <h4>Datos de usuario</h4>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-6 col-xl-6">
+                                    <div class="form-group local-forms">
+                                        <label>Correo electrónico <span class="login-danger">*</span></label>
+                                        <input class="form-control" [(ngModel)]="email" name="email" type="email">
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-6 col-xl-6">
+                                    <div class="form-group local-forms">
+                                        <label>Número (Whatsapp) <span class="login-danger">*</span></label>
+                                        <input class="form-control" [(ngModel)]="numero_cel" name="numero_cel"
+                                            type="text">
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-6 col-xl-6">
+                                    <div class="form-group local-forms">
+                                        <label>Contraseña <span class="login-danger">*</span></label>
+                                        <input class="form-control" [(ngModel)]="contrasenia" name="contrasenia"
+                                            type="password">
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-6 col-xl-6">
+                                    <div class="form-group local-forms">
+                                        <label>Confirmar contraseña <span class="login-danger">*</span></label>
+                                        <input class="form-control" [(ngModel)]="conf_contra" name="conf_contra"
+                                            type="password">
+                                    </div>
+                                </div>
+                                <div class="col-6 col-md-6 ">
+                                    <div class="form-group local-forms">
+                                        <label>Rol <span class="login-danger">*</span></label>
+                                        <mat-select [(ngModel)]="selectedValue" [ngModelOptions]="{standalone: true}"
+                                            class="form-control select" placeholder="Selecciona un rol">
+                                            <mat-option *ngFor="let data of roles" [value]="data.id">
+                                                {{data.name}}
+                                            </mat-option>
+                                        </mat-select>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-6 col-xl-6">
+                                    <div class="form-group local-top-form">
+                                        <label class="local-top">Foto <span class="login-danger">*</span></label>
+                                        <div class="settings-btn upload-files-avator">
+                                            <input type="file" accept="image/*" [(ngModel)]="imagen" name="imagen"
+                                                id="file" (change)="loadFile($event)" class="hide-input">
+                                            <label for="file" class="upload">Subir archivo</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-12 col-xl-12 mb-5 text-center" *ngIf="imagen">
+                                    <img [src]="imagen_prev" width="250" alt="" srcset="">
+                                </div>
+                                <div class="col-12 col-md-12 col-xl-12">
+
+                                    <div class="form-group row" *ngIf="valid_form">
+                                        <div class="col-md-10">
+                                            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                                                <strong>ERROR!</strong> es necesario los siguientes campos (Nombre,
+                                                email, Contraseña, foto)
+                                                <button type="button" (click)="disabled();" class="btn-close"
+                                                    data-bs-dismiss="alert" aria-label="Close">
+                                                    <span aria-hidden="true"> </span>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-group row" *ngIf="valid_form_success">
+                                        <div class="col-md-10">
+                                            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                                                <strong>EXITO!</strong> El usuario se creó correctamente!
+                                                <button type="button" (click)="disabled();" class="btn-close"
+                                                    data-bs-dismiss="alert" aria-label="Close">
+                                                    <span aria-hidden="true"> </span>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-group row" *ngIf="text_validation">
+                                        <div class="col-md-10">
+                                            <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                                                <strong>!</strong> {{ text_validation }}.
+                                                <button type="button" (click)="disabled();" class="btn-close"
+                                                    data-bs-dismiss="alert" aria-label="Close">
+                                                    <span aria-hidden="true"> </span>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="doctor-submit text-end">
+                                        <button type="submit" (click)="save()"
+                                            class="btn btn-primary submit-form me-2">Registrar</button>
+                                        <!-- <button type="submit" class="btn btn-primary cancel-form">Cancel</button> -->
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    <!-- </div>
+</div> -->

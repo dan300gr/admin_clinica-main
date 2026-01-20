@@ -1,0 +1,103 @@
+<!-- <div class="page-wrapper"> -->
+      
+        <!-- Page Header -->
+        <!-- <div class="page-header">
+            <div class="row">
+                <div class="col-sm-12">
+                    <ul class="breadcrumb">
+                        <li class="breadcrumb-item"><a [routerLink]="[ '../../comunicados/list-comunicado/']">Comunicados</a></li>
+                        <li class="breadcrumb-item"><i class="feather icon-chevron-right"></i></li>
+                        <li class="breadcrumb-item active">Editar comunicados</li>
+                    </ul>
+                </div>
+            </div>
+        </div> -->
+        <!-- /Page Header -->
+        <div class="row">
+            <div class="card mt-4">
+                <div class="card-body">
+                    <form>
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="form-heading">
+                                    <h4>Editar Comunicado</h4>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-6 col-xl-6">
+                                <div class="form-group local-forms">
+                                    <label>Fecha Inicial<span class="login-danger">*</span></label>
+                                    <input class="form-control datetimepicker" [(ngModel)]="fecha_inicial"
+                                        name="fecha_inicial" type="text" matInput [matDatepicker]="picker">
+                                    <mat-datepicker #picker></mat-datepicker>
+                                    <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-6 col-xl-6">
+                                <div class="form-group local-forms">
+                                    <label>Fecha Final <span class="login-danger">*</span></label>
+                                    <input class="form-control datetimepicker" [(ngModel)]="fecha_final"
+                                        name="fecha_final" type="text" matInput [matDatepicker]="picker2">
+                                    <mat-datepicker #picker2></mat-datepicker>
+                                    <mat-datepicker-toggle matIconSuffix [for]="picker2"></mat-datepicker-toggle>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-6 col-xl-6">
+                                <div class="form-group local-forms">
+                                    <label>Tipo de comunicado<span class="login-danger">*</span></label>
+                                    <mat-select [(ngModel)]="tipo_comunicado" [ngModelOptions]="{standalone: true}"
+                                        class="form-control select" placeholder="Selecciona el tipo de comunicado">
+                                        <mat-option *ngFor="let data of tipo_comunicado_select" [value]="data.value">
+                                            {{data.nombre}}
+                                        </mat-option>
+                                    </mat-select>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-6 col-xl-6">
+                                <div class="form-group local-top-form">
+                                    <label class="local-top">Foto <span class="login-danger">*</span></label>
+                                    <div class="settings-btn upload-files-avator">
+                                        <input type="file" accept="image/*" [(ngModel)]="imagen" name="imagen" id="file"
+                                            (change)="loadFile($event)" class="hide-input">
+                                        <label for="file" class="upload">Subir archivo</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-12 col-xl-12 mb-5 text-center" *ngIf="imagen_prev">
+                                <img [src]="imagen_prev" width="500" alt="" srcset="">
+                            </div>
+                        </div>
+                        <div class="form-group row" *ngIf="text_validation">
+                            <div class="col-md-10">
+                                <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                                    <strong>!</strong> {{ text_validation }}.
+                                    <button type="button" (click)="disabled();" class="btn-close"
+                                        data-bs-dismiss="alert" aria-label="Close">
+                                        <span aria-hidden="true"> </span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group row" *ngIf="text_validation_success">
+                            <div class="col-md-10">
+                                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                                    <strong>EXITO!</strong> {{ text_validation_success }}
+                                    <button type="button" (click)="disabled();" class="btn-close"
+                                        data-bs-dismiss="alert" aria-label="Close">
+                                        <span aria-hidden="true"> </span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="doctor-submit text-end">
+                                <button type="submit" class="btn btn-primary submit-form me-2"
+                                    (click)="save()">Editar</button>
+                                <!-- <button type="submit" class="btn btn-primary cancel-form">Cancel</button> -->
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    <!-- </div> -->
+<!-- </div> -->

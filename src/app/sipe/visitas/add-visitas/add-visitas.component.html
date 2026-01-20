@@ -1,0 +1,155 @@
+<div class="col-sm-12">
+    <div class="card">
+        <div class="card-body">
+            <form>
+                <div class="row">
+                    <div class="col-8 col-md-6 col-xl-8">
+                        <div class="form-heading">
+                            <h4>Datos de la visita</h4>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-3 col-xl-2">
+                        <div class="form-group local-forms">
+                            <label>Fecha de visita <span class="login-danger">*</span></label>
+                            <input class="form-control datetimepicker" [(ngModel)]="fecha_visita" name="fecha_visita"
+                                type="text" matInput [matDatepicker]="picker">
+                            <mat-datepicker #picker></mat-datepicker>
+                            <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3 col-xl-2">
+                        <div class="form-group local-forms">
+                            <label>Hora Visita <span class="login-danger">*</span></label>
+                            <input class="form-control" [(ngModel)]="hora_visita" name="hora_visita" type="time"
+                                [min]="minDate" (change)="validarHora()" required>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6 col-xl-6">
+                        <div class="form-group local-forms">
+                            <label>Nombre visita<span class="login-danger">*</span></label>
+                            <input class="form-control" [(ngModel)]="nombre_visita" name="nombre_visita" type="text"
+                                required>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6 col-xl-6">
+                        <div class="form-group local-forms">
+                            <label>Motivo<span class="login-danger">*</span></label>
+                            <input class="form-control" [(ngModel)]="motivo" name="motivo" type="text" required>
+                        </div>
+                    </div>
+
+
+                    <div class="col-12 col-md-3 col-xl-3">
+                        <div class="form-group select-gender">
+                            <label class="gen-label">Estacionamiento <span class="login-danger">*</span></label>
+                            <div class="form-check-inline">
+                                <label class="form-check-label">
+                                    <input type="radio" name="estacionamiento" value="1" [(ngModel)]="estacionamiento"
+                                        class="form-check-input">Si
+                                </label>
+                            </div>
+                            <div class="form-check-inline">
+                                <label class="form-check-label">
+                                    <input type="radio" name="estacionamiento" value="2" [(ngModel)]="estacionamiento"
+                                        class="form-check-input">No
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-3 col-xl-3">
+                        <div class="form-group local-forms" *ngIf="estacionamiento == '1'">
+                            <label>Lugares <span class="login-danger">*</span></label>
+                            <input class="form-control" [(ngModel)]="cantidad" name="cantidad" type="number" required
+                                min="1">
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-6">
+                        <div class="form-group local-forms">
+                            <label>Proveedor <span class="login-danger">*</span></label>
+                            <mat-select [(ngModel)]="id_proveedor" [ngModelOptions]="{standalone: true}"
+                                class="form-control select" placeholder="Seleccionar proveedor">
+                                <mat-option *ngFor="let data of proveedores" [value]="data.id_proveedor">
+                                    {{data.giro_proveedor}}
+                                </mat-option>
+                            </mat-select>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-12 col-xl-12">
+                        <div class="form-group local-forms">
+                            <label>Descripción de la visita <span class="login-danger">*</span></label>
+                            <input class="form-control" [(ngModel)]="descripcion" name="descripcion" type="text"
+                                required>
+                        </div>
+                    </div>
+
+
+                    <div class="col-12 col-md-12 col-xl-12">
+                        <div class="form-check form-switch">
+                            <label>¿Requiere sala? <span class="login-danger">*</span></label>
+
+                            <input type="checkbox" id="" class="form-check-input" [(ngModel)]="solicito_sala"
+                                name="solicito_sala">
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-12 col-xl-12">
+                        <div class="form-group row" *ngIf="valid_form">
+                            <div class="col-md-10">
+                                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                                    <strong>ERROR!</strong> es necesario completar todos los campos
+                                    <button type="button" (click)="disabled();" class="btn-close"
+                                        data-bs-dismiss="alert" aria-label="Close">
+                                        <span aria-hidden="true"> </span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group row" *ngIf="valid_form_success">
+                            <div class="col-md-10">
+                                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                                    <strong>EXITO!</strong> La visita se creó correctamente!
+                                    <button type="button" (click)="disabled();" class="btn-close"
+                                        data-bs-dismiss="alert" aria-label="Close">
+                                        <span aria-hidden="true"> </span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group row" *ngIf="text_validation">
+                            <div class="col-md-10">
+                                <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                                    <strong>!</strong> {{ text_validation }}.
+                                    <button type="button" (click)="disabled();" class="btn-close"
+                                        data-bs-dismiss="alert" aria-label="Close">
+                                        <span aria-hidden="true"> </span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12" *ngIf="!solicito_sala">
+                        <div class="doctor-submit text-end">
+                            <button type="submit" (click)="save()"
+                                class="btn btn-primary submit-form me-2">Registrar</button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <app-add-sala *ngIf="solicito_sala" [es_hijo]="true" [datos_reporte_sala]="datos_reporte_sala"></app-add-sala>
+
+        <div class="card">
+            <form>
+                <div class="row">
+                    <div class="col-12" *ngIf="solicito_sala">
+                        <div class="doctor-submit text-end">
+                            <button type="submit" (click)="save()" class="btn btn-primary submit-form me-2">Agendar
+                                visita</button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+    <app-list-visitas></app-list-visitas>
+</div>

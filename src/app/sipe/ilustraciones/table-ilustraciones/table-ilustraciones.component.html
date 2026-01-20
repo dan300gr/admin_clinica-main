@@ -1,0 +1,599 @@
+<div class="row">
+    <div class="col-sm-12">
+
+        <div class="card card-table show-entire">
+            <div class="card-body">
+                <div class="tab-content-set mt-4 ms-4 me-4"
+                    *ngIf="es_directivo || hasPermiso.hasPermiso(['listado_diseño'], user)">
+                    <ul class="nav">
+                        <li>
+                            <a data-bs-toggle="tab" *ngIf="hasPermiso.hasPermiso(['listado_diseño'], user)"
+                                (click)="statustable(3)"><span class="set-about-icon me-2"><img
+                                        src="assets/img/icons/menu-icon-03.svg" alt=""></span>Reportes</a>
+                        </li>
+                        <li>
+                            <a *ngIf="es_directivo" data-bs-toggle="tab" (click)="statustable(2)"><span
+                                    class="set-about-icon me-2"><img src="assets/img/icons/menu-icon-03.svg"
+                                        alt=""></span>Reportes del Área</a>
+                        </li>
+                        <li>
+                            <a class="active" data-bs-toggle="tab" (click)="statustable(1)"><span
+                                    class="set-about-icon me-2"><img src="assets/img/icons/menu-icon-02.svg"
+                                        alt=""></span>
+                                Mis Reportes </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="form-group row" *ngIf="valid_success">
+                    <div class="col-md-10">
+                        <div class="alert alert-success alert-dismissible fade show" role="alert">
+                            <strong>ÉXITO!</strong> {{ valid_success }}
+                            <button type="button" (click)="disabled();" class="btn-close" data-bs-dismiss="alert"
+                                aria-label="Close">
+                                <span aria-hidden="true"> </span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group row" *ngIf="valid">
+                    <div class="col-md-10">
+                        <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                            <strong>!</strong> {{ valid }}.
+                            <button type="button" (click)="disabled();" class="btn-close" data-bs-dismiss="alert"
+                                aria-label="Close">
+                                <span aria-hidden="true"> </span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Table Header -->
+                <div class="page-table-header mb-2">
+                    <div class="row align-items-center">
+                        <div class="table-responsive">
+                            <p-table #dt [value]="showdatetable" [(first)]="pageSize" responsiveLayout="stack"
+                                [totalRecords]="showdatetable.length" dataKey="id_rol_reporte" [paginator]="true"
+                                [rows]="rows"
+                                [globalFilterFields]="['id_rol_reporte','nombre_disenio','nameuser','tipo_archivo','fecha_final','status_report']">
+                                <ng-template pTemplate="caption">
+                                    <div class="flex justify-between">
+                                        <p-button label="Limpiar" (click)="dt.reset()"></p-button>
+                                        <!-- <p-button (click)="dt.clear()"><img src="assets/img/icons/re-fresh.svg"
+                                                alt=""></p-button> -->
+                                        <input #globalFilter pInputText type="text"
+                                            (input)="dt.filterGlobal(globalFilter.value, 'contains')">
+                                        <p-button (click)="actualizartabla();  dt.reset();"><img
+                                                src="assets/img/icons/re-fresh.svg" alt=""></p-button>
+                                    </div>
+                                    <div style="display:flex; justify-content: space-between; align-items:center;">
+                                        <div class="col-auto text-end float-end ms-auto download-grp">
+
+                                            <a (click)="exportPDF(dt)" class=" me-2"><img
+                                                    src="assets/img/icons/pdf-icon-01.svg" alt=""></a>
+                                            <a (click)="exportCSV(dt)" class=" me-2"><img
+                                                    src="assets/img/icons/pdf-icon-03.svg" alt=""></a>
+                                            <a (click)="exportExcel(dt)"><img src="assets/img/icons/pdf-icon-04.svg"
+                                                    alt=""></a>
+                                        </div>
+                                    </div>
+                                </ng-template>
+
+                                <ng-template pTemplate="header">
+                                    <tr>
+                                        <th pSortableColumn="id_rol_reporte">
+                                            Id
+                                            <p-sortIcon field="id_rol_reporte"></p-sortIcon>
+                                            <span (click)="showFilter = !showFilter"> 🔍</span>
+                                            <input *ngIf="showFilter" #nameFilter pInputText type="text"
+                                                (click)="$event.stopPropagation()"
+                                                (input)="dt.filter(nameFilter.value, 'id_rol_reporte', 'contains')"
+                                                placeholder="Filtrar">
+                                        </th>
+                                        <th pSortableColumn="nombre_disenio">
+                                            Titulo
+                                            <p-sortIcon field="nombre_disenio"></p-sortIcon>
+                                            <span (click)="showFilter = !showFilter"> 🔍</span>
+                                            <input *ngIf="showFilter" #nameFilter pInputText type="text"
+                                                (click)="$event.stopPropagation()"
+                                                (input)="dt.filter(nameFilter.value, 'nombre_disenio', 'contains')"
+                                                placeholder="Filtrar">
+                                        </th>
+                                        <th pSortableColumn="nameuser">Responsable <p-sortIcon
+                                                field="nameuser"></p-sortIcon>
+                                            <span (click)="showFilter = !showFilter"> 🔍</span>
+                                            <input *ngIf="showFilter" #nameFilter pInputText type="text"
+                                                (click)="$event.stopPropagation()"
+                                                (input)="dt.filter(nameFilter.value, 'nameuser', 'contains')"
+                                                placeholder="Filtrar">
+                                        </th>
+                                        <th pSortableColumn="fecha_final" pColumnFilter>Fecha limite <p-sortIcon
+                                                field="fecha_final"></p-sortIcon>
+                                            <span (click)="showFilter = !showFilter"> 🔍</span>
+                                            <input *ngIf="showFilter" #nameFilter pInputText type="text"
+                                                (click)="$event.stopPropagation()"
+                                                (input)="dt.filter(nameFilter.value, 'fecha_final', 'contains')"
+                                                placeholder="Filtrar">
+                                        </th>
+                                        <th pSortableColumn="tipo_archivo">Tipo Archivo <p-sortIcon
+                                                field="tipo_archivo"></p-sortIcon>
+                                            <span (click)="showFilter = !showFilter"> 🔍</span>
+                                            <input *ngIf="showFilter" #nameFilter pInputText type="text"
+                                                (click)="$event.stopPropagation()"
+                                                (input)="dt.filter(nameFilter.value, 'tipo_archivo', 'contains')"
+                                                placeholder="Filtrar">
+                                        </th>
+                                        <th pSortableColumn="status_report">Estado<p-sortIcon
+                                                field="status_report"></p-sortIcon>
+                                            <span (click)="showFilter = !showFilter"> 🔍</span>
+                                            <input *ngIf="showFilter" #nameFilter pInputText type="text"
+                                                (click)="$event.stopPropagation()"
+                                                (input)="dt.filter(nameFilter.value, 'status_report', 'contains')"
+                                                placeholder="Filtrar">
+                                        </th>
+                                        <th pSortableColumn="opciones">opciones</th>
+
+                                    </tr>
+                                </ng-template>
+                                <ng-template pTemplate="body" let-showdatetable>
+                                    <tr>
+                                        <td>{{showdatetable.id_rol_reporte}}</td>
+                                        <td>{{showdatetable.nombre_disenio}}</td>
+                                        <td class="profile-image"><a href="#"><img width="28" height="28"
+                                                    [src]="showdatetable.fotouser?showdatetable.fotouser:'assets/img/user-06.jpg'"
+                                                    class="rounded-circle m-r-5" alt=""> {{showdatetable.nameuser}}</a>
+                                        </td>
+                                        <td>{{showdatetable.fecha_final.split('
+                                            ')[0]}}</td>
+                                        <td>{{showdatetable.tipo_archivo}}</td>
+                                        <td>
+                                            <div class=" action-label">
+                                                <a class="custom-badge" [ngClass]="getEstadoTexto(showdatetable).style"
+                                                    href="javascript:void(0);" data-bs-toggle="modal"
+                                                    data-bs-target="#ver_solicitud"
+                                                    (click)="selectsolicitud(showdatetable)">
+                                                    {{showdatetable.status_report}}<i class="fas fa-eye"></i>
+                                                </a>
+                                            </div>
+                                        </td>
+                                        <td class="text-end">
+                                            <div class="dropdown dropdown-action">
+                                                <a href="javascript:void(0);" class="action-icon dropdown-toggle"
+                                                    data-bs-toggle="dropdown" aria-expanded="false"><i
+                                                        class="fa fa-ellipsis-v"></i></a>
+                                                <div class="dropdown-menu dropdown-menu-end">
+                                                    <a class="dropdown-item"
+                                                        *ngIf=" hasPermiso.hasPermiso(['editar_diseño'], user)"
+                                                        [routerLink]="['edit-ilustraciones/',showdatetable.id_reporte_grafico]"><i
+                                                            class="fa-solid fa-pen-to-square m-r-5"></i> Editar</a>
+                                                    <a class="dropdown-item" href="javascript:void(0);"
+                                                        *ngIf=" hasPermiso.hasPermiso(['eliminar_diseño'], user)"
+                                                        (click)="selectopciones(showdatetable)" data-bs-toggle="modal"
+                                                        data-bs-target="#delete_user"><i
+                                                            class="fa fa-trash-alt m-r-5"></i> Eliminar</a>
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </ng-template>
+
+                                <!-- Mostrar total y rango en el paginador -->
+                                <ng-template pTemplate="paginatorleft">
+                                    Mostrando
+                                    <span *ngIf="!dt.filteredValue">
+                                        {{ showdatetable.length }} de {{ showdatetable.length }}
+                                    </span>
+                                    <span *ngIf="dt.filteredValue">
+                                        {{ (dt.first + dt.rows) > dt.filteredValue.length ? dt.filteredValue.length
+                                        : (dt.first + dt.rows) }}
+                                        de {{ showdatetable.length }}
+                                    </span>
+                                    registros
+
+                                    <!-- dt.filteredValue ? dt.filteredValue.length : -->
+                                </ng-template>
+
+                            </p-table>
+                        </div>
+                    </div>
+                    <!-- /Table Header -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="delete_user" tabindex="-1">
+        <!-- <div #delete_user class="modal fade delete-modal" role="dialog"> -->
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-body text-center">
+                    <img src="assets/img/sent.png" alt="" width="50" height="46">
+                    <h3 *ngIf="opciones_selected">¿Quieres eliminar el registro "<strong> {{
+                            opciones_selected.nombre_disenio}}</strong>"?</h3>
+                    <div class="m-t-20"> <a href="javascript:void(0);" class="btn btn-white me-1"
+                            data-bs-dismiss="modal">Cancelar</a>
+                        <button type="submit" class="btn btn-danger" data-bs-dismiss="modal" #closebutton
+                            (click)="deleteIlustraciones()">Eliminar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="ver_solicitud" class="modal fade" role="dialog">
+        <div class="modal-dialog modal-dialog-centered modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title">Diseño Grafico</h4>
+                    <div class="d-flex align-items-center">
+                        <button type="button" class="btn btn-sm btn-outline-secondary me-2"
+                            (click)="hasPermiso.downloadPDF( ilustracion_selected.id_rol_reporte)">
+                            <i class="fa fa-file-pdf-o me-1"></i> Descargar PDF
+                        </button>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" #closebutton></button>
+                    </div>
+                </div>
+
+
+                <div class="modal-body" id="pdfContent">
+                    <div class="row justify-content-center">
+                        <div class="col-lg-12">
+                            <div class="card invoice-info-card">
+                                <div class="card-body pb-0" *ngIf="ilustracion_selected">
+                                    <div class="invoice-item invoice-item-one">
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="invoice-logo">
+                                                    <img src="assets/img/logo.png" alt="logo">
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="invoice-info">
+                                                    <div class="invoice-head">
+                                                        <h2 class="text-primary">Solicitud</h2>
+                                                        <p>No. {{ ilustracion_selected.id_reporte_grafico }} </p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Invoice Item -->
+                                    <div class="invoice-item invoice-item-bg">
+                                        <div class="invoice-circle-img">
+                                            <img src="assets/img/invoice-circle1.png" alt="" class="invoice-circle1">
+                                            <img src="assets/img/invoice-circle2.png" alt="" class="invoice-circle2">
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-lg-4 col-md-12">
+                                                <div class="invoice-info">
+                                                    <strong class="customer-text-one">Datos Usuario</strong>
+                                                    <h6 class="invoice-name"><a
+                                                            [routerLink]="[ '../../usuarios/list-usuarios/profile-usuarios/',ilustracion_selected.id_usuario]"
+                                                            data-bs-dismiss="modal" #closebutton><img width="28"
+                                                                height="28"
+                                                                [src]="ilustracion_selected.fotouser?ilustracion_selected.fotouser:'assets/img/user-06.jpg'"
+                                                                class="rounded-circle m-r-5" alt="">
+                                                            {{ilustracion_selected.nameuser}}</a></h6>
+                                                    <p class="invoice-details invoice-details-two">
+                                                        {{ilustracion_selected.departamento}} <br>
+                                                        {{ilustracion_selected.email}} -
+                                                        {{ilustracion_selected.role_name}} <br>
+                                                    </p>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-4 col-md-12">
+                                                <div class="invoice-info">
+                                                    <strong class="customer-text-one">Datos solicitud</strong>
+                                                    <p class="invoice-details invoice-details-two">
+                                                        <b>Titulo: </b> {{
+                                                        ilustracion_selected.nombre_disenio}} <br> <br>
+                                                        <b>Fecha pedido: </b> {{
+                                                        ilustracion_selected.fecha_inicial.split('
+                                                        ')[0] }} <br> <br>
+                                                        <b>Fecha limite: </b> {{
+                                                        ilustracion_selected.fecha_final.split('
+                                                        ')[0] }} <br>
+                                                    </p>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-4 col-md-12">
+                                                <div class="invoice-info invoice-info-one border-0">
+                                                    <strong class="customer-text-one"> <b>ID -</b>
+                                                        {{ilustracion_selected.id_rol_reporte}} </strong>
+                                                    <strong class="customer-text-one"> Descripción:</strong>
+                                                    <p> {{ ilustracion_selected.especificaciones }}</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row align-items-center justify-content-center">
+                                        <div class="col-lg-6 col-md-6">
+                                            <div class="invoice-payment-box">
+                                                <h4>Tipo de archivo</h4>
+                                                <div class="payment-details">
+                                                    <p>{{ ilustracion_selected.tipo_archivo }}</p>
+                                                </div>
+                                            </div>
+
+                                            <div class="invoice-total-card mt-3">
+                                                <div class="invoice-total-box">
+                                                    <div class="invoice-total-inner">
+                                                        <p>Estado
+                                                            <span class="custom-badge"
+                                                                [ngClass]="getEstadoTexto(ilustracion_selected).style">
+                                                                {{ getEstadoTexto(ilustracion_selected).nombre }} <i
+                                                                    class="fas fa-check"></i>
+                                                            </span>
+                                                        </p>
+                                                        <p>Liga Archivo <span>
+                                                                <!-- hasPermiso.isStatus(ilustracion_selected, 'Finalizado') -->
+                                                                <a class="custom-badge status-green"
+                                                                    *ngIf="getEstadoTexto(ilustracion_selected).nombre == 'Finalizado' "
+                                                                    [href]="ilustracion_selected.estado_reporte[ilustracion_selected.estado_reporte.length - 1].observaciones"
+                                                                    target="_blank"> Ir <i class="fas fa-link"></i>
+                                                                </a></span>
+                                                        </p>
+                                                    </div>
+                                                    <div class="invoice-total-footer"
+                                                        *ngIf=" hasPermiso.hasPermiso(['procesar_diseño'], user)">
+                                                        <form
+                                                            *ngIf="!(getEstadoTexto(ilustracion_selected).nombre == 'Finalizado')  && !(getEstadoTexto(ilustracion_selected).nombre =='Reportado')">
+                                                            <div class="form-group local-forms">
+                                                                <label>Cambiar<span
+                                                                        class="login-danger">*</span></label>
+                                                                <mat-select [(ngModel)]="tipo_estado"
+                                                                    [ngModelOptions]="{standalone: true}"
+                                                                    class="form-control select"
+                                                                    placeholder="Selecciona estado del reporte">
+                                                                    <mat-option *ngFor="let data of tipo_estado_select"
+                                                                        [value]="data.value">
+                                                                        {{data.nombre}}
+                                                                    </mat-option>
+                                                                </mat-select>
+                                                                <br>
+                                                                <br>
+                                                                <div *ngIf="tipo_estado === 'Finalizado'"
+                                                                    class="form-group local-forms">
+                                                                    <label>liga archivo (drive) <span
+                                                                            class="login-danger">*</span></label>
+                                                                    <input class="form-control"
+                                                                        [(ngModel)]="observaciones" name="observaciones"
+                                                                        type="text" required>
+                                                                </div>
+                                                                <br>
+                                                                <div *ngIf=" tipo_estado != 'Finalizado' && tipo_estado != '' "
+                                                                    class="form-group local-forms">
+                                                                    <label>Observaciones<span
+                                                                            class="login-danger"></span></label>
+                                                                    <textarea class="form-control"
+                                                                        [(ngModel)]="observaciones" name="observaciones"
+                                                                        rows="3" cols="30"></textarea>
+
+                                                                </div>
+                                                            </div>
+
+                                                            <div class="form-group row" *ngIf="text_validation">
+                                                                <div class="col-md-10">
+                                                                    <div class="alert alert-warning alert-dismissible fade show"
+                                                                        role="alert">
+                                                                        <strong>!</strong> {{ text_validation }}.
+                                                                        <button type="button" (click)="disabled();"
+                                                                            class="btn-close" data-bs-dismiss="alert"
+                                                                            aria-label="Close">
+                                                                            <span aria-hidden="true"> </span>
+                                                                        </button>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="form-group row" *ngIf="text_validation_success">
+                                                                <div class="col-md-10">
+                                                                    <div class="alert alert-success alert-dismissible fade show"
+                                                                        role="alert">
+                                                                        <strong>EXITO!</strong> {{
+                                                                        text_validation_success }}
+                                                                        <button type="button" (click)="disabled();"
+                                                                            class="btn-close" data-bs-dismiss="alert"
+                                                                            aria-label="Close">
+                                                                            <span aria-hidden="true"> </span>
+                                                                        </button>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+
+                                                            <div class="m-t-20 text-center">
+                                                                <button class="btn btn-primary submit-btn"
+                                                                    (click)="notificar(ilustracion_selected)">Notificar</button>
+                                                            </div>
+                                                        </form>
+                                                    </div>
+
+                                                    <div class="invoice-total-footer"
+                                                        *ngIf="!hasPermiso.hasPermiso(['procesar_diseño'], user)">
+                                                        <form
+                                                            *ngIf="!(getEstadoTexto(ilustracion_selected).nombre == 'Finalizado') && !(getEstadoTexto(ilustracion_selected).nombre =='Reportado')">
+                                                            <div class="form-group local-forms">
+                                                                <div class="form-group local-forms">
+                                                                    <label>Observaciones<span
+                                                                            class="login-danger"></span></label>
+                                                                    <textarea class="form-control"
+                                                                        [(ngModel)]="observaciones" name="observaciones"
+                                                                        rows="3" cols="30"></textarea>
+
+                                                                </div>
+                                                            </div>
+
+                                                            <div class="form-group row" *ngIf="text_validation">
+                                                                <div class="col-md-10">
+                                                                    <div class="alert alert-warning alert-dismissible fade show"
+                                                                        role="alert">
+                                                                        <strong>!</strong> {{ text_validation }}.
+                                                                        <button type="button" (click)="disabled();"
+                                                                            class="btn-close" data-bs-dismiss="alert"
+                                                                            aria-label="Close">
+                                                                            <span aria-hidden="true"> </span>
+                                                                        </button>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="form-group row" *ngIf="text_validation_success">
+                                                                <div class="col-md-10">
+                                                                    <div class="alert alert-success alert-dismissible fade show"
+                                                                        role="alert">
+                                                                        <strong>EXITO!</strong> {{
+                                                                        text_validation_success }}
+                                                                        <button type="button" (click)="disabled();"
+                                                                            class="btn-close" data-bs-dismiss="alert"
+                                                                            aria-label="Close">
+                                                                            <span aria-hidden="true"> </span>
+                                                                        </button>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+
+                                                            <div class="m-t-20 text-center">
+                                                                <button class="btn btn-primary submit-btn"
+                                                                    (click)="notificarUsuario(ilustracion_selected)">Notificar</button>
+                                                            </div>
+                                                        </form>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                        </div>
+
+                                        <div class="col-lg-6 col-md-6">
+                                            <div class="card flex-fill comman-shadow">
+                                                <div class="card-header">
+                                                    <h4 class="card-title d-inline-block">Estado Reporte</h4>
+                                                </div>
+                                                <div class="card-body">
+                                                    <div class="teaching-card">
+                                                        <ul class="steps-history">
+                                                            <li>Pendiente</li>
+                                                            <li
+                                                                *ngFor="let estado of ilustracion_selected.estado_reporte">
+                                                                {{ estado.estado_reporte }}</li>
+
+                                                        </ul>
+                                                        <ul class="activity-feed">
+                                                            <li class="feed-item d-flex align-items-center">
+                                                                <div class="dolor-activity hide-activity">
+                                                                    <ul class="doctor-date-list mb-2">
+                                                                        <li class=" dropdown ongoing-blk ">
+                                                                            <a href="javascript:void(0);"
+                                                                                class="dropdown-toggle  active-doctor"
+                                                                                data-bs-toggle="dropdown">
+                                                                                <i
+                                                                                    class="fas fa-circle me-2 active-circles"></i>
+                                                                                {{
+                                                                                ilustracion_selected.created_at.split('
+                                                                                ')[0] }}
+                                                                                <span>{{ilustracion_selected.departamento}}
+                                                                                    {{ilustracion_selected.role_name}}</span><span
+                                                                                    class="ongoing-drapt">Ver<i
+                                                                                        class="feather icon-chevron-down ms-2"></i></span>
+                                                                            </a>
+                                                                            <ul
+                                                                                class="doctor-sub-list dropdown-menu p-2">
+                                                                                <li
+                                                                                    class="patient-new-list dropdown-item">
+                                                                                    Encargado<span>{{ilustracion_selected.nameuser}}</span>
+                                                                                </li>
+                                                                                <li
+                                                                                    class="dropdown-item text-wrap text-break">
+                                                                                    Observaciones<span>
+                                                                                        {{
+                                                                                        ilustracion_selected.especificaciones
+                                                                                        }}
+                                                                                    </span></li>
+                                                                                <li
+                                                                                    class="schedule-blk mb-0 pt-2 dropdown-item">
+                                                                                    <ul class="nav schedule-time">
+                                                                                        {{
+                                                                                        ilustracion_selected.created_at
+                                                                                        }}
+                                                                                    </ul>
+                                                                                    <a href="javascript:;"
+                                                                                        class="new-dot status-green"><i
+                                                                                            class="fas fa-circle me-1 fa-2xs"></i>Pendiente</a>
+                                                                                </li>
+                                                                            </ul>
+                                                                        </li>
+                                                                    </ul>
+                                                                </div>
+                                                            </li>
+
+                                                            <li class="feed-item d-flex align-items-center"
+                                                                *ngFor="let estado of ilustracion_selected.estado_reporte">
+                                                                <div class="dolor-activity hide-activity">
+                                                                    <ul class="doctor-date-list mb-2">
+                                                                        <li class=" dropdown ongoing-blk ">
+                                                                            <a href="javascript:void(0);"
+                                                                                class="dropdown-toggle  active-doctor"
+                                                                                data-bs-toggle="dropdown">
+                                                                                <i
+                                                                                    class="fas fa-circle me-2 active-circles"></i>
+                                                                                {{
+                                                                                estado.created_at.split('
+                                                                                ')[0] }}
+                                                                                <span>{{estado.departamento}}
+                                                                                    {{estado.role_name}}</span><span
+                                                                                    class="ongoing-drapt">Ver<i
+                                                                                        class="feather icon-chevron-down ms-2"></i></span>
+                                                                            </a>
+                                                                            <ul
+                                                                                class="doctor-sub-list dropdown-menu p-2">
+                                                                                <li
+                                                                                    class="patient-new-list dropdown-item">
+                                                                                    Encargado<span>{{estado.name}}</span>
+                                                                                </li>
+                                                                                <li
+                                                                                    class="dropdown-item text-wrap text-break">
+                                                                                    Observaciones<span>
+                                                                                        {{
+                                                                                        estado.observaciones
+                                                                                        }}
+                                                                                    </span></li>
+                                                                                <li
+                                                                                    class="schedule-blk mb-0 pt-2 dropdown-item">
+                                                                                    <ul class="nav schedule-time">
+                                                                                        {{
+                                                                                        estado.created_at
+                                                                                        }}
+                                                                                    </ul>
+                                                                                    <a href="javascript:;"
+                                                                                        class="new-dot status-green"><i
+                                                                                            class="fas fa-circle me-1 fa-2xs"></i>{{
+                                                                                        estado.estado_reporte }}</a>
+                                                                                </li>
+                                                                            </ul>
+                                                                        </li>
+                                                                    </ul>
+                                                                </div>
+                                                            </li>
+
+
+                                                        </ul>
+
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- </div> -->
+<!-- </div> -->
+
+<!--
+<div class="col-12 col-lg-12 col-xl-5 d-flex">
+
+            </div> -->

@@ -1,0 +1,309 @@
+<div class="row">
+  <div class="col-sm-12">
+    <div class="card">
+      <div class="card-body">
+        <form>
+          <div class="row">
+            <div class="col-12">
+              <div class="form-heading">
+                <h4>Características del puesto</h4>
+              </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-xl-4">
+              <div class="form-group local-forms">
+                <label>Puesto solicitado <span class="login-danger">*</span></label>
+                <input class="form-control" [(ngModel)]="nombre_puesto" name="nombre_puesto" type="text">
+              </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+              <div class="form-group local-forms">
+                <label class="mb-2">Tipo de vacante <span class="login-danger">*</span></label>
+                <mat-select class="form-control select" [(ngModel)]="tipo_vacante" name="tipo_vacante"
+                            placeholder="Selecciona el tipo de vacante" required>
+                  <mat-option value="REEMPLAZO">REEMPLAZO</mat-option>
+                  <mat-option value="NUEVA VACANTE">NUEVA VACANTE</mat-option>
+                  <mat-option value="PUESTO DE NUEVA CREACIÓN">PUESTO DE NUEVA CREACIÓN</mat-option>
+                  <mat-option value="TIEMPO COMPLETO">TIEMPO COMPLETO</mat-option>
+                  <mat-option value="INCAPACIDAD">INCAPACIDAD</mat-option>
+                </mat-select>
+              </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+              <div class="form-group local-forms">
+                <label class="mb-2">Perfil requerido <span class="login-danger">*</span></label>
+                <mat-select class="form-control select" [(ngModel)]="tipo_puesto" name="tipo_puesto"
+                            placeholder="Selecciona el perfil requerido" required>
+                  <mat-option value="PASANTE">PASANTE</mat-option>
+                  <mat-option value="TITULADO">TITULADO</mat-option>
+                  <mat-option value="CON CÉDULA">CON CÉDULA</mat-option>
+                  <mat-option value="MEDIO TIEMPO">MEDIO TIEMPO</mat-option>
+                </mat-select>
+              </div>
+            </div>
+
+            <div class="col-12">
+              <div class="form-heading text-center pb-3">
+                <h5>Perfil del puesto</h5>
+              </div>
+            </div>
+
+            <div class="col-6 col-md-6 col-xl-3">
+              <div class="form-group local-forms">
+                <label>Sexo<span class="login-danger">*</span></label>
+                <mat-select [(ngModel)]="sexo_rc" [ngModelOptions]="{standalone: true}"
+                            class="form-control select" placeholder="Selecciona el sexo">
+                  <mat-option *ngFor="let data of sexo_select" [value]="data.value">{{ data.value }}</mat-option>
+                </mat-select>
+              </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-xl-2">
+              <div class="form-group local-forms">
+                <label>Edad<span class="login-danger">*</span></label>
+                <input class="form-control" [(ngModel)]="edad_rc" name="edad_rc" type="text" required>
+              </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-xl-3">
+              <div class="form-group local-forms">
+                <label>Estado civil <span class="login-danger">*</span></label>
+                <mat-select class="form-control select" [(ngModel)]="estado_civil_rc" name="estado_civil_rc"
+                            placeholder="Selecciona el estado civil" required>
+                  <mat-option value="SOLTERO">SOLTERO</mat-option>
+                  <mat-option value="CASADO">CASADO</mat-option>
+                  <mat-option value="UNION">UNIÓN</mat-option>
+                  <mat-option value="DIVORCIADO">DIVORCIADO</mat-option>
+                  <mat-option value="VIUDO">VIUDO</mat-option>
+                  <mat-option value="INDIFERENTE">INDIFERENTE</mat-option>
+                </mat-select>
+              </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-xl-4">
+              <div class="form-group local-forms">
+                <label>Carrera <span class="login-danger">*</span></label>
+                <input class="form-control" [(ngModel)]="carrera_rc" name="carrera_rc" type="text" required>
+              </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-xl-4">
+              <div class="form-group local-forms">
+                <label>Experiencia <span class="login-danger">*</span></label>
+                <input class="form-control" [(ngModel)]="experiencia_rc" name="experiencia_rc" type="text" required>
+              </div>
+            </div>
+
+            <div class="col-6 col-sm-6">
+              <div class="form-group local-forms">
+                <label>Habilidades <span class="login-danger">*</span></label>
+                <textarea class="form-control" [(ngModel)]="habilidades_rc" name="habilidades_rc" rows="3"></textarea>
+              </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-xl-4">
+              <div class="form-group local-forms">
+                <label>Conocimiento de <span class="login-danger">*</span></label>
+                <input class="form-control" [(ngModel)]="conocimiento_rc" name="conocimiento_rc" type="text">
+              </div>
+            </div>
+
+            <div class="col-6 col-sm-6">
+              <div class="form-group local-forms">
+                <label>Funciones y responsabilidades del puesto <span class="login-danger">*</span></label>
+                <textarea class="form-control" [(ngModel)]="funciones_rc" name="funciones_rc" rows="3"></textarea>
+              </div>
+            </div>
+
+            <div class="col-6 col-sm-6">
+              <div class="form-group local-forms">
+                <label>Observaciones <span class="login-danger">*</span></label>
+                <textarea class="form-control" [(ngModel)]="observaciones_rc" name="observaciones_rc" rows="3"></textarea>
+              </div>
+            </div>
+
+            <!-- APARTADO RH PRIVILEGIO PROCESAR_VACANTE -->
+            <div class="col-12" *ngIf="puedeProcesarVacante">
+              <hr class="my-4">
+              <div class="form-heading">
+                <h4 class="mb-3">Para uso exclusivo de Recursos Humanos</h4>
+              </div>
+
+              <!-- Área -->
+              <div class="row">
+                <div class="col-12 col-md-6 col-xl-6">
+                  <div class="form-group local-forms">
+                    <label>Área</label>
+                    <input class="form-control" [(ngModel)]="rh_area" name="rh_area" type="text" placeholder="Ej. Sistemas / RH / Administración">
+                  </div>
+                </div>
+              </div>
+
+              <!-- Contrato -->
+              <div class="row mt-2">
+                <div class="col-12">
+                  <label class="fw-bold d-block mb-2">Contrato:</label>
+                </div>
+                <div class="col-12">
+                  <div class="d-flex flex-wrap gap-4">
+                    <label class="form-check form-check-inline">
+                      <input class="form-check-input" type="radio" name="rh_contrato_sel" [(ngModel)]="rh_contrato_sel" value="DET_1M">
+                      <span class="form-check-label">Determinado 1 mes</span>
+                    </label>
+
+                    <label class="form-check form-check-inline">
+                      <input class="form-check-input" type="radio" name="rh_contrato_sel" [(ngModel)]="rh_contrato_sel" value="DET_3M">
+                      <span class="form-check-label">Determinado 3 meses</span>
+                    </label>
+
+                    <label class="form-check form-check-inline">
+                      <input class="form-check-input" type="radio" name="rh_contrato_sel" [(ngModel)]="rh_contrato_sel" value="DET_OTRO">
+                      <span class="form-check-label">Determinado (otro)</span>
+                    </label>
+
+                    <label class="form-check form-check-inline">
+                      <input class="form-check-input" type="radio" name="rh_contrato_sel" [(ngModel)]="rh_contrato_sel" value="IND_INMED">
+                      <span class="form-check-label">Indeterminado (inmediato)</span>
+                    </label>
+
+                    <label class="form-check form-check-inline">
+                      <input class="form-check-input" type="radio" name="rh_contrato_sel" [(ngModel)]="rh_contrato_sel" value="IND_POR">
+                      <span class="form-check-label">Indeterminado (por)</span>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="col-12 col-md-6 mt-2" *ngIf="rh_contrato_sel === 'DET_OTRO'">
+                  <input class="form-control" [(ngModel)]="rh_contrato_otro" name="rh_contrato_otro" type="text" placeholder="Especifica periodo">
+                </div>
+
+                <div class="col-12 col-md-6 mt-2" *ngIf="rh_contrato_sel === 'IND_POR'">
+                  <input class="form-control" [(ngModel)]="rh_contrato_por" name="rh_contrato_por" type="text" placeholder="Ej. 90 días / término prueba">
+                </div>
+              </div>
+
+              <!-- Salarios -->
+              <div class="row mt-3">
+                <div class="col-12 col-md-6">
+                  <div class="form-group local-forms">
+                    <label>Salario mensual inicial</label>
+                    <input class="form-control" [(ngModel)]="salario_inicial_rc" name="salario_inicial_rc" type="text" placeholder="$">
+                  </div>
+                </div>
+                <div class="col-12 col-md-6">
+                  <div class="form-group local-forms">
+                    <label>Salario mensual con ajuste a la renovación</label>
+                    <input class="form-control" [(ngModel)]="salario_final_rc" name="salario_final_rc" type="text" placeholder="$">
+                  </div>
+                </div>
+              </div>
+
+              <!-- Jornada Laboral -->
+              <div class="row mt-2">
+                <div class="col-12">
+                  <label class="fw-bold d-block mb-2">Jornada laboral:</label>
+                </div>
+                <div class="col-12">
+                  <div class="d-flex flex-wrap gap-4">
+                    <label class="form-check form-check-inline">
+                      <input class="form-check-input" type="radio" name="rh_jornada_sel" [(ngModel)]="rh_jornada_sel" value="LV">
+                      <span class="form-check-label">L - V</span>
+                    </label>
+
+                    <label class="form-check form-check-inline">
+                      <input class="form-check-input" type="radio" name="rh_jornada_sel" [(ngModel)]="rh_jornada_sel" value="LS">
+                      <span class="form-check-label">L - S</span>
+                    </label>
+
+                    <label class="form-check form-check-inline">
+                      <input class="form-check-input" type="radio" name="rh_jornada_sel" [(ngModel)]="rh_jornada_sel" value="OTRO">
+                      <span class="form-check-label">Otro</span>
+                    </label>
+                  </div>
+                </div>
+                <div class="col-12 mt-2" *ngIf="rh_jornada_sel === 'OTRO'">
+                  <input class="form-control" [(ngModel)]="rh_jornada_otro" name="rh_jornada_otro" type="text" placeholder="Especifica jornada">
+                </div>
+              </div>
+
+              <!-- Ubicación -->
+              <div class="row mt-2">
+                <div class="col-12">
+                  <label class="fw-bold d-block mb-2">Ubicación:</label>
+                </div>
+                <div class="col-12">
+                  <div class="d-flex flex-wrap gap-4">
+                    <label class="form-check form-check-inline">
+                      <input class="form-check-input" type="radio" name="rh_ubi_sel" [(ngModel)]="rh_ubi_sel" value="CORPORATIVO">
+                      <span class="form-check-label">Corporativo</span>
+                    </label>
+
+                    <label class="form-check form-check-inline">
+                      <input class="form-check-input" type="radio" name="rh_ubi_sel" [(ngModel)]="rh_ubi_sel" value="DOMICILIO">
+                      <span class="form-check-label">Domicilio</span>
+                    </label>
+
+                    <label class="form-check form-check-inline">
+                      <input class="form-check-input" type="radio" name="rh_ubi_sel" [(ngModel)]="rh_ubi_sel" value="OTRO">
+                      <span class="form-check-label">Otro</span>
+                    </label>
+                  </div>
+                </div>
+                <div class="col-12 mt-2" *ngIf="rh_ubi_sel === 'OTRO'">
+                  <input class="form-control" [(ngModel)]="rh_ubi_otro" name="rh_ubi_otro" type="text" placeholder="Especifica ubicación">
+                </div>
+              </div>
+            </div>
+            <!-- ================== /APARTADO RH ================== -->
+
+            <div class="col-12 col-md-12 col-xl-12">
+              <div class="form-group row" *ngIf="valid_form">
+                <div class="col-md-10">
+                  <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    <strong>ERROR!</strong> es necesario los siguientes campos (Nombre,
+                    email, Contraseña, foto)
+                    <button type="button" (click)="disabled();" class="btn-close" data-bs-dismiss="alert" aria-label="Close">
+                      <span aria-hidden="true"> </span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group row" *ngIf="valid_form_success">
+                <div class="col-md-12">
+                  <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    <strong>ÉXITO!</strong> La requisición de personal se hizo correctamente!
+                    <button type="button" (click)="disabled();" class="btn-close" data-bs-dismiss="alert" aria-label="Close">
+                      <span aria-hidden="true"> </span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group row" *ngIf="text_validation">
+                <div class="col-md-12">
+                  <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                    <strong>!</strong> {{ text_validation }}.
+                    <button type="button" (click)="disabled();" class="btn-close" data-bs-dismiss="alert" aria-label="Close">
+                      <span aria-hidden="true"> </span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12">
+              <div class="doctor-submit text-end">
+                <button type="submit" (click)="save()" class="btn btn-primary submit-form me-2">Registrar</button>
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<app-list-reclutamiento></app-list-reclutamiento>

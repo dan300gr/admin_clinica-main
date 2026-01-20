@@ -1,0 +1,16 @@
+<div class="page-wrapper">
+    <div class="content">
+        <div class="row">
+            <div class="col-sm-8 col-12">
+                <ul class="breadcrumb">
+                    <li class="breadcrumb-item"><a [routerLink]="['../list-sala']">Sala de juntas </a></li>
+                    <li class="breadcrumb-item"><i class="feather icon-chevron-right"></i></li>
+                    <li class="breadcrumb-item active"> {{ breadcrumbTitle }} </li>
+                </ul>
+            </div>
+        </div>
+        
+        <router-outlet></router-outlet>
+        
+    </div>
+</div>

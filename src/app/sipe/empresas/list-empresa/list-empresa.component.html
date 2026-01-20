@@ -1,0 +1,354 @@
+<!-- <div class="page-wrapper"> -->
+
+
+<!-- Page Header (comentado)
+        <div class="page-header">
+            <div class="row">
+                <div class="col-sm-12">
+                    <ul class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="#">Empresas</a></li>
+                        <li class="breadcrumb-item"><i class="feather icon-chevron-right"></i></li>
+                        <li class="breadcrumb-item active">Lista empresa</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        -->
+
+<div class="row">
+    <div class="col-sm-12">
+
+        <div class="form-group row" *ngIf="valid_success">
+            <div class="col-md-10">
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    <strong>ÉXITO!</strong> {{ valid_success }}
+                    <button type="button" (click)="disabled();" class="btn-close" data-bs-dismiss="alert"
+                        aria-label="Close">
+                        <span aria-hidden="true"> </span>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="form-group row" *ngIf="valid">
+            <div class="col-md-10">
+                <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                    <strong>!</strong> {{ valid }}.
+                    <button type="button" (click)="disabled();" class="btn-close" data-bs-dismiss="alert"
+                        aria-label="Close">
+                        <span aria-hidden="true"> </span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Table Header -->
+        <div class="page-table-header mb-2">
+            <div class="row align-items-center">
+                <div class="table-responsive">
+                    <p-table #dt [value]="showdatetable" [(first)]="pageSize" [totalRecords]="showdatetable.length"
+                        dataKey="id_empresa" [paginator]="true" [rows]="rows"
+                        [globalFilterFields]="['id_empresa','rfc_empresa','nombre_empresa','celular_empresa','direccion_empresa','created_at']">
+                        <ng-template pTemplate="caption">
+                            <div class="flex justify-between">
+                                <p-button label="Limpiar" (click)="dt.reset()"></p-button>
+                                <!-- <p-button (click)="dt.clear()"><img src="assets/img/icons/re-fresh.svg"
+                                                alt=""></p-button> -->
+                                <input #globalFilter pInputText type="text"
+                                    (input)="dt.filterGlobal(globalFilter.value, 'contains')">
+                                <p-button (click)="actualizartabla();  dt.reset();"><img
+                                        src="assets/img/icons/re-fresh.svg" alt=""></p-button>
+                            </div>
+                            <div style="display:flex; justify-content: space-between; align-items:center;">
+                                <div class="col-auto text-end float-end ms-auto download-grp">
+
+                                    <a (click)="exportPDF(dt)" class=" me-2"><img src="assets/img/icons/pdf-icon-01.svg"
+                                            alt=""></a>
+                                    <a (click)="exportCSV(dt)" class=" me-2"><img src="assets/img/icons/pdf-icon-03.svg"
+                                            alt=""></a>
+                                    <a (click)="exportExcel(dt)"><img src="assets/img/icons/pdf-icon-04.svg" alt=""></a>
+                                </div>
+                            </div>
+                        </ng-template>
+                        <ng-template pTemplate="header">
+                            <tr>
+                                <th pSortableColumn="id_empresa">
+                                    Id
+                                    <p-sortIcon field="id_empresa"></p-sortIcon>
+                                    <span (click)="showFilter = !showFilter"> 🔍</span>
+                                    <input *ngIf="showFilter" #nameFilter pInputText type="text"
+                                        (click)="$event.stopPropagation()"
+                                        (input)="dt.filter(nameFilter.value, 'id_empresa', 'contains')"
+                                        placeholder="Filtrar">
+                                </th>
+                                <th pSortableColumn="nombre_empresa">Empresa <p-sortIcon
+                                        field="nombre_empresa"></p-sortIcon>
+                                    <span (click)="showFilter = !showFilter"> 🔍</span>
+                                    <input *ngIf="showFilter" #nameFilter pInputText type="text"
+                                        (click)="$event.stopPropagation()"
+                                        (input)="dt.filter(nameFilter.value, 'nombre_empresa', 'contains')"
+                                        placeholder="Filtrar">
+                                </th>
+                                <th pSortableColumn="rfc_empresa">
+                                    RFC
+                                    <p-sortIcon field="rfc_empresa"></p-sortIcon>
+                                    <span (click)="showFilter = !showFilter"> 🔍</span>
+                                    <input *ngIf="showFilter" #nameFilter pInputText type="text"
+                                        (click)="$event.stopPropagation()"
+                                        (input)="dt.filter(nameFilter.value, 'rfc_empresa', 'contains')"
+                                        placeholder="Filtrar">
+                                </th>
+                                <th pSortableColumn="celular_empresa" pColumnFilter>Celular<p-sortIcon
+                                        field="celular_empresa"></p-sortIcon>
+                                    <span (click)="showFilter = !showFilter"> 🔍</span>
+                                    <input *ngIf="showFilter" #nameFilter pInputText type="text"
+                                        (click)="$event.stopPropagation()"
+                                        (input)="dt.filter(nameFilter.value, 'celular_empresa', 'contains')"
+                                        placeholder="Filtrar">
+                                </th>
+                                <th pSortableColumn="direccion_empresa">Dirección <p-sortIcon
+                                        field="direccion_empresa"></p-sortIcon>
+                                    <span (click)="showFilter = !showFilter"> 🔍</span>
+                                    <input *ngIf="showFilter" #nameFilter pInputText type="text"
+                                        (click)="$event.stopPropagation()"
+                                        (input)="dt.filter(nameFilter.value, 'direccion_empresa', 'contains')"
+                                        placeholder="Filtrar">
+                                </th>
+                                <th pSortableColumn="created_at">Fecha registro<p-sortIcon
+                                        field="created_at"></p-sortIcon>
+                                    <span (click)="showFilter = !showFilter"> 🔍</span>
+                                    <input *ngIf="showFilter" #nameFilter pInputText type="text"
+                                        (click)="$event.stopPropagation()"
+                                        (input)="dt.filter(nameFilter.value, 'created_at', 'contains')"
+                                        placeholder="Filtrar">
+                                </th>
+                                <th pSortableColumn="opciones">opciones</th>
+
+                            </tr>
+                        </ng-template>
+                        <ng-template pTemplate="body" let-showdatetable>
+                            <tr>
+                                <td>{{showdatetable.id_empresa}}</td>
+                                <td class="profile-image"><a href="#"><img width="28" height="28"
+                                            [src]="showdatetable.imagen_logo" class="rounded-circle m-r-5"
+                                            alt="">{{showdatetable.nombre_empresa}}</a>
+                                </td>
+                                <td>{{showdatetable.rfc_empresa}}</td>
+                                <td>{{showdatetable.nombre_empresa}}</td>
+                                <td>{{showdatetable.celular_empresa}}</td>
+                                <td><a [href]="showdatetable.url_maps"> {{showdatetable.direccion_empresa}}</a></td>
+                                <td>{{showdatetable.created_at.split('
+                                    ')[0]}}</td>
+
+                                <td class="text-end">
+                                    <div class="dropdown dropdown-action">
+                                        <a href="javascript:void(0);" class="action-icon dropdown-toggle"
+                                            data-bs-toggle="dropdown" aria-expanded="false"><i
+                                                class="fa fa-ellipsis-v"></i></a>
+                                        <div class="dropdown-menu dropdown-menu-end">
+                                            <a class="dropdown-item"
+                                                *ngIf=" hasPermiso.hasPermiso(['perfil_empresa'], user)"
+                                                [routerLink]="['profile-empresa/',showdatetable.id_empresa]"><i
+                                                    class="fa-solid fa-user m-r-5"></i> Perfil</a>
+                                            <a class="dropdown-item"
+                                                *ngIf=" hasPermiso.hasPermiso(['editar_empresa'], user)"
+                                                [routerLink]="[ 'edit-empresa/',showdatetable.id_empresa]"><i
+                                                    class="fa-solid fa-pen-to-square m-r-5"></i> Editar</a>
+                                            <a class="dropdown-item" href="javascript:void(0);"
+                                                *ngIf=" hasPermiso.hasPermiso(['eliminar_diseño'], user)"
+                                                (click)="selectEmpresa(showdatetable)" data-bs-toggle="modal"
+                                                data-bs-target="#delete_empresa"><i class="fa fa-trash-alt m-r-5"></i>
+                                                Eliminar</a>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                        </ng-template>
+                        <!-- Mostrar total y rango en el paginador -->
+                        <ng-template pTemplate="paginatorleft">
+                            Mostrando
+                            <span *ngIf="!dt.filteredValue">
+                                {{ showdatetable.length }} de {{ showdatetable.length }}
+                            </span>
+                            <span *ngIf="dt.filteredValue">
+                                {{ (dt.first + dt.rows) > dt.filteredValue.length ? dt.filteredValue.length
+                                : (dt.first + dt.rows) }}
+                                de {{ showdatetable.length }}
+                            </span>
+                            registros
+
+                            <!-- dt.filteredValue ? dt.filteredValue.length : -->
+                        </ng-template>
+
+                    </p-table>
+                </div>
+            </div>
+            <!-- /Table Header -->
+        </div>
+
+        <div class="modal fade" id="delete_empresa" tabindex="-1">
+            <!-- <div #delete_user class="modal fade delete-modal" role="dialog"> -->
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-body text-center">
+                        <img src="assets/img/sent.png" alt="" width="50" height="46">
+                        <h3 *ngIf="empresa_selected">¿Quieres eliminar el registro "<strong> {{
+                                empresa_selected.nombre_empresa}}</strong>"?</h3>
+                        <div class="m-t-20"> <a href="javascript:void(0);" class="btn btn-white me-1"
+                                data-bs-dismiss="modal">Cancelar</a>
+                            <button type="submit" class="btn btn-danger" data-bs-dismiss="modal" #closebutton
+                                (click)="deleteEmpresa()">Eliminar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+
+        <!-- <div class="card card-table show-entire">
+            <div class="card-body">
+
+                <div class="table-responsive"> -->
+        <!-- <table matSort id="dtabla" class="table border-0 custom-table comman-table datatable mb-0">
+                        <thead>
+                            <tr>
+                                <th>Nombre</th>
+                                <th>RFC</th> 'id_empresa','rfc_empresa','nombre_empresa','celular_empresa','direccion_empresa','created_at'
+                                <th>Celular</th>
+                                <th>Dirección</th>
+                                <th>Fecha registro</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let data of empresa_generals">
+                                <td class="profile-image"><a href="#"><img width="28" height="28"
+                                            [src]="data.imagen_logo" class="rounded-circle m-r-5"
+                                            alt="">{{data.nombre_empresa}}</a></td>
+                                <td>{{data.rfc_empresa}} </td>
+                                <td>{{data.celular_empresa}}</td>
+                                <td><a [href]="data.url_maps"> Ver Dirección</a></td>
+                                <td>{{data.created_at}}</td>
+                                <td class="text-end">
+                                    <div class="dropdown dropdown-action">
+                                        <a href="javascript:void(0);" class="action-icon dropdown-toggle"
+                                            data-bs-toggle="dropdown" aria-expanded="false"><i
+                                                class="fa fa-ellipsis-v"></i></a>
+                                        <div class="dropdown-menu dropdown-menu-end">
+                                            <a class="dropdown-item"
+                                                *ngIf=" hasPermiso.hasPermiso(['editar_empresa'], user)"
+                                                [routerLink]="[ 'edit-empresa/',data.id_empresa]"><i
+                                                    class="fa-solid fa-pen-to-square m-r-5"></i> Editar</a>
+                                            <a class="dropdown-item" href="javascript:void(0);"
+                                                *ngIf=" hasPermiso.hasPermiso(['eliminar_empresa'], user)"
+                                                (click)="selectEmpresa(data)" data-bs-toggle="modal"
+                                                [attr.data-bs-target]="'#delete_empresa-'+data.id_empresa"><i
+                                                    class="fa fa-trash-alt m-r-5"></i> Eliminar</a>
+                                            <a class="dropdown-item"
+                                                *ngIf=" hasPermiso.hasPermiso(['perfil_empresa'], user)"
+                                                [routerLink]="['profile-empresa/',data.id_empresa]"><i
+                                                    class="fa-solid fa-user m-r-5"></i> Perfil</a>
+                                        </div>
+                                    </div>
+                                </td>
+                                <div [attr.id]="'delete_empresa-'+data.id_empresa" class="modal fade delete-modal"
+                                    role="dialog">
+                                    <div class="modal-dialog modal-dialog-centered">
+                                        <div class="modal-content">
+                                            <div class="modal-body text-center">
+                                                <img src="assets/img/sent.png" alt="" width="50" height="46">
+                                                <h3 *ngIf="empresa_selected">Quieres eliminar el registro {{
+                                                    empresa_selected.nombre_empresa }}?</h3>
+                                                <div class="m-t-20"> <a href="javascript:void(0);"
+                                                        class="btn btn-white me-1" data-bs-dismiss="modal">Cancelar</a>
+                                                    <button type="submit" class="btn btn-danger"
+                                                        (click)="deleteEmpresa()">Eliminar</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </tr>
+                        </tbody>
+                    </table> -->
+        <!-- <div class="table_footer">
+                                <div class="col-sm-12 col-md-5">
+                                    <div class="dataTables_info">
+                                        Showing {{ serialNumberArray[0] }} to
+                                        {{ serialNumberArray[serialNumberArray.length - 1] }} of
+                                        {{ totalData }} entries
+                                    </div>
+                                </div>
+
+                                <div class="col-sm-12 col-md-7">
+                                    <div class="pagination_section">
+                                        <ul class="pagination">
+                                            <li class="page-item" [ngClass]="{
+                                          disabled: currentPage === 1
+                                        }">
+                                                <a (click)="getMoreData('previous')" class="page-link"
+                                                    href="javascript:void(0);" tabindex="-1">Previous</a>
+                                            </li>
+
+                                            <ng-container *ngFor="let item of pageNumberArray; let i = index">
+                                                <li class="page-item" [class.active]="item === currentPage" [ngClass]="
+                                            (pageNumberArray[currentPage - 2] > item &&
+                                              item !== 1 &&
+                                              pageNumberArray.length > 6) ||
+                                            (pageNumberArray[currentPage] < item &&
+                                              item !== 1 &&
+                                              pageNumberArray.length > 6 &&
+                                              pageNumberArray.length !== item)
+                                              ? 'hide-page-no'
+                                              : 'show-page-no'
+                                          ">
+                                                    <a (click)="moveToPage(item)" class="page-link"
+                                                        href="javascript:void(0);">
+                                                        {{ item }}
+                                                    </a>
+                                                </li>
+                                                <li class="page-item" *ngIf="
+                                            i === 0 &&
+                                            pageNumberArray.length > 6 &&
+                                            currentPage > 2
+                                          " [hidden]="currentPage === 1" (click)="moveToPage(currentPage - 2)">
+                                                    <a class="page-link" href="javascript:void(0);">
+                                                        ...
+                                                    </a>
+                                                </li>
+                                                <li *ngIf="
+                                            i === pageNumberArray.length - 2 &&
+                                            pageNumberArray.length > 6
+                                          " [hidden]="
+                                            currentPage >=
+                                              pageNumberArray[pageNumberArray.length - 2] ||
+                                            totalData <
+                                              serialNumberArray[serialNumberArray.length - 1]
+                                          " class="page-item" (click)="moveToPage(currentPage + 2)">
+                                                    <a class="page-link" href="javascript:void(0);">
+                                                        ...
+                                                    </a>
+                                                </li>
+                                            </ng-container>
+
+                                            <li class="page-item" [ngClass]="{
+                                          disabled:
+                                            currentPage ===
+                                              pageNumberArray[pageNumberArray.length - 1] ||
+                                              empresasList.length === 0
+                                        }">
+                                                <a (click)="getMoreData('next')" class="page-link"
+                                                    href="javascript:void(0);">Next
+                                                </a>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div> -->
+        <!-- </div>
+            </div>
+        </div> -->
+    </div>
+</div>
+<!-- </div>
+</div> -->

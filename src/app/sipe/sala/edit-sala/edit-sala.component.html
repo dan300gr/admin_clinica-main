@@ -1,0 +1,246 @@
+<div class="row">
+    <div class="col-lg-6">
+        <div class="card-box">
+            <h4 class="card-title">Programar reunión</h4>
+            <form action="#">
+                <br>
+                <div class="row">
+                    <div class="col-6 col-md-12 col-xl-12">
+                        <div class="form-group local-forms">
+                            <label>Asunto <span class="login-danger">*</span></label>
+                            <input class="form-control" [(ngModel)]="motivo_sala" name="motivo_sala" type="text"
+                                required>
+                        </div>
+                    </div>
+                    <!-- <div class="row"> -->
+                    <div class="col-6 col-md-6 col-xl-6">
+                        <div class="form-group local-forms">
+                            <label>Ubicación de sala<span class="login-danger">*</span></label>
+                            <mat-select [(ngModel)]="ubicacion_sala" [ngModelOptions]="{standalone: true}"
+                                class="form-control select" placeholder="Selecciona ubicación">
+                                <mat-option *ngFor="let data of ubicacion_sala_select" [value]="data.value">
+                                    {{data.nombre}}
+                                </mat-option>
+                            </mat-select>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-6 col-xl-6">
+                        <div class="form-group local-forms">
+                            <label>Solicitar reunion virtual </label>
+                            <input [(ngModel)]="reunion_virtual" [ngModelOptions]="{standalone: true}"
+                                class="form-control select" placeholder="Ingresa la plataforma">
+                            <!-- <mat-option *ngFor="let data of reunion_virtual_select" [value]="data.value">
+                                            {{data.nombre}}
+                                        </mat-option> -->
+                            <!-- </input> -->
+                        </div>
+                    </div>
+
+
+                    <!-- </div> -->
+                </div>
+                <div class="col-12 col-md-12 col-xl-12" *ngIf="reunion_virtual && reunion_virtual != ''">
+                    <div class="form-group local-forms">
+                        <label>Empresa<span class="login-danger">*</span></label>
+                        <mat-select [(ngModel)]="empresa" [ngModelOptions]="{standalone: true}"
+                            class="form-control select" placeholder="Selecciona empresa">
+                            <mat-option *ngFor="let data of empresa_select" [value]="data.nombre">
+                                {{data.nombre}}
+                            </mat-option>
+                        </mat-select>
+                    </div>
+                </div>
+                <div class="row">
+
+                    <div class="col-6 col-md-12 col-xl-12">
+                        <div class="form-group local-forms">
+                            <label>Fecha<span class="login-danger">*</span></label>
+                            <input class="form-control datetimepicker" [(ngModel)]="fecha_inicial" name="fecha_inicial"
+                                type="text" matInput [matDatepicker]="picker" [matDatepickerFilter]="filtrarFechas"
+                                [min]="minDate" [max]="maxDate">
+                            <mat-datepicker #picker></mat-datepicker>
+                            <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+                        </div>
+                    </div>
+
+
+                </div>
+                <div class="row">
+                    <div class="col-6 col-md-6 col-xl-6">
+                        <div class="form-group local-forms">
+                            <label>Hora inicial<span class="login-danger">*</span></label>
+                            <input class="form-control" [(ngModel)]="hora_inicial" name="hora_inicial" type="time"
+                                [min]="minDate" (change)="validarHora()" required>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-6 col-xl-6">
+                        <div class="form-group local-forms">
+                            <label>Hora final<span class="login-danger">*</span></label>
+                            <input class="form-control" [(ngModel)]="hora_final" name="hora_final" type="time"
+                                [min]="minDate" (change)="validarHora()" required>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+
+                    <div class="form-group">
+                        <h5>Insumos</h5>
+                    </div>
+
+                    <div *ngFor="let insumofront of insumosFront; let i = index">
+
+                        <div class="row">
+                            <div class="col-12 col-md-6">
+                                <div class="form-group local-forms">
+                                    <label>Selecciona un insumo</label>
+                                    <select [(ngModel)]="insumos[i]" class="form-control"
+                                        [ngModelOptions]="{standalone: true}" (change)="onInsumoSelected($event, i)">
+                                        <!-- name="involucrado_tipo_{{i}}"  -->
+                                        {{i}}
+                                        <ng-container *ngFor="let insumo of insumos_config; let i = index">
+                                            <!-- <ng-container *ngIf="!insumos.includes(i.toString())"> -->
+                                            <option *ngIf="insumo.categoria == 'Insumo'" [value]="i">
+                                                {{insumo.nombre_insumo}}</option>
+                                            <!-- </ng-container> -->
+                                        </ng-container>
+                                    </select>
+
+                                </div>
+                            </div>
+                            <!-- d-flex align-items-center justify-content-center -->
+                            <div class="col-12 col-md-4">
+                                <div class="form-group local-forms">
+
+                                    <label>Cantidad</label>
+                                    <input class="form-control insumos" [(ngModel)]="insumosCantidad[i]"
+                                        name="cantidad_insumo_{{i}}" [ngModelOptions]="{standalone: true}" type="number"
+                                        min="0" [max]="max[i]">
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-2">
+                                <!-- *ngIf="insumosFront.length != i+1" -->
+                                <div class="form-group local-forms">
+                                    <label class="form-check-label">
+                                        <input type="checkbox" class="read-more d-none" (change)="removeInsumo(i)"
+                                            name="add_involucrado">Quitar<i class="fa fa-remove ms-2"></i>
+                                    </label>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-12">
+                        <div class="form-heading text-center pb-3">
+                            <label class="form-check-label">
+                                <input type="checkbox" class="read-more d-none"
+                                    (change)="addInsumoFront(insumosFront.length-1)" name="add_involucrado">Agregar
+                                insumo
+                                <mat-spinner *ngIf="cargandoEmpresa" diameter="30"></mat-spinner>
+                                <i *ngIf="!cargandoEmpresa" class="fa fa-add ms-2"></i>
+                            </label>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="row">
+
+                    <hr><br>
+                    <div class="form-group">
+                        <h5>Involucrados</h5>
+                    </div>
+
+
+                    <div *ngFor="let involucrado of involucradosFront; let i = index">
+                        <div class="row">
+                            <div class="col-12 col-md-9">
+                                <div class="form-group local-forms">
+                                    <mat-form-field>
+                                        <mat-label>Involucrado {{i+1}}: <span class="login-danger">*</span></mat-label>
+                                        <input class="involucrados" type="text" matInput [formControl]="control[i]"
+                                            [matAutocomplete]="auto" [value]="valueInputInvlcrds[i] || ''">
+                                        <!-- [(ngModel)]="selectedUser" name="selectedUser"> -->
+                                        <mat-autocomplete (optionSelected)="onOptionSelected($event)"
+                                            autoActiveFirstOption #auto="matAutocomplete">
+                                            <ng-container *ngFor="let usuario of filcountries$ | async">
+                                                <mat-option *ngIf="!involucradosFront.includes(usuario.id.toString())"
+                                                    [value]="(usuario.id + '. ' + usuario.name + ' - ' + usuario.puesto)">
+                                                    {{usuario.id + '. ' + usuario.name+'
+                                                    '+usuario.app_paterno+'
+                                                    '+usuario.app_materno + ' ● ' + usuario.puesto}}
+
+                                                    <!-- aqui poner un for donde se compare y asi se oculten o agreguen los usuarios -->
+                                                </mat-option>
+                                            </ng-container>
+                                        </mat-autocomplete>
+                                    </mat-form-field>
+                                </div>
+                            </div>
+
+                            <div class="col-12 col-md-3">
+                                <!-- *ngIf="involucradosFront.length != i+1" -->
+                                <div class="form-group local-forms">
+                                    <label class="form-check-label">
+                                        <input type="checkbox" class="read-more d-none" (change)="removeInvolucrado(i)"
+                                            name="add_involucrado">Quitar<i class="fa fa-add ms-2"></i>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+                        <div class="form-heading text-center pb-3">
+                            <label class="form-check-label">
+                                <input type="checkbox" class="read-more d-none"
+                                    (change)="addInvolucradoFront(involucradosFront.length)"
+                                    name="add_involucrado">Agregar
+                                involucrado<i class="fa fa-add ms-2"></i>
+                            </label>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="form-group row" *ngIf="valid_form_success">
+                    <div class="col-md-10">
+                        <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                            <strong>!</strong> {{ text_validation }}.
+                            <button type="button" (click)="disabled();" class="btn-close" data-bs-dismiss="alert"
+                                aria-label="Close">
+                                <span aria-hidden="true"> </span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group row" *ngIf="text_validation">
+                    <div class="col-md-10">
+                        <div class="alert alert-success alert-dismissible fade show" role="alert">
+                            <strong>EXITO!</strong> {{ text_validation }}
+                            <button type="button" (click)="disabled();" class="btn-close" data-bs-dismiss="alert"
+                                aria-label="Close">
+                                <span aria-hidden="true"> </span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <div class="col-md-12 text-end">
+                        <button class="btn btn-primary" (click)="save()"> Programar reunión </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="card-box mb-0">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="full-cal" id="calendar">
+                        <full-calendar [options]="options"></full-calendar>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

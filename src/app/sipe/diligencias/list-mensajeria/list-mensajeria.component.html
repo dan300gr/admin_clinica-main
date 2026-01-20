@@ -1,0 +1,321 @@
+ 
+      
+
+        <!-- Page Header (comentado)
+        <div class="page-header">
+            <div class="row">
+                <div class="col-sm-12">
+                    <ul class="breadcrumb">
+                        <li class="breadcrumb-item"><a [routerLink]="['../list-mensajeria']">Mensajeria </a></li>
+                        <li class="breadcrumb-item"><i class="feather icon-chevron-right"></i></li>
+                        <li class="breadcrumb-item active">Ver mensajeria</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        -->
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="card">
+                    <div class="card-body">
+                        <form>
+                            <div class="row">
+                                <div class="col-12">
+                                    <div class="row">
+                                        <div class="form-heading col-12 col-sm-6 col-md-6 col-xl-6">
+                                            <h4>Datos de Mensajeria</h4>
+                                        </div>
+                                        <div class="col-12 col-sm-3 col-md-3 col-xl-3">
+                                            <div class="form-group local-forms">
+                                                <label>Dia <span class="login-danger">*</span></label>
+                                                <input class="form-control datetimepicker" name="fecha_final"
+                                                    [(ngModel)]="fecha_final" type="text" matInput
+                                                    [matDatepicker]="pickerFin" (dateChange)="onDateSelected()">
+                                                <mat-datepicker #pickerFin></mat-datepicker>
+                                                <mat-datepicker-toggle matIconSuffix
+                                                    [for]="pickerFin"></mat-datepicker-toggle>
+                                            </div>
+                                        </div>
+                                        <div class="col-12 col-sm-3 col-md-3 col-xl-3">
+                                            <div class="form-group rounded-pill local-forms">
+                                                <h6>Ver diligencias que <span class="login-danger">{{ !verFinalizan ?
+                                                        'Finalizan' : 'Inician' }}</span> el {{fecha_final | date:'d
+                                                    MMM'}}</h6>
+                                                <div class="input-group">
+                                                    <button class="btn btn-outline-secondary btn-sm input-group-text"
+                                                        [ngClass]="{'btn-secondary btn-sm': !verFinalizan, 'no-hover': verFinalizan}"
+                                                        (click)="verFinalizan = true; onDateSelected()">inician</button>
+                                                    <button class="btn btn-outline-secondary btn-sm input-group-text"
+                                                        [ngClass]="{'btn-secondary btn-sm': verFinalizan, 'no-hover': !verFinalizan}"
+                                                        (click)="verFinalizan = false; onDateSelected()">finalizan</button>
+                                                </div>
+                                                <style>
+                                                    .no-hover:hover {
+                                                        background-color: inherit !important;
+                                                        color: inherit !important;
+                                                        cursor: default;
+                                                    }
+                                                </style>
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-12 col-md-12 col-xl-12">
+                                    <div class="row">
+
+                                        <div class="form-group col-12 col-xs-4 col-md-6">
+                                            <h5>ubicaciones</h5>
+                                        </div>
+                                        <div class="col-12 col-xs-8 col-md-6" *ngIf="diligencia_aprobada">
+                                            <!-- Botones de filtros de búsqueda -->
+                                            <div class="d-flex justify-content-around flex-wrap" role="group"
+                                                aria-label="Filtros de búsqueda">
+                                                <i class="feather icon-filter"></i>
+                                                <button type="button" class="btn btn-outline-info rounded-pill"
+                                                    [ngClass]="{'btn-info': selectedFilter[0] === 'todas'}"
+                                                    (click)="filtrar(0)">Pendiente</button>
+                                                <button type="button" class="btn btn-outline-info rounded-pill"
+                                                    [ngClass]="{'btn-info': selectedFilter[1] === 'todas'}"
+                                                    (click)="filtrar(1)">Procesando</button>
+                                                <button type="button" class="btn btn-outline-info rounded-pill"
+                                                    [ngClass]="{'btn-info': selectedFilter[2] === 'todas'}"
+                                                    (click)="filtrar(2)">Finalizado</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+
+
+                                        <div class="col-12 col-sm-12 col-md-12 col-xl-12 ">
+                                            <google-map height="500px" [width]="'100%'" [center]="center" [zoom]="zoom"
+                                                (mapClick)="onMapClick($event)">
+
+                                                <div *ngFor="let direccion of directionsResults; let i = index">
+                                                    <div
+                                                        *ngIf="(this.filtro_pendiente[0] == '' && this.filtro_pendiente[1] == '' && this.filtro_pendiente[2] == '')
+                                                        || filtro_pendiente.includes(style_diligencia_ruta.estado[i]) || (!style_diligencia_ruta.estado[i] || style_diligencia_ruta.estado[i] == 'Aprobado')
+                                                        && filtro_pendiente[0]">
+
+                                                        <!-- arreglar que los colores se asignen bien a las rutas de acuerdo su estado -->
+                                                        <map-marker *ngIf="origin" [position]="origin[i]" [options]="{
+                                                            draggable: false,
+                                                            label: {
+                                                                color: markerOptions[i]?.color || '#000',
+                                                                fontWeight: markerOptions[i]?.weight || 'normal',
+                                                                text: (i+1)+''
+                                                            }
+                                                        }"></map-marker>
+                                                        <map-marker *ngIf="destination" [position]="destination[i]"
+                                                            [options]="{
+                                                            draggable: false,
+                                                            label: {
+                                                                color: markerOptions[i]?.color || '#000',
+                                                                fontWeight: markerOptions[i]?.weight || 'normal',
+                                                                text: (i+1)+''
+                                                            }
+                                                        }"></map-marker>
+
+                                                        <map-directions-renderer [directions]="direccion" [options]="{
+                                                        suppressMarkers: true,
+                                                        draggable: false,
+                                                        polylineOptions: {
+                                                            strokeColor: style_diligencia_ruta.color[i] ? style_diligencia_ruta.color[i] : this.polylineColors[i % this.polylineColors.length],
+                                                            strokeWeight: style_diligencia_ruta.peso[i] ? style_diligencia_ruta.peso[i] : 6,
+                                                            strokeOpacity: style_diligencia_ruta.opacidad[i] ? style_diligencia_ruta.opacidad[i] : .4
+                                                        } 
+                                                    }">
+                                                            <!-- *ngIf="directionsResults" -->
+                                                        </map-directions-renderer>
+                                                    </div>
+
+                                                </div>
+                                            </google-map>
+                                            <!-- <div>Latitude: {{display?.lat}}</div>
+                                            <div>Longitude: {{display?.lng}}</div> -->
+                                            <br />
+                                            <!-- <button (click)="reset()">Reiniciar selección</button> -->
+                                            <div class="row">
+                                                <div class="col-md-12">
+                                                    <div class="card">
+                                                        <div class="card-body">
+                                                            <div class="activity">
+                                                                <div class="activity-box">
+                                                                    <ul class="activity-list">
+                                                                        <li
+                                                                            *ngFor="let direccion of directionsResults; let i = index">
+                                                                            <ng-container *ngIf="(this.filtro_pendiente[0] == '' && this.filtro_pendiente[1] == '' && this.filtro_pendiente[2] == '')
+                                                                                || filtro_pendiente.includes(style_diligencia_ruta.estado[i]) || (!style_diligencia_ruta.estado[i] || style_diligencia_ruta.estado[i] == 'Aprobado')
+                                                                                && filtro_pendiente[0]">
+                                                                                <div class="activity-user">
+                                                                                    <!-- <a [routerLink]="routes.profile"
+                                                                                            title="Catherine Manseau"
+                                                                                            data-bs-toggle="tooltip"
+                                                                                            class="avatar">
+                                                                                        </a> -->
+                                                                                    <img alt="Catherine Manseau"
+                                                                                        src="assets/img/user-05.jpg"
+                                                                                        class="img-fluid rounded-circle">
+                                                                                </div>
+                                                                                <div
+                                                                                    class="activity-content timeline-group-blk">
+                                                                                    <div
+                                                                                        class="timeline-group flex-shrink-0">
+                                                                                        <h4>{{ style_diligencia_ruta.estado[i]
+                                                                                            || "Pendiente" }}</h4>
+                                                                                        <span
+                                                                                            class="time">{{style_diligencia_ruta.hora[i]}}</span>
+                                                                                    </div>
+                                                                                    <div
+                                                                                        class="comman-activitys flex-grow-1">
+                                                                                        <h3>De:
+                                                                                            <span>
+                                                                                                {{routeInfo[i].start}}
+                                                                                            </span> <br>
+                                                                                            Hacia:
+                                                                                            <span>
+                                                                                                {{routeInfo[i].end}}
+                                                                                            </span>
+                                                                                        </h3>
+                                                                                        <p>Observación:
+                                                                                            {{observacionShow[i]}}
+                                                                                        </p>
+                                                                                        <div class="activity-maps m-1">
+                                                                                            <div class="input-group">
+                                                                                                <textarea
+                                                                                                    class="form-control observacion"
+                                                                                                    name="" rows="1"
+                                                                                                    style="resize: none;"
+                                                                                                    *ngIf="!ban_finalizado_diligencia[i] || ban_iniciado_diligencia[i]"></textarea>
+                                                                                                <button
+                                                                                                    class="input-group-text"
+                                                                                                    (click)="cambiaEstadoDiligencia(style_diligencia_ruta.id_diligencia[i], i, 'Procesando')"
+                                                                                                    *ngIf="!ban_finalizado_diligencia[i] && diligencia_aprobada">iniciar</button>
+                                                                                                <button
+                                                                                                    class="input-group-text"
+                                                                                                    (click)="cambiaEstadoDiligencia(style_diligencia_ruta.id_diligencia[i], i, 'Finalizado')"
+                                                                                                    *ngIf="ban_iniciado_diligencia[i] && diligencia_aprobada">finalizar</button>
+                                                                                            </div>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </ng-container>
+                                                                        </li>
+                                                                        <!-- <li>
+                                                                                    <div class="activity-user">
+                                                                                        <a [routerLink]="routes.profile"
+                                                                                            title="Mike Litorus"
+                                                                                            data-bs-toggle="tooltip"
+                                                                                            class="avatar">
+                                                                                        </a>
+                                                                                        <img alt="Mike Litorus"
+                                                                                            src="assets/img/user-04.jpg"
+                                                                                            class="img-fluid rounded-circle">
+                                                                                    </div>
+                                                                                    <div
+                                                                                        class="activity-content timeline-group-blk">
+                                                                                        <div
+                                                                                            class="timeline-group flex-shrink-0">
+                                                                                            <h4>20 Oct 2022</h4>
+                                                                                            <span class="time">2.20
+                                                                                                PM</span>
+                                                                                        </div>
+                                                                                        <div
+                                                                                            class="comman-activitys flex-grow-1">
+                                                                                            <h3>Rio Williams <span>
+                                                                                                    Posted a Blog about
+                                                                                                    Corona Safety
+                                                                                                    Measurements</span>
+                                                                                            </h3>
+                                                                                            <p>Lorem ipsum dolor sit
+                                                                                                amet, consectetur
+                                                                                                adipiscing elit, sed do
+                                                                                                eiusmod</p>
+                                                                                            <ul
+                                                                                                class="latest-posts latest-posts-act mt-2">
+                                                                                                <li>
+                                                                                                    <div
+                                                                                                        class="post-thumb">
+                                                                                                        <a
+                                                                                                            href="javascript:;">
+                                                                                                            <img class="img-fluid"
+                                                                                                                src="assets/img/blog/blog-8.jpg"
+                                                                                                                alt="">
+                                                                                                        </a>
+                                                                                                    </div>
+                                                                                                    <div
+                                                                                                        class="post-info">
+                                                                                                        <div
+                                                                                                            class="date-posts">
+                                                                                                            <h5>Safety
+                                                                                                            </h5>
+                                                                                                            <span
+                                                                                                                class="ms-2">10
+                                                                                                                Oct
+                                                                                                                2022</span>
+                                                                                                        </div>
+                                                                                                        <h4>
+                                                                                                            <a
+                                                                                                                href="javascript:;">Keep
+                                                                                                                Hand
+                                                                                                                Sanitizers
+                                                                                                                Away
+                                                                                                                from
+                                                                                                                Young
+                                                                                                                Children</a>
+                                                                                                        </h4>
+                                                                                                        <p> Read more in
+                                                                                                            8 Minutes<i
+                                                                                                                class="fa fa-long-arrow-right ms-2"></i>
+                                                                                                        </p>
+                                                                                                    </div>
+                                                                                                </li>
+                                                                                            </ul>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                </li> -->
+                                                                        <!-- </div>
+                                                                            </div> -->
+                                                                    </ul>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+
+                                                        <!-- 
+                                                        <div class="col-6">
+                                                            <h6></h6>
+                                                            {{i+1}} DE: {{routeInfo[i].start}} <br>A:
+                                                            {{routeInfo[i].end}}
+                                                            <h6>Observación: {{observacionShow[i]}}</h6>
+                                                        </div>
+                                                        <div class="col-6">
+                                                            <button
+                                                                (click)="cambiaEstadoDiligencia(style_diligencia_ruta.id_diligencia[i], i, 'Procesando')"
+                                                                *ngIf="!ban_finalizado_diligencia[i]">iniciar</button>
+                                                            <button
+                                                                (click)="cambiaEstadoDiligencia(style_diligencia_ruta.id_diligencia[i], i, 'Finalizado')"
+                                                                *ngIf="ban_iniciado_diligencia[i]">finalizar</button>
+                                                            <textarea class="form-control observacion" name="" rows="2"
+                                                                *ngIf="!ban_finalizado_diligencia[i] || ban_iniciado_diligencia[i]"></textarea>
+                                                        </div> -->
+                                                    </div>
+                                                </div>
+                                                <br />
+                                            </div>
+                                            <div class="row">
+
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    <!-- </div>
+</div> -->

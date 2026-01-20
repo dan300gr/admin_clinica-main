@@ -1,0 +1,108 @@
+ 
+    <!-- <div class="content">
+        <div class="row">
+            <div class="col-sm-8 col-12">
+                <ul class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="">Atención médica </a></li>
+                    <li class="breadcrumb-item"><i class="feather icon-chevron-right"></i></li>
+                    <li class="breadcrumb-item active">Editar cita</li>
+                </ul>
+            </div>
+        </div> -->
+        <div class="row">
+            <div class="col-lg-6">
+                <div class="card-box">
+                    <h4 class="card-title">Programar cita</h4>
+                    <form action="#">
+                        <br>
+                        <div class="row">
+                            
+                            <div class="col-12 col-md-12 col-xl-4">
+                                <div class="form-group local-forms">
+                                    <label>Tipo de cita <span class="login-danger">*</span></label>
+                                    <mat-select [(ngModel)]="tipo_cita_salud" [ngModelOptions]="{standalone: true}"
+                                        class="form-control select" placeholder="Selecciona el tipo de cita" (selectionChange)="contarCitas()">
+                                        <mat-option *ngFor="let data of tipo_cita_salud_select" [value]="data.value">
+                                            {{data.nombre}}
+                                        </mat-option>
+                                    </mat-select>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 col-xl-4">
+                                <div class="form-group local-forms">
+                                    <label>Fecha<span class="login-danger">*</span></label>
+                                    <input class="form-control datetimepicker" [(ngModel)]="fecha_inicial"
+                                        name="fecha_inicial" type="text" matInput [matDatepicker]="picker"
+                                        [matDatepickerFilter]="filtrarFechas" [min]="minDate" [max]="maxDate">
+                                    <mat-datepicker #picker></mat-datepicker>
+                                    <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 col-xl-4">
+                                <div class="form-group local-forms">
+                                    <label>Hora<span class="login-danger">*</span></label>
+                                    <input class="form-control" [(ngModel)]="hora_inicial" name="hora_inicial"
+                                        type="time" [min]="minDate" (change)="validarHora()" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            
+                        </div>
+                        <div class="form-group row" *ngIf="text_validation">
+                            <div class="col-md-12">
+                                <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                                    <strong>!</strong> {{ text_validation }}.
+                                    <button type="button" (click)="disabled();" class="btn-close"
+                                        data-bs-dismiss="alert" aria-label="Close">
+                                        <span aria-hidden="true"> </span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group row" *ngIf="text_validation_success">
+                            <div class="col-md-12">
+                                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                                    <strong>EXITO!</strong> {{ text_validation_success }}
+                                    <button type="button" (click)="disabled();" class="btn-close"
+                                        data-bs-dismiss="alert" aria-label="Close">
+                                        <span aria-hidden="true"> </span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group row" *ngIf="text_citas_superadas">
+                            <div class="col-md-12">
+                                <div class="alert alert-secondary alert-dismissible fade show" role="alert">
+                                    <strong>¡</strong> {{ text_citas_superadas }} <strong>!</strong>
+                                    <button type="button" (click)="disabled();" class="btn-close"
+                                        data-bs-dismiss="alert" aria-label="Close">
+                                        <span aria-hidden="true"> </span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group row" *ngIf="!citasSuperadas || !text_citas_superadas">
+                            <div class="col-md-12 text-end">
+                                <button class="btn btn-primary" (click)="save()"> Editar cita </button>
+                            </div>
+                        </div>
+
+                        
+                    </form>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="card-box mb-0">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="full-cal" id="calendar"><full-calendar [options]="options"></full-calendar>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    <!-- </div>
+</div> -->

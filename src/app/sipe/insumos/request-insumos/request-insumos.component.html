@@ -1,0 +1,130 @@
+
+
+
+                <!-- Page Header (comentado)
+        <div class="page-header">
+            <div class="row">
+                <div class="col-sm-12">
+                    <ul class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="#">Insumos </a></li>
+                        <li class="breadcrumb-item"><i class="feather icon-chevron-right"></i></li>
+                        <li class="breadcrumb-item active">Solicitar insumo</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        -->
+        <div class="row">
+            <div class="col-sm-5">
+                <div class="card">
+                    <div class="card-body">
+                        <form>
+                            <div class="row">
+                                <div class="col-12">
+                                    <div class="form-heading">
+                                        <h4>Solicitar insumo</h4>
+                                    </div>
+                                </div>
+
+                                <div class="col-12 col-md-6 col-xl-6">
+                                    <div class="form-group local-forms">
+                                        <label>Tipo de inventario <span class="login-danger">*</span></label>
+                                        <mat-select class="form-control select" [(ngModel)]="tipo_inventario"
+                                            placeholder="Seleccionar el tipo de inventario" name="tipo_inventario">
+                                            <mat-option value="Papeleria">
+                                                Papelería
+                                            </mat-option>
+                                            <mat-option value="Limpieza">
+                                                Limpieza
+                                            </mat-option>
+                                        </mat-select>
+                                    </div>
+
+                                </div>
+
+                                <div class="col-12 col-md-6">
+                                    <div class="form-group local-forms">
+                                        <label>Selecciona un insumo</label>
+                                        <mat-select [(ngModel)]="selectedId" name="selectedId" class="form-control"(selectionChange)="onInsumoSelected($event)">
+                                          <ng-container *ngFor="let insumo of insumos_config; let i = index">
+                                            <mat-option *ngIf="insumo.categoria === tipo_inventario" [value]="i">
+                                              {{insumo.nombre_insumo}}
+                                            </mat-option>
+                                          </ng-container>
+                                        </mat-select>
+
+                                    </div>
+                                </div>
+                                <!-- d-flex align-items-center justify-content-center -->
+                                <div class="col-12 col-md-3">
+                                    <div class="form-group local-forms">
+
+                                        <label>Cantidad</label>
+                                        <input class="form-control insumos" [(ngModel)]="insumoCantidad"
+                                            name="cantidad_insumo" [ngModelOptions]="{standalone: true}" type="number"
+                                            min="0" [max]="max">
+                                    </div>
+                                </div>
+
+                                <div class="col-12 col-md-12 col-xl-9">
+                                    <div class="form-group local-forms">
+                                        <label>Observaciones <span class="login-danger">*</span></label>
+                                        <textarea class="form-control" name="observaciones" rows="2"
+                                            [(ngModel)]="observacion" cols="30"></textarea>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-12 col-xl-12">
+
+                                    <div class="form-group row" *ngIf="valid_form">
+                                        <div class="col-md-10">
+                                            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                                                <strong>ERROR!</strong> es necesario los siguientes campos (Nombre,
+                                                email, Contraseña, foto)
+                                                <button type="button" (click)="disabled();" class="btn-close"
+                                                    data-bs-dismiss="alert" aria-label="Close">
+                                                    <span aria-hidden="true"> </span>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-group row" *ngIf="valid_form_success">
+                                        <div class="col-md-10">
+                                            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                                                <strong>EXITO!</strong> se agregó al inventario correctamente!
+                                                <button type="button" (click)="disabled();" class="btn-close"
+                                                    data-bs-dismiss="alert" aria-label="Close">
+                                                    <span aria-hidden="true"> </span>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-group row" *ngIf="text_validation">
+                                        <div class="col-md-10">
+                                            <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                                                <strong>!</strong> {{ text_validation }}.
+                                                <button type="button" (click)="disabled();" class="btn-close"
+                                                    data-bs-dismiss="alert" aria-label="Close">
+                                                    <span aria-hidden="true"> </span>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="doctor-submit text-end">
+                                        <button type="submit" class="btn btn-primary submit-form me-2"
+                                            (click)="save()">Registrar</button>
+                                        <!-- <button type="submit" class="btn btn-primary cancel-form">Cancel</button> -->
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+                        </div>
+
+        <app-list-insumos></app-list-insumos>
+    <!-- </div>
+</div> -->

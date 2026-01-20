@@ -1,0 +1,102 @@
+ 
+      
+
+        <!-- Page Header -->
+        <!-- <div class="page-header">
+            <div class="row">
+                <div class="col-sm-12">
+                    <ul class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="#">Usuarios</a></li>
+                        <li class="breadcrumb-item"><i class="feather icon-chevron-right"></i></li>
+                        <li class="breadcrumb-item active">Lista usuarios</li>
+                    </ul>
+                </div>
+            </div>
+        </div> -->
+        <!-- /Page Header -->
+
+        <div class="row">
+            <div class="col-sm-12">
+
+                <div class="card card-table show-entire">
+                    <div class="card-body">
+
+                        <!-- Table Header -->
+                        <div class="page-table-header mb-2">
+                            <div class="row align-items-center">
+                                <div class="col">
+                                    <div class="doctor-table-blk">
+                                        <h3>Usuarios</h3> 
+                                    </div>
+                                </div> 
+                            </div>
+                        </div>
+                        <!-- /Table Header -->
+
+                        <div class="table-responsive">
+                            <table id="dtabla"
+                                class="table border-0 custom-table comman-table datatable mb-0">
+                                <thead>
+                                    <tr>
+                                        <th>Folio nomina</th>
+                                        <th>Nombre</th>
+                                        <th>Archivo</th>
+                                        <th></th>
+                                        <th></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr *ngFor="let data of nominas_generals">
+                                        <td>{{data.folio_nomina}} </td>
+                                        <td class="profile-image"><a href="#"><img width="28" height="28"
+                                                    [src]="data.foto?data.foto:'assets/img/user-06.jpg'"
+                                                    class="rounded-circle m-r-5" alt=""> {{data.name + ' ' +' ' +
+                                                data.app_paterno + ' '+ data.app_materno}}</a></td>
+                                        <td> <button class="btn btn-warning submit-form me-2"
+                                                (click)="abrirPDF(data.archivo_nomina)"><i class="fa fa-eye m-r-5"></i>
+                                                Ver</button> </td>
+                                        <td class="text-end">
+                                            <div class="dropdown dropdown-action">
+                                                <a href="javascript:void(0);" class="action-icon dropdown-toggle"
+                                                    data-bs-toggle="dropdown" aria-expanded="false"><i
+                                                        class="fa fa-ellipsis-v"></i></a>
+                                                <div class="dropdown-menu dropdown-menu-end">
+                                                    <a class="dropdown-item"
+                                                        [routerLink]="[ 'edit-nomina/',data.id_recibo_nomina]"><i
+                                                            class="fa-solid fa-pen-to-square m-r-5"></i> Editar</a>
+                                                    <a class="dropdown-item" href="javascript:void(0);"
+                                                        (click)="selectNomina(data)" data-bs-toggle="modal"
+                                                        [attr.data-bs-target]="'#delete_nomina-'+data.id_recibo_nomina"><i
+                                                            class="fa fa-trash-alt m-r-5"></i> Eliminar</a>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <div [attr.id]="'delete_nomina-'+data.id_recibo_nomina" class="modal fade delete-modal"
+                                            role="dialog">
+                                            <div class="modal-dialog modal-dialog-centered">
+                                                <div class="modal-content">
+                                                    <div class="modal-body text-center">
+                                                        <img src="assets/img/sent.png" alt="" width="50" height="46">
+                                                        <h3 *ngIf="nomina_selected">Quieres eliminar el folio {{
+                                                            nomina_selected.folio_nomina }}?</h3>
+                                                        <div class="m-t-20"> <a href="javascript:void(0);"
+                                                                class="btn btn-white me-1"
+                                                                data-bs-dismiss="modal">Cancelar</a>
+                                                            <button type="submit" class="btn btn-danger"
+                                                                (click)="deleteUsuario()">Eliminar</button>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </tr>
+                                </tbody>
+                            </table>
+                         
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    <!-- </div>
+</div> -->

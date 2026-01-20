@@ -1,0 +1,290 @@
+ 
+    <!-- <div class="content">
+        <div class="row">
+            <div class="col-sm-8 col-12">
+                <ul class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="">Citas Medicas </a></li>
+                    <li class="breadcrumb-item"><i class="feather icon-chevron-right"></i></li>
+                    <li class="breadcrumb-item active">Añadir cita</li>
+                </ul>
+            </div>
+        </div> -->
+        <div class="row">
+            <div class="col-lg-6">
+                <div class="card-box">
+                    <h4 class="card-title">Agendar cita</h4>
+                    <form action="#">
+                        <br>
+                        <div class="row">
+
+
+                            <!-- medico libre
+                             psicologia 4 al mes
+
+                             nutrición dos al mes (una cada 15 días)
+
+                             -->
+                            <div class="col-12 col-md-12 col-xl-4">
+                                <div class="form-group local-forms">
+                                    <label>Fecha<span class="login-danger">*</span></label>
+                                    <input class="form-control datetimepicker" [(ngModel)]="fecha_inicial"
+                                        name="fecha_inicial" type="text" matInput [matDatepicker]="picker"
+                                        [matDatepickerFilter]="filtrarFechas" [min]="minDate" [max]="maxDate">
+                                    <mat-datepicker #picker></mat-datepicker>
+                                    <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 col-xl-4">
+                                <div class="form-group local-forms">
+                                    <label>Hora<span class="login-danger">*</span></label>
+                                    <input class="form-control" [(ngModel)]="hora_inicial" name="hora_inicial"
+                                        type="time" [min]="minDate" (change)="validarHora()" required>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 col-xl-4">
+                                <div class="form-group local-forms">
+                                    <label>Tipo de cita <span class="login-danger">*</span></label>
+                                    <mat-select [(ngModel)]="tipo_cita_salud" [ngModelOptions]="{standalone: true}"
+                                        class="form-control select" placeholder="Selecciona el tipo de cita" (selectionChange)="contarCitas()">
+                                        <mat-option *ngFor="let data of tipo_cita_salud_select" [value]="data.value">
+                                            {{data.nombre}}
+                                        </mat-option>
+                                    </mat-select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group row" *ngIf="text_validation">
+                            <div class="col-md-12">
+                                <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                                    <strong>¡</strong> {{ text_validation }}.
+                                    <button type="button" (click)="disabled();" class="btn-close"
+                                        data-bs-dismiss="alert" aria-label="Close">
+                                        <span aria-hidden="true"> </span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group row" *ngIf="text_validation_success">
+                            <div class="col-md-12">
+                                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                                    <strong>¡</strong> {{ text_validation_success }}
+                                    <button type="button" (click)="disabled();" class="btn-close"
+                                        data-bs-dismiss="alert" aria-label="Close">
+                                        <span aria-hidden="true"> </span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group row" *ngIf="text_citas_superadas">
+                            <div class="col-md-12">
+                                <!-- No additional alert here; alerts are defined below -->
+                                <!-- Tipos de alert disponibles: 
+                                     alert-success, alert-warning, alert-danger, alert-info, alert-primary, alert-secondary, alert-light, alert-dark 
+                                -->
+                                <div class="alert alert-secondary alert-dismissible fade show" role="alert">
+                                    <strong>!</strong> {{ text_citas_superadas }}
+                                    <button type="button" (click)="disabled();" class="btn-close"
+                                        data-bs-dismiss="alert" aria-label="Close">
+                                        <span aria-hidden="true"> </span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group row" *ngIf="!citasSuperadas || !text_citas_superadas">
+                            <div class="col-md-12 text-end">
+                                <button class="btn btn-primary" (click)="save()">Agregar cita </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="card-box">
+                    <h4 class="card-title">Mis citas</h4>
+                   
+                    <div class="card card-table show-entire">
+                        <div class="card-body">
+    
+                            <!-- Table Header -->
+                            <div class="page-table-header mb-2">
+                                <div class="row align-items-center">
+                                    <div class="col">
+                                        <div class="doctor-table-blk">
+                                            <h3>Citas</h3>
+                                            <div class="doctor-search-blk">
+                                                <div class="top-nav-search table-search-blk">
+                                                    <input class="form-control" placeholder="Buscar"
+                                                        [(ngModel)]="searchDataValue"
+                                                        (ngModelChange)="searchData(searchDataValue)">
+                                                    <a class="btn"><img src="assets/img/icons/search-normal.svg" alt=""></a>
+                                                </div>
+                                                <div class="add-group">
+                                                    <a routerLink="/roles/registro" class="btn btn-primary add-pluss ms-2"><img
+                                                            src="assets/img/icons/plus.svg" alt=""></a>
+                                                    <a (click)="PageSize()" class="btn btn-primary doctor-refresh ms-2"><img
+                                                            src="assets/img/icons/re-fresh.svg" alt=""></a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- /Table Header -->
+    
+                            <div class="table-responsive">
+                                <table matSort (matSortChange)="sortData($event)"
+                                    class="table border-0 custom-table comman-table datatable mb-0">
+                                    <thead>
+                                        <tr>
+                                            <th mat-sort-header="cita">cita </th>
+                                            <th mat-sort-header="fecha">Fecha</th>
+                                            <th mat-sort-header="numero">N° cita</th>
+                                            
+                                            <th></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr *ngFor="let data of citas_id_List">
+                                            <td>{{data.tipo_cita_salud  }}</td>
+                                            <td>{{ data.fecha_inicial }}</td>
+                                            <td>{{data.num_cita_salud}}</td>
+                                            <td class="text-end">
+                                                <div class="dropdown dropdown-action">
+                                                    <a href="javascript:void(0);" class="action-icon dropdown-toggle"
+                                                        data-bs-toggle="dropdown" aria-expanded="false"><i
+                                                            class="fa fa-ellipsis-v"></i></a>
+                                                    <div class="dropdown-menu dropdown-menu-end">
+                                                        <a class="dropdown-item" [routerLink]="[ 'edit-salud/',data.id_reporte_salud]"><i
+                                                                class="fa-solid fa-pen-to-square m-r-5"></i> Editar</a>
+                                                        <a class="dropdown-item" href="javascript:void(0);" (click)="selectRol(data)"
+                                                            data-bs-toggle="modal" [attr.data-bs-target]="'#delete_sala-'+data.id_reporte_salud"><i
+                                                                class="fa fa-trash-alt m-r-5"></i> Eliminar</a>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <div [attr.id]="'delete_sala-'+data.id_reporte_salud" class="modal fade delete-modal" role="dialog">
+                                                <div class="modal-dialog modal-dialog-centered">
+                                                    <div class="modal-content">
+                                                        <div class="modal-body text-center">
+                                                            <img src="assets/img/sent.png" alt="" width="50" height="46">
+                                                            <h3 *ngIf="cita_selected">Quieres eliminar el archivo {{ cita_selected.name }}?</h3>
+                                                            <div class="m-t-20"> <a href="javascript:void(0);" class="btn btn-white me-1" data-bs-dismiss="modal">Cancelar</a>
+                                                                <button type="submit" class="btn btn-danger" (click)="deleteCita()">Eliminar</button>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                                <div class="table_footer">
+                                    <div class="col-sm-12 col-md-5">
+                                        <div class="dataTables_info">
+                                            Showing {{ serialNumberArray[0] }} to
+                                            {{ serialNumberArray[serialNumberArray.length - 1] }} of
+                                            {{ totalData }} entries
+                                        </div>
+                                    </div>
+    
+                                    <div class="col-sm-12 col-md-7">
+                                        <div class="pagination_section">
+                                            <ul class="pagination">
+                                                <li class="page-item" [ngClass]="{
+                                              disabled: currentPage === 1
+                                            }">
+                                                    <a (click)="getMoreData('previous')" class="page-link"
+                                                        href="javascript:void(0);" tabindex="-1">Previous</a>
+                                                </li>
+    
+                                                <ng-container *ngFor="let item of pageNumberArray; let i = index">
+                                                    <li class="page-item" [class.active]="item === currentPage" [ngClass]="
+                                                (pageNumberArray[currentPage - 2] > item &&
+                                                  item !== 1 &&
+                                                  pageNumberArray.length > 6) ||
+                                                (pageNumberArray[currentPage] < item &&
+                                                  item !== 1 &&
+                                                  pageNumberArray.length > 6 &&
+                                                  pageNumberArray.length !== item)
+                                                  ? 'hide-page-no'
+                                                  : 'show-page-no'
+                                              ">
+                                                        <a (click)="moveToPage(item)" class="page-link"
+                                                            href="javascript:void(0);">
+                                                            {{ item }}
+                                                        </a>
+                                                    </li>
+                                                    <li class="page-item" *ngIf="
+                                                i === 0 &&
+                                                pageNumberArray.length > 6 &&
+                                                currentPage > 2
+                                              " [hidden]="currentPage === 1" (click)="moveToPage(currentPage - 2)">
+                                                        <a class="page-link" href="javascript:void(0);">
+                                                            ...
+                                                        </a>
+                                                    </li>
+                                                    <li *ngIf="
+                                                i === pageNumberArray.length - 2 &&
+                                                pageNumberArray.length > 6
+                                              " [hidden]="
+                                                currentPage >=
+                                                  pageNumberArray[pageNumberArray.length - 2] ||
+                                                totalData <
+                                                  serialNumberArray[serialNumberArray.length - 1]
+                                              " class="page-item" (click)="moveToPage(currentPage + 2)">
+                                                        <a class="page-link" href="javascript:void(0);">
+                                                            ...
+                                                        </a>
+                                                    </li>
+                                                </ng-container>
+    
+                                                <li class="page-item" [ngClass]="{
+                                              disabled:
+                                                currentPage ===
+                                                  pageNumberArray[pageNumberArray.length - 1] ||
+                                                  citas_id_List.length === 0
+                                            }">
+                                                    <a (click)="getMoreData('next')" class="page-link"
+                                                        href="javascript:void(0);">Next
+                                                    </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            
+            <div class="col-lg-6">
+                <div class="card-box mb-0">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="full-cal" id="calendar"><full-calendar [options]="options"></full-calendar>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- <div class="modal fade none-border" id="event-modal">
+                    <div class="modal-dialog">
+                        <div class="modal-content modal-md">
+                            <div class="modal-header">
+                                <h4 class="modal-title">Add Event</h4>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                            </div>
+                            <div class="modal-body"></div>
+                            <div class="modal-footer text-center">
+                                <button type="button" class="btn btn-primary submit-btn save-event">Create
+                                    event</button>
+                                <button type="button" class="btn btn-danger btn-lg delete-event"
+                                    data-bs-dismiss="modal">Delete</button>
+                            </div>
+                        </div>
+                    </div>
+                </div> -->
+            </div>
+        </div>
+    <!-- </div>
+</div> -->

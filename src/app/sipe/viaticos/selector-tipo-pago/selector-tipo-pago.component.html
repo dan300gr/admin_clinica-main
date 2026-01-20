@@ -1,0 +1,179 @@
+<div class="row">
+   
+
+   <div class="col-12 col-md-12 col-xl-12 mb-3">
+      <div class="form-group select-gender">
+         <label class="gen-label">Formas de pago <span class="login-danger">*</span></label>
+         <div class="form-check-inline">
+            <label class="form-check-label">
+               <input type="radio" name="formas_pago" value="EFECTIVO" [(ngModel)]="formasPagoSelect"
+                  class="form-check-input">EFECTIVO
+            </label>
+         </div>
+         <div class="form-check-inline">
+            <label class="form-check-label">
+               <input type="radio" name="formas_pago" value="CHEQUE" [(ngModel)]="formasPagoSelect"
+                  class="form-check-input">CHEQUE
+            </label>
+         </div>
+         <div class="form-check-inline">
+            <label class="form-check-label">
+               <input type="radio" name="formas_pago" value="TRANSFERENCIA" [(ngModel)]="formasPagoSelect"
+                  class="form-check-input">TRANSFERENCIA
+            </label>
+         </div>
+         <div class="form-check-inline">
+            <label class="form-check-label">
+               <input type="radio" name="formas_pago" value="TARJETA" [(ngModel)]="formasPagoSelect"
+                  class="form-check-input">TARJETA DÉBITO
+               / CREDITO
+            </label>
+         </div>
+         <div class="form-check-inline">
+            <label class="form-check-label">
+               <input type="radio" name="formas_pago" value="PARCIALIDADES" [(ngModel)]="formasPagoSelect"
+                  class="form-check-input">PARCIALIDADES
+               (en crédito)
+            </label>
+         </div>
+      </div>
+   </div>
+
+
+   <!-- ******************************** PAGO EN EFECTIVO   ********************************* -->
+   <div class="row" *ngIf="formasPagoSelect == 'EFECTIVO'">
+
+      <div class="col-12">
+         <div class="form-heading text-center pb-3">
+            <h5>Pago en efectivo</h5>
+         </div>
+      </div>
+
+      <div class="col-12 col-md-4 col-xl-4">
+         <div class="form-group select-gender">
+            <label class="gen-label">Factura <span class="login-danger">*</span></label>
+            <div class="form-check-inline">
+               <label class="form-check-label">
+                  <input type="radio" name="facturaGasto" value="Si" [(ngModel)]="facturaGasto" class="form-check-input">Si
+               </label>
+            </div>
+            <div class="form-check-inline">
+               <label class="form-check-label">
+                  <input type="radio" name="facturaGasto" value="No" [(ngModel)]="facturaGasto" class="form-check-input">No
+               </label>
+            </div>
+         </div>
+      </div>
+
+
+
+   </div>
+
+   <!-- ******************************** PAGO CON CHEQUE O TRANSFERENCIA   ********************************* -->
+
+
+   <div class="row" *ngIf="formasPagoSelect == 'CHEQUE' || formasPagoSelect == 'TRANSFERENCIA' ">
+      <div class="col-12">
+         <div class="form-heading text-center pb-3">
+            <h5>Pago con cheque/transferencia</h5>
+         </div>
+      </div>
+
+      <div class="col-12 col-md-6 col-xl-6">
+         <div class="form-group local-forms">
+            <label>Beneficiario <span class="login-danger">*</span></label>
+            <input class="form-control" [(ngModel)]="beneficiarioGasto" name="beneficiarioGasto" type="text" required>
+         </div>
+      </div>
+      <div class="col-12 col-md-6 col-xl-6">
+         <div class="form-group local-forms">
+            <label>RFC <span class="login-danger">*</span></label>
+            <input class="form-control" [(ngModel)]="rfc" name="rfc" type="text" required>
+         </div>
+      </div>
+
+      <div class="col-12 col-md-6 col-xl-6">
+         <div class="form-group local-forms">
+            <label>Banco <span class="login-danger">*</span></label>
+            <input class="form-control" [(ngModel)]="bancoGasto" name="bancoGasto" type="text" required>
+         </div>
+      </div>
+
+      <div class="col-12 col-md-6 col-xl-6" *ngIf="formasPagoSelect == 'CHEQUE'">
+         <div class="form-group local-forms">
+            <label>No cuenta <span class="login-danger">*</span></label>
+            <input class="form-control" [(ngModel)]="cuentaGasto" name="cuentaGasto" type="text" required>
+         </div>
+      </div>
+
+      <div class="col-12 col-md-6 col-xl-6" *ngIf="formasPagoSelect == 'TRANSFERENCIA'">
+         <div class="form-group local-forms">
+            <label>Clabe Interbancario/tarjeta <span class="login-danger">*</span></label>
+            <input class="form-control" [(ngModel)]="clabeGasto" name="clabeGasto" type="text" required>
+         </div>
+      </div>
+   </div>
+   <!-- ******************************** débito / crédito adaptado ********************************* -->
+
+   <div class="row" *ngIf="formasPagoSelect == 'TARJETA'">
+      <div class="col-12">
+         <div class="form-heading text-center pb-3">
+            <h5>Pago con tarjeta débito/crédito</h5>
+         </div>
+      </div>
+
+      <div class="col-12 col-md-6 col-xl-6">
+         <div class="form-group local-forms">
+            <label>Beneficiario <span class="login-danger">*</span></label>
+            <input class="form-control" [(ngModel)]="beneficiarioGasto" name="beneficiarioGasto" type="text" required>
+         </div>
+      </div>
+      <!-- <div class="col-12 col-md-6 col-xl-6">
+           <div class="form-group local-forms">
+               <label>RFC <span class="login-danger">*</span></label>
+               <input class="form-control" [(ngModel)]="rfc" name="rfc"
+                   type="text" required>
+           </div>
+       </div>
+
+       <div class="col-12 col-md-6 col-xl-6">
+           <div class="form-group local-forms">
+               <label>Banco <span class="login-danger">*</span></label>
+               <input class="form-control" [(ngModel)]="bancoGasto" name="bancoGasto" type="text"
+                   required>
+           </div>
+       </div> -->
+
+      <div class="col-12 col-md-6 col-xl-6">
+         <div class="form-group local-forms">
+            <label>No. de tarjeta <span class="login-danger">*</span></label>
+            <input class="form-control" [(ngModel)]="numeroTarjeta" name="numeroTarjeta" type="text" required>
+         </div>
+      </div>
+
+   </div>
+   <!-- ******************************** crédito adaptado ********************************* -->
+
+   <div class="row" *ngIf="formasPagoSelect == 'PARCIALIDADES'">
+      <div class="col-12">
+         <div class="form-heading text-center pb-3">
+            <h5>Pago a parcialidades</h5>
+         </div>
+      </div>
+      <div class="row justify-content-center ms-1">
+         <div class="col-12 col-md-4 col-xl-4">
+            <div class="form-group local-forms">
+               <label>anticipo <span class="login-danger">*</span></label>
+               <input class="form-control" [(ngModel)]="anticipo" name="anticipo" type="text" required>
+            </div>
+         </div>
+         <div class="col-12 col-md-4 col-xl-4">
+            <div class="form-group local-forms">
+               <label>Diferencia <span class="login-danger">*</span></label>
+               <input class="form-control" [(ngModel)]="diferenciaGasto" name="diferenciaGasto" type="text" required>
+            </div>
+         </div>
+      </div>
+
+   </div>
+</div>

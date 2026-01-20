@@ -1,0 +1,164 @@
+<!-- <div class="page-wrapper"> -->
+      
+
+        <!-- Page Header -->
+        <!-- <div class="page-header">
+            <div class="row">
+                <div class="col-sm-12">
+                    <ul class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="#">Empresas </a></li>
+                        <li class="breadcrumb-item"><i class="feather icon-chevron-right"></i></li>
+                        <li class="breadcrumb-item active">Añadir empresa</li>
+                    </ul>
+                </div>
+            </div>
+        </div> -->
+        <!-- /Page Header -->
+        <div class="row">
+            <div class="col-sm-12">
+
+                <div class="card">
+                    <div class="card-body">
+                        <form>
+                            <div class="row">
+                                <div class="col-12">
+                                    <div class="form-heading">
+                                        <h4>Registrar empresa</h4>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-12 col-xl-12 mb-5 text-center" *ngIf="imagen_prev">
+                                    <img [src]="imagen_prev" width="250" alt="" srcset="">
+                                </div>
+                                <div class="col-12 col-md-6 col-xl-4">
+                                    <div class="form-group local-forms">
+                                        <label>Nombre empresa <span class="login-danger">*</span></label>
+                                        <input class="form-control" [(ngModel)]="nombre_empresa" name="nombre_empresa"
+                                            type="text">
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-6 col-xl-4">
+                                    <div class="form-group local-forms">
+                                        <label>RFC <span class="login-danger">*</span></label>
+                                        <input class="form-control" [(ngModel)]="rfc_empresa" name="rfc_empresa"
+                                            type="text">
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-6 col-xl-4">
+                                    <div class="form-group local-top-form">
+                                        <label class="local-top">Logo <span class="login-danger">*</span></label>
+                                        <div class="settings-btn upload-files-avator">
+                                            <input type="file" accept="image/*" [(ngModel)]="imagen_logo"
+                                                name="imagen_logo" id="file" (change)="loadFile($event)"
+                                                class="hide-input">
+                                            <label for="file" class="upload">Subir archivo</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-sm-6">
+                                    <div class="form-group local-forms">
+                                        <label>Dirección <span class="login-danger">*</span></label>
+                                        <textarea class="form-control" [(ngModel)]="direccion_empresa"
+                                            name="direccion_empresa" rows="3" cols="30"></textarea>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-sm-6">
+                                    <div class="form-group local-forms">
+                                        <label>Link Ubicación <span class="login-danger">*</span></label>
+                                        <input class="form-control" [(ngModel)]="url_maps" name="url_maps" type="text">
+                                    </div>
+                                </div>
+
+                                <div class="col-12 col-md-6 col-xl-6">
+                                    <div class="form-group local-forms">
+                                        <label>SSD WIFI <span class="login-danger">*</span></label>
+                                        <input class="form-control" [(ngModel)]="ssd_wiffi" name="ssd_wiffi"
+                                            type="text">
+                                    </div>
+                                </div>
+
+                                <div class="col-12 col-md-6 col-xl-6">
+                                    <div class="form-group local-forms">
+                                        <label>Contraseña WIFI <span class="login-danger">*</span></label>
+                                        <input class="form-control" [(ngModel)]="pass_wiffi" name="pass_wiffi"
+                                            type="text">
+                                    </div>
+                                </div>
+
+                                <div class="col-12">
+                                    <div class="form-heading text-center pb-3">
+                                        <h5>Servicios</h5>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-6 col-xl-4">
+                                    <div class="form-group local-forms">
+                                        <label>Número telefónico <span class="login-danger">*</span></label>
+                                        <input class="form-control" [(ngModel)]="celular_empresa" name="celular_empresa"
+                                            type="text">
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-6 col-xl-4">
+                                    <div class="form-group local-forms">
+                                        <label>N° servicio de internet <span class="login-danger">*</span></label>
+                                        <input class="form-control" [(ngModel)]="num_servicio_telefono"
+                                            name="num_servicio_telefono" type="text">
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-6 col-xl-4">
+                                    <div class="form-group local-forms">
+                                        <label>N° servicio de luz <span class="login-danger">*</span></label>
+                                        <input class="form-control" [(ngModel)]="num_servicio_luz"
+                                            name="num_servicio_luz" type="text">
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-12 col-xl-12">
+
+                                    <div class="form-group row" *ngIf="valid_form">
+                                        <div class="col-md-10">
+                                            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                                                <strong>ERROR!</strong> es necesario los siguientes campos (Nombre, Logo
+                                                , RFC)
+                                                <button type="button" (click)="disabled();" class="btn-close"
+                                                    data-bs-dismiss="alert" aria-label="Close">
+                                                    <span aria-hidden="true"> </span>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-group row" *ngIf="valid_form_success">
+                                        <div class="col-md-10">
+                                            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                                                <strong>EXITO!</strong> La empresa se ha editado correctamente!
+                                                <button type="button" (click)="disabled();" class="btn-close"
+                                                    data-bs-dismiss="alert" aria-label="Close">
+                                                    <span aria-hidden="true"> </span>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-group row" *ngIf="text_validation">
+                                        <div class="col-md-10">
+                                            <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                                                <strong>!</strong> {{ text_validation }}.
+                                                <button type="button" (click)="disabled();" class="btn-close"
+                                                    data-bs-dismiss="alert" aria-label="Close">
+                                                    <span aria-hidden="true"> </span>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="doctor-submit text-end">
+                                        <button type="button" (click)="save()"
+                                            class="btn btn-primary submit-form me-2">Editar</button>
+                                        <!-- <button type="submit" class="btn btn-primary cancel-form">Cancel</button> -->
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    <!-- </div>
+</div> -->

@@ -1,0 +1,664 @@
+
+<div class="row">
+  <div class="col-sm-12">
+    <div class="card">
+      <div class="card-body">
+        <div class="row">
+          <div class="col-md-12">
+            <div class="about-info"></div>
+
+            <div class="doctor-profile-head">
+              <div class="row">
+                <div class="col-lg-4 col-md-4">
+                  <div class="profile-user-box">
+                    <div class="profile-user-img">
+                      <img [src]="foto ? foto : 'assets/img/icons/camera-icon.svg'" alt="Profile">
+                      <div class="form-group doctor-up-files profile-edit-icon mb-0">
+                        <div class="uplod d-flex">
+                          <label class="file-upload profile-upbtn mb-0">
+                            <img [src]="foto ? foto : 'assets/img/icons/camera-icon.svg'" alt="Profile">
+                            <input type="file">
+                          </label>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="names-profiles">
+                      <h4>{{ nombre + ' ' + ap_ma + ' ' + ap_pa }}</h4>
+                      <h5>{{ rol }}</h5>
+                      <h6>{{ email }}</h6>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-lg-6 col-md-6 d-flex align-items-center">
+                  <div class="follow-group">
+                    <div class="doctor-follows">
+                      <h5>Departamento</h5>
+                      <h4>{{ departamento }}</h4>
+                    </div>
+                    <div class="doctor-follows">
+                      <h5>Puesto</h5>
+                      <h4>{{ puesto }}</h4>
+                    </div>
+                    <div class="doctor-follows">
+                      <h5>Ingreso</h5>
+                      <h4>{{ fecha_ingreso | date:'dd-MM-yyyy' }}</h4>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-lg-2 col-md-2 d-flex align-items-center">
+                  <div class="follow-btn-group">
+                    <button [routerLink]="['../../edit-usuarios/',usuario_id]" type="button" class="btn btn-info message-btns">Editar</button>
+                  </div>
+                </div>
+              </div> <!-- row -->
+            </div> <!-- doctor-profile-head -->
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <!-- Columna izquierda -->
+      <div class="col-lg-4">
+        <div class="doctor-personals-grp">
+          <div class="card">
+            <div class="card-body">
+              <div class="heading-detail">
+                <h4>Información laboral</h4>
+              </div>
+              <div class="personal-activity">
+                <div class="personal-icons status-grey">
+                  <img src="assets/img/icons/medal-01.svg" alt="">
+                </div>
+                <div class="views-personal">
+                  <h4>Empresa</h4>
+                  <h5>{{ nombre_empresa }}</h5>
+                </div>
+              </div>
+              <div class="personal-activity">
+                <div class="personal-icons status-green">
+                  <img src="assets/img/icons/medal-02.svg" alt="">
+                </div>
+                <div class="views-personal">
+                  <h4>Contratación</h4>
+                  <h5>{{ tipo_contratacion }}</h5>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="doctor-personals-grp">
+          <div class="card">
+            <div class="card-body">
+              <div class="heading-detail ">
+                <h4 class="mb-3">Información personal</h4>
+              </div>
+              <div class="about-me-list">
+                <ul class="list-space">
+                  <li>
+                    <h4>Fecha nacimiento</h4>
+                    <span>{{ fecha_nacimiento | date:'dd-MM-yyyy' }}</span>
+                  </li>
+                  <li>
+                    <h4>Género</h4>
+                    <span>{{ (genero == 1) ? 'Masculino' : 'Femenino' }}</span>
+                  </li>
+                  <li>
+                    <h4>Estado civil</h4>
+                    <span>{{ estado_civil }}</span>
+                  </li>
+                  <li>
+                    <h4>Número</h4>
+                    <span>{{ numero_cel }}</span>
+                  </li>
+                  <li>
+                    <h4>Dirección</h4>
+                    <span>{{ direccion }}</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="doctor-personals-grp">
+          <div class="card">
+            <div class="card-body">
+              <div class="heading-detail ">
+                <h4 class="mb-3">Contacto de emergencia</h4>
+              </div>
+              <div class="about-me-list">
+                <ul class="list-space">
+                  <li>
+                    <h4>Nombre</h4>
+                    <span>{{ nombre_emergencia + ' ' + ap_pa_emergencia + ' ' + ap_ma_emergencia }}</span>
+                  </li>
+                  <li>
+                    <h4>Parentesco</h4>
+                    <span>{{ parentesco }}</span>
+                  </li>
+                  <li>
+                    <h4>Contacto</h4>
+                    <span>{{ num_emergencia }}</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="doctor-personals-grp">
+          <div class="card-body">
+            <button class="btn btn-primary me-3" type="button">Dar de baja</button>
+            <button class="btn btn-secondary"
+                    [routerLink]="[routes.renovacionEncuesta]"
+                    [queryParams]="{ id: usuario_id }"
+                    type="button">
+              Encuesta de los 3 meses
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Columna derecha -->
+      <div class="col-lg-8">
+        <div class="doctor-personals-grp">
+          <div class="card">
+            <div class="card-body">
+              <div class="profile-tabs">
+                <div class="tab-content-set">
+                  <ul class="nav">
+                    <li>
+                      <a class="active" href="#about-cont" data-bs-toggle="tab">
+                        <span class="set-about-icon me-2"><img src="assets/img/icons/menu-icon-02.svg" alt=""></span>
+                        Reportes
+                      </a>
+                    </li>
+                    <li>
+                      <a href="#bottom-tab2" data-bs-toggle="tab">
+                        <span class="set-about-icon me-2"><img src="assets/img/icons/calendar.svg" alt=""></span>
+                        Incidencias
+                      </a>
+                    </li>
+                    <li>
+                      <a href="#bottom-tab3" data-bs-toggle="tab">
+                        <span class="set-about-icon me-2"><img src="assets/img/icons/menu-icon-16.svg" alt=""></span>
+                        Rol
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+
+                <div class="tab-content">
+                  <!-- ================== REPORTES ================== -->
+                  <div class="tab-pane show active" id="about-cont">
+                    <div class="reports-section">
+
+                      <!-- Filtros -->
+                      <div class="filters-bar">
+                        <div class="filters-row">
+                          <!-- Búsqueda -->
+                          <div class="filter-item w-100">
+                            <label class="filter-label">Buscar</label>
+                            <div class="input-icon">
+                              <input type="text" class="form-control" placeholder="Folio, asunto, detalle…"
+                                     [(ngModel)]="filtros.search" (ngModelChange)="setSearch($event)">
+                              <i class="feather icon-search"></i>
+                            </div>
+                          </div>
+
+                          <!-- Rango de fechas -->
+                          <div class="filter-item">
+                            <label class="filter-label">Desde</label>
+                            <input type="date" class="form-control"
+                                   [(ngModel)]="filtros.from" (ngModelChange)="setFrom($event)">
+                          </div>
+                          <div class="filter-item">
+                            <label class="filter-label">Hasta</label>
+                            <input type="date" class="form-control"
+                                   [(ngModel)]="filtros.to" (ngModelChange)="setTo($event)">
+                          </div>
+
+                          <!-- Tipos (multi) -->
+                          <div class="filter-item">
+                            <label class="filter-label">Tipo de reporte</label>
+                            <div class="multi-select pseudo" (click)="ui.tipoOpen = !ui.tipoOpen">
+                              <span *ngIf="!filtros.tipos.length">Todos</span>
+                              <ng-container *ngIf="filtros.tipos.length">
+                                <span class="chip" *ngFor="let t of filtros.tipos">{{ t }}</span>
+                              </ng-container>
+                              <i class="feather icon-chevron-down"></i>
+                            </div>
+                            <!-- Dropdown -->
+                            <div class="dropdown-panel" *ngIf="ui.tipoOpen">
+                              <div class="dropdown-search">
+                                <input type="text" class="form-control" placeholder="Filtrar tipos…"
+                                       [(ngModel)]="ui.tipoQuery">
+                              </div>
+                              <div class="dropdown-list">
+                                <label class="check-row" *ngFor="let t of tiposFiltrados()">
+                                  <input type="checkbox"
+                                         [checked]="filtros.tipos.includes(t)"
+                                         (change)="onTipoChange(t, $event)">
+                                  <span>{{ t }}</span>
+                                </label>
+                              </div>
+                              <div class="dropdown-actions">
+                                <button class="btn btn-sm btn-light" (click)="clearTipos()">Limpiar</button>
+                                <button class="btn btn-sm btn-primary" (click)="ui.tipoOpen=false">Aplicar</button>
+                              </div>
+                            </div>
+                          </div>
+
+                          <!-- Estado -->
+                          <div class="filter-item">
+                            <label class="filter-label">Estado</label>
+                            <select class="form-control"
+                                    [(ngModel)]="filtros.estado" (ngModelChange)="setEstado($event)">
+                              <option value="">Todos</option>
+                              <option *ngFor="let e of estados" [value]="e.value">{{ e.label }}</option>
+                            </select>
+                          </div>
+
+                          <!-- Vista -->
+                          <div class="filter-item">
+                            <label class="filter-label">Vista</label>
+                            <div class="btn-group btn-group-toggle">
+                              <button type="button" class="btn" [class.active]="ui.vista==='cards'" (click)="ui.vista='cards'">
+                                <i class="feather icon-grid"></i> Tarjetas
+                              </button>
+                              <button type="button" class="btn" [class.active]="ui.vista==='table'" (click)="ui.vista='table'">
+                                <i class="feather icon-list"></i> Tabla
+                              </button>
+                            </div>
+                          </div>
+                        </div>
+
+                        <!-- Resumen por estado -->
+                        <div class="status-chips">
+                          <span class="status-chip status-pendiente">Pendientes <b>{{ resumen.pendiente || 0 }}</b></span>
+                          <span class="status-chip status-proceso">En proceso <b>{{ resumen.proceso || 0 }}</b></span>
+                          <span class="status-chip status-resuelto">Resueltos <b>{{ resumen.resuelto || 0 }}</b></span>
+                          <span class="status-chip status-cancelado">Cancelados <b>{{ resumen.cancelado || 0 }}</b></span>
+                          <span class="status-chip status-total">Total <b>{{ resumen.total || 0 }}</b></span>
+                        </div>
+                      </div>
+
+                      <!-- Empty state -->
+                      <div class="empty-state" *ngIf="(itemsFiltrados.length || 0) === 0">
+                        <h4>Sin reportes que coincidan</h4>
+                        <p>Prueba cambiando el rango de fecha, los tipos o el estado.</p>
+                        <button class="btn btn-outline-primary" (click)="limpiarFiltros()">Restablecer filtros</button>
+                      </div>
+
+                      <!-- Resultados -->
+                      <ng-container *ngIf="(itemsFiltrados.length || 0) > 0">
+                        <!-- Cards -->
+                        <div class="cards-grid" *ngIf="ui.vista==='cards'">
+                          <div class="report-card" *ngFor="let r of itemsFiltrados">
+                            <div class="rc-head">
+                              <span class="badge-type">{{ r.tipo }}</span>
+                              <span class="badge-status" [class]="'state-'+r.estado">{{ r.estado | titlecase }}</span>
+                            </div>
+                            <div class="rc-body">
+                              <h5 class="rc-title">{{ r.asunto || 'Sin asunto' }}</h5>
+                              <p class="rc-meta">
+                                <span>#{{ r.folio }}</span> ·
+                                <span>{{ r.fecha | date:'dd/MM/yyyy' }}</span>
+                              </p>
+                              <p class="rc-desc">{{ r.descripcion || '—' }}</p>
+                            </div>
+                          </div>
+                        </div>
+
+                        <!-- Tabla -->
+                        <div class="table-responsive" *ngIf="ui.vista==='table'">
+                          <table class="table custom-table compact">
+                            <thead>
+                              <tr>
+                                <th>Folio</th>
+                                <th>Tipo</th>
+                                <th>Asunto</th>
+                                <th>Estado</th>
+                                <th>Fecha</th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              <tr *ngFor="let r of itemsFiltrados">
+                                <td>#{{ r.folio }}</td>
+                                <td>{{ r.tipo }}</td>
+                                <td class="truncate">{{ r.asunto || 'Sin asunto' }}</td>
+                                <td><span class="badge-status" [class]="'state-'+r.estado">{{ r.estado | titlecase }}</span></td>
+                                <td>{{ r.fecha | date:'dd/MM/yyyy' }}</td>
+                              </tr>
+                            </tbody>
+                          </table>
+                        </div>
+
+                        <!-- Paginación -->
+                        <div class="pagination-row">
+                          <button class="btn btn-light btn-sm" [disabled]="!paginator.prev" (click)="goPrev()">Anterior</button>
+                          <span class="page-indicator">Página {{ paginator.page || 1 }} de {{ paginator.pages || 1 }}</span>
+                          <button class="btn btn-light btn-sm" [disabled]="!paginator.next" (click)="goNext()">Siguiente</button>
+                        </div>
+                      </ng-container>
+
+                    </div>
+                  </div>
+
+
+                 <!-- ================== INCIDENCIAS ================== -->
+                  <div class="tab-pane" id="bottom-tab2">
+                    <div class="reports-section">
+
+                      <!-- Filtros locales -->
+                      <div class="filters-bar">
+                        <div class="filters-row" style="grid-template-columns: 1fr 0.6fr 0.6fr 0.5fr;">
+                          <!-- Búsqueda -->
+                          <div class="filter-item w-100">
+                            <label class="filter-label">Buscar</label>
+                            <div class="input-icon">
+                              <input
+                                type="text"
+                                class="form-control"
+                                placeholder="Motivo, estado…"
+                                [(ngModel)]="incFiltros.search"
+                                (ngModelChange)="setIncSearch($event)"
+                              />
+                              <i class="feather icon-search"></i>
+                            </div>
+                          </div>
+
+                          <!-- Desde -->
+                          <div class="filter-item">
+                            <label class="filter-label">Desde</label>
+                            <input
+                              type="date"
+                              class="form-control"
+                              [(ngModel)]="incFiltros.from"
+                              (ngModelChange)="setIncFrom($event)"
+                            />
+                          </div>
+
+                          <!-- Hasta -->
+                          <div class="filter-item">
+                            <label class="filter-label">Hasta</label>
+                            <input
+                              type="date"
+                              class="form-control"
+                              [(ngModel)]="incFiltros.to"
+                              (ngModelChange)="setIncTo($event)"
+                            />
+                          </div>
+
+                          <!-- Estado -->
+                          <div class="filter-item">
+                            <label class="filter-label">Estado</label>
+                            <select
+                              class="form-control"
+                              [(ngModel)]="incFiltros.estado"
+                              (ngModelChange)="setIncEstado($event)"
+                            >
+                              <option value="">Todos</option>
+                              <option value="Pendiente">Pendiente</option>
+                              <option value="En revisión">En revisión</option>
+                              <option value="Justificada">Justificada</option>
+                              <option value="No justificada">No justificada</option>
+                              <option value="Cerrada">Cerrada</option>
+                            </select>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- Empty state -->
+                      <div class="empty-state" *ngIf="(incidenciasFiltradas || []).length === 0">
+                        <h4>Sin incidencias para este usuario</h4>
+                        <p>No encontramos registros con los filtros actuales.</p>
+                      </div>
+
+                      <!-- Tabla -->
+                      <div class="table-responsive" *ngIf="(incidenciasFiltradas || []).length > 0">
+                        <table class="table custom-table compact">
+                          <thead>
+                            <tr>
+                              <th>Fecha</th>
+                              <th>Hora</th>
+                              <th>Motivo</th>
+                              <th>Estado</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <tr *ngFor="let row of incidenciasPage">
+                              <td>{{ (row.fecha_incidencia || '').split(' ')[0] }}</td>
+                              <td>{{ row.hora_incidencia || row.hora_entrada || '—' }}</td>
+                              <td class="text-wrap">{{ row.motivo_incidencia || '—' }}</td>
+                              <td>
+                                <span
+                                  class="badge-status"
+                                  [ngClass]="{
+                                    'state-pendiente':  getEstadoTextoInc(row).nombre === 'Pendiente',
+                                    'state-proceso':    getEstadoTextoInc(row).nombre === 'En revisión',
+                                    'state-resuelto':   getEstadoTextoInc(row).nombre === 'Justificada',
+                                    'state-cancelado':  getEstadoTextoInc(row).nombre === 'No justificada'
+                                  }"
+                                >
+                                  {{ getEstadoTextoInc(row).nombre }}
+                                </span>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+
+                      <!-- Paginación -->
+                      <div class="pagination-row" *ngIf="(incidenciasFiltradas || []).length > 0">
+                        <button class="btn btn-light btn-sm" [disabled]="!incPaginator.prev" (click)="goPrevInc()">Anterior</button>
+                        <span class="page-indicator">
+                          Página {{ incPaginator.page || 1 }} de {{ incPaginator.pages || 1 }}
+                        </span>
+                        <button class="btn btn-light btn-sm" [disabled]="!incPaginator.next" (click)="goNextInc()">Siguiente</button>
+                      </div>
+
+                    </div>
+                  </div>
+
+                  <!-- ================== ROL ================== -->
+                  <div class="tab-pane" id="bottom-tab3">
+                    <div class="card-box">
+                      <div class="names-profiles text-center mb-3">
+                        <h5>{{ rol }}</h5>
+                      </div>
+
+                      <div class="table-responsive">
+                        <table class="table table-bordered mb-0">
+                          <thead>
+                            <tr>
+                              <th>Departamento</th>
+                              <th>Sección</th>
+                              <th>Permisos</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <ng-container *ngFor="let side of sideBar">
+                              <tr>
+                                <td [rowSpan]="side.menu.length + 1">{{ side.tittle }}</td>
+                              </tr>
+                              <tr *ngFor="let menu of side.menu">
+                                <td>{{ menu.menuValue }}</td>
+                                <td>
+                                  <ng-container *ngIf="menu.subMenus && menu.subMenus.length > 0">
+                                    <ng-container *ngFor="let sub of menu.subMenus">
+                                      <div class="checkbox" *ngIf="permissions.includes(sub.permision)">
+                                        <label>
+                                          <input type="checkbox"
+                                                 [checked]="permissions.includes(sub.permision)"
+                                                 name="checkbox">
+                                          {{ sub.menuValue }}
+                                        </label>
+                                      </div>
+                                    </ng-container>
+                                  </ng-container>
+                                  <div *ngIf="menu.subMenus && menu.subMenus.length == 0">
+                                    <div class="checkbox" *ngIf="permissions.includes(menu.permision)">
+                                      <label>
+                                        <input type="checkbox"
+                                               [checked]="permissions.includes(menu.permision)"
+                                               name="checkbox">
+                                        {{ menu.menuValue }}
+                                      </label>
+                                    </div>
+                                  </div>
+                                </td>
+                              </tr>
+                            </ng-container>
+                          </tbody>
+                        </table>
+                      </div>
+
+                    </div>
+                  </div>
+
+                </div> <!-- tab-content -->
+              </div> <!-- profile-tabs -->
+            </div> <!-- card-body -->
+          </div> <!-- card -->
+        </div> <!-- doctor-personals-grp -->
+      </div> <!-- col-lg-8 -->
+    </div> <!-- row -->
+  </div> <!-- col-sm-12 -->
+</div>
+
+<!-- ================== ESTILOS ================== -->
+<style>
+/*  Reportes Layout general */
+.reports-section { display:block; }
+
+/*  Filtros  */
+.filters-bar{
+  position:sticky; top:0; z-index:3; background:#fff;
+  border:1px solid #eef0f3; border-radius:12px; padding:14px; margin-bottom:16px;
+  box-shadow:0 2px 10px rgba(20,23,28,.03);
+}
+.filters-bar .filters-row{
+  display:grid; grid-template-columns: 1.2fr repeat(3,0.8fr) 0.9fr; /* búsqueda + 3 filtros + vista */
+  gap:12px; align-items:end;
+}
+@media (max-width:1199px){ .filters-bar .filters-row{ grid-template-columns:1fr 1fr; } }
+@media (max-width:767px){ .filters-bar .filters-row{ grid-template-columns:1fr; } }
+
+.filter-item{ position:relative; }
+.filter-item .filter-label{ font-size:12px; color:#6b7280; margin-bottom:6px; display:block; }
+.filter-item .input-icon{ position:relative; }
+.filter-item .input-icon input.form-control{ padding-left:36px; }
+.filter-item .input-icon i{
+  position:absolute; left:10px; top:50%; transform:translateY(-50%);
+  font-size:16px; color:#9ca3af;
+}
+
+.filter-item .multi-select.pseudo{
+  display:flex; align-items:center; gap:6px; min-height:38px;
+  padding:6px 32px 6px 10px; border:1px solid #e5e7eb; border-radius:8px; cursor:pointer;
+}
+.filter-item .multi-select.pseudo .chip{
+  display:inline-flex; align-items:center; border:1px solid #d1d5db;
+  border-radius:999px; padding:2px 8px; font-size:12px; color:#374151;
+}
+.filter-item .multi-select.pseudo i{ margin-left:auto; color:#9ca3af; }
+
+.filter-item .dropdown-panel{
+  position:absolute; left:0; right:0; background:#fff; border:1px solid #e5e7eb;
+  border-radius:10px; margin-top:6px; padding:8px; box-shadow:0 8px 24px rgba(0,0,0,.08);
+}
+.dropdown-panel .dropdown-search{ margin-bottom:6px; }
+.dropdown-panel .dropdown-list{
+  max-height:220px; overflow:auto; border:1px solid #f3f4f6;
+  border-radius:6px; padding:6px;
+}
+.dropdown-panel .dropdown-list .check-row{
+  display:flex; align-items:center; gap:8px; padding:6px 4px; border-radius:6px; cursor:pointer;
+}
+.dropdown-panel .dropdown-list .check-row:hover{ background:#f9fafb; }
+.dropdown-panel .dropdown-actions{
+  display:flex; justify-content:space-between; gap:8px; margin-top:8px;
+}
+
+.btn-group-toggle .btn{
+  border:1px solid #d1d5db; background:#fff; padding:6px 10px; border-radius:8px; font-size:13px;
+}
+.btn-group-toggle .btn.active{ background:#0ea5e9; color:#fff; border-color:#0ea5e9; }
+.btn-group-toggle .btn i{ margin-right:6px; }
+.btn-group-toggle .btn:not(:last-child){ margin-right:6px; }
+
+.status-chips{ margin-top:10px; display:flex; flex-wrap:wrap; gap:8px; }
+.status-chip{
+  font-size:12px; padding:6px 10px; border-radius:999px; border:1px solid transparent;
+  background:#f3f4f6; color:#374151;
+}
+.status-chip b{ margin-left:6px; }
+.status-pendiente{ background:#fff7ed; color:#9a3412; border-color:#fed7aa; }
+.status-proceso  { background:#eff6ff; color:#1d4ed8; border-color:#bfdbfe; }
+.status-resuelto { background:#ecfdf5; color:#065f46; border-color:#a7f3d0; }
+.status-cancelado{ background:#fef2f2; color:#991b1b; border-color:#fecaca; }
+.status-total    { background:#f3f4f6; color:#111827; border-color:#e5e7eb; }
+
+/*  Cards  */
+.cards-grid{ display:grid; grid-template-columns:repeat(12,1fr); gap:12px; }
+@media (max-width:1399px){ .cards-grid{ grid-template-columns:repeat(12,1fr); } }
+@media (max-width:1199px){ .cards-grid{ grid-template-columns:repeat(8,1fr); } }
+@media (max-width:767px) { .cards-grid{ grid-template-columns:repeat(4,1fr); } }
+
+.report-card{
+  grid-column:span 4; background:#fff; border:1px solid #eef0f3; border-radius:12px;
+  padding:12px; display:flex; flex-direction:column; gap:10px;
+  box-shadow:0 2px 10px rgba(20,23,28,.03);
+}
+@media (max-width:1199px){ .report-card{ grid-column:span 4; } }
+@media (max-width:767px) { .report-card{ grid-column:span 4; } }
+
+.report-card .rc-head{ display:flex; align-items:center; gap:8px; justify-content:space-between; }
+.report-card .badge-type{
+  background:#f1f5f9; color:#0f172a; border:1px solid #e2e8f0;
+  border-radius:999px; padding:4px 8px; font-size:12px; font-weight:600;
+}
+.badge-status{ font-size:12px; padding:4px 8px; border-radius:8px; border:1px solid transparent; }
+.badge-status.state-pendiente{ background:#fff7ed; color:#9a3412; border-color:#fed7aa; }
+.badge-status.state-proceso  { background:#eff6ff; color:#1d4ed8; border-color:#bfdbfe; }
+.badge-status.state-resuelto { background:#ecfdf5; color:#065f46; border-color:#a7f3d0; }
+.badge-status.state-cancelado{ background:#fef2f2; color:#991b1b; border-color:#fecaca; }
+
+.rc-title{ font-size:15px; margin:0; color:#111827; }
+.rc-meta{ margin:0; font-size:12px; color:#6b7280; }
+.rc-desc{ margin:6px 0 0; color:#374151; font-size:13px; }
+.rc-foot{ margin-top:6px; display:flex; justify-content:flex-end; }
+.rc-foot .btn{ padding:4px 10px; font-size:12px; border-radius:8px; }
+
+/*  Tabla */
+.table.custom-table{ border:1px solid #eef0f3; border-radius:10px; overflow:hidden; }
+.table.custom-table thead th{ background:#f8fafc; font-weight:600; color:#334155; border:none; }
+.table.custom-table tbody td{ vertical-align:middle; color:#111827; }
+.table.custom-table.compact thead th,
+.table.custom-table.compact tbody td{ padding:10px 12px; font-size:13px; }
+.table.custom-table .truncate{ max-width:320px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+
+/* Empty state */
+.empty-state{ text-align:center; padding:40px 10px; border:1px dashed #e5e7eb; border-radius:12px; }
+.empty-state img{ width:120px; opacity:.6; margin-bottom:10px; }
+.empty-state h4{ margin:8px 0; color:#111827; }
+.empty-state p{ color:#6b7280; margin-bottom:12px; }
+
+/* Paginación */
+.pagination-row{ margin-top:12px; display:flex; align-items:center; justify-content:center; gap:10px; }
+.pagination-row .page-indicator{ font-size:13px; color:#4b5563; }
+
+/*  Utilitarios  */
+.w-100{ width:100%; }
+.btn-xs{ padding:3px 8px; font-size:12px; border-radius:6px; }
+
+/* Incidencias dentro del perfil */
+#bottom-tab2 .filters-bar{ position:static; margin-bottom:12px; }
+#bottom-tab2 .table.custom-table tbody td{ vertical-align: middle; }
+</style>

@@ -1,0 +1,519 @@
+<!-- Page Header (comentado)
+        <div class="page-header">
+            <div class="row">
+                <div class="col-sm-12">
+                    <ul class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="#">Gastos </a></li>
+                        <li class="breadcrumb-item"><i class="feather icon-chevron-right"></i></li>
+                        <li class="breadcrumb-item active">Editar Gasto </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        -->
+<div class="row">
+    <div class="col-sm-12">
+        <div class="card-box profile-header">
+            <div class="row">
+                <div class="col-sm-12">
+                    <form>
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="form-heading">
+                                    <h4>Datos del trabajador</h4>
+                                </div>
+                            </div>
+                            <h6 class="settings-size mb-4">
+                                * Recuerda realizar la solicitud del gasto con MÍNIMO CINCO DÍAS DE ANTICIPACIÓN.
+                            </h6>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="col-md-12">
+                    <div class="profile-view mb-3">
+                        <div class="profile-img-wrap">
+                            <div class="profile-img">
+                                <a href="javascript:void(0);"><img class="avatar" [src]="this.foto" width="150"
+                                        alt=""></a>
+                            </div>
+                        </div>
+                        <div class="profile-basic">
+                            <div class="row">
+                                <div class="col-md-5">
+                                    <div class="profile-info-left">
+                                        <h3 class="user-name m-t-0 mb-0">{{this.name}}</h3>
+                                        <small class="text-muted">{{this.email}}</small>
+                                        <div class="staff-id mt-4">Id: {{this.id_usuario}}</div>
+                                        <div class="staff-id">Empresa: {{this.empresa}}</div>
+                                    </div>
+                                </div>
+                                <div class="col-md-7">
+                                    <ul class="personal-info">
+                                        <li>
+                                            <span class="title">Empresa:</span>
+                                            <span class="text"><a href="#">{{this.empresa}}</a></span>
+                                        </li>
+                                        <li>
+                                            <span class="title">Departamento:</span>
+                                            <span class="text">{{this.departamento}}</span>
+                                        </li>
+                                        <li>
+                                            <span class="title">Puesto:</span>
+                                            <span class="text">{{this.puesto}}</span>
+                                        </li>
+                                        <li>
+                                            <span class="title">Rol:</span>
+                                            <span class="text">{{this.role}}</span>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <div class="card mt-4">
+            <div class="card-body">
+                <form>
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="form-heading">
+                                <h4>Editar Solicitud</h4>
+                            </div>
+                        </div>
+                        <!-- <div class="col-12 col-md-6 col-xl-6">
+                                    <div class="form-group select-gender">
+                                        <label class="gen-label">Tipo de gasto <span
+                                                class="login-danger">*</span></label>
+                                        <div class="form-check-inline">
+                                            <label class="form-check-label">
+                                                <input type="radio" name="tipo_gasto" value="1"
+                                                    [(ngModel)]="tipo_gasto_select" class="form-check-input">ORDINARIO
+                                            </label>
+                                        </div>
+                                        <div class="form-check-inline">
+                                            <label class="form-check-label">
+                                                <input type="radio" name="tipo_gasto" value="2"
+                                                    [(ngModel)]="tipo_gasto_select"
+                                                    class="form-check-input">EXTRAORDINARIO
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-6 col-xl-6">
+                                    <div class="input-group local-forms">
+                                        <label>Importe solicitado <span class="login-danger">*</span></label>
+                                        <div class="input-group-prepend">
+                                            <span class="input-group-text">$</span>
+                                        </div>
+                                        <input class="form-control" [(ngModel)]="importe_solicitado"
+                                            name="importe_solicitado" type="text" required>
+                                    </div>
+                                </div>
+
+                                <div class="col-12 col-md-12 col-xl-12">
+                                    <div class="form-group local-forms">
+                                        <label>Concepto<span class="login-danger">*</span></label>
+                                        <input class="form-control" [(ngModel)]="concepto" name="concepto" type="text"
+                                            required>
+                                    </div>
+                                </div>
+
+                                <div class="col-12 col-sm-12">
+                                    <div class="form-group local-forms">
+                                        <label>Descripción detallada <span class="login-danger">*</span></label>
+                                        <textarea class="form-control" [(ngModel)]="descripcion_detallada"
+                                            name="descripcion_detallada" rows="5" cols="30"></textarea>
+                                    </div>
+                                </div>
+
+
+                                <div class="col-12 col-md-12 col-xl-12 mb-3">
+                                    <div class="form-group select-gender">
+                                        <label class="gen-label">Formas de pago <span
+                                                class="login-danger">*</span></label>
+                                        <div class="form-check-inline">
+                                            <label class="form-check-label">
+                                                <input type="radio" name="formas_pago" value="EFECTIVO"
+                                                    [(ngModel)]="formas_pago_select" class="form-check-input">EFECTIVO
+                                            </label>
+                                        </div>
+                                        <div class="form-check-inline">
+                                            <label class="form-check-label">
+                                                <input type="radio" name="formas_pago" value="CHEQUE"
+                                                    [(ngModel)]="formas_pago_select" class="form-check-input">CHEQUE
+                                            </label>
+                                        </div>
+                                        <div class="form-check-inline">
+                                            <label class="form-check-label">
+                                                <input type="radio" name="formas_pago" value="TRANSFERENCIA"
+                                                    [(ngModel)]="formas_pago_select"
+                                                    class="form-check-input">TRANSFERENCIA
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+
+
+                                ******************************** PAGO EN EFECTIVO   *********************************
+                                <div class="row" *ngIf="formas_pago_select == 'EFECTIVO'">
+
+                                    <div class="col-12">
+                                        <div class="form-heading text-center pb-3">
+                                            <h5>Pago en efectivo</h5>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-12 col-md-4 col-xl-4">
+                                        <div class="form-group select-gender">
+                                            <label class="gen-label">Factura <span class="login-danger">*</span></label>
+                                            <div class="form-check-inline">
+                                                <label class="form-check-label">
+                                                    <input type="radio" name="factura" value="Si"
+                                                        [(ngModel)]="factura" class="form-check-input">Si
+                                                </label>
+                                            </div>
+                                            <div class="form-check-inline">
+                                                <label class="form-check-label">
+                                                    <input type="radio" name="factura" value="No"
+                                                        [(ngModel)]="factura" class="form-check-input">No
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-12 col-md-8 col-xl-8">
+                                    <div class="form-group local-forms">
+                                        <label>RFC <span class="login-danger">*</span></label>
+                                        <input class="form-control" [(ngModel)]="cantidad_insumos"
+                                            name="cantidad_insumos" type="text" required>
+                                    </div>
+                                    </div>
+
+                                    <div class="col-12 col-md-12 col-xl-12">
+                                        <div class="form-group local-forms">
+                                            <label>FACTURA A: <span class="login-danger">*</span></label>
+                                            <input class="form-control" [(ngModel)]="cantidad_insumos"
+                                                name="cantidad_insumos" type="text" required>
+                                        </div>
+                                    </div>
+
+
+                                </div>
+
+                                ******************************** PAGO CON CHEQUE O TRANSFERENCIA   *********************************
+
+
+                                <div class="row" *ngIf="formas_pago_select == 'CHEQUE' || formas_pago_select == 'TRANSFERENCIA' ">
+                                    <div class="col-12">
+                                        <div class="form-heading text-center pb-3">
+                                            <h5>Pago con cheque/transferencia</h5>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-12 col-md-6 col-xl-6">
+                                        <div class="form-group local-forms">
+                                            <label>Beneficiario <span class="login-danger">*</span></label>
+                                            <input class="form-control" [(ngModel)]="beneficiario" name="beneficiario"
+                                                type="text" required>
+                                        </div>
+                                    </div>
+                                    <div class="col-12 col-md-6 col-xl-6">
+                                        <div class="form-group local-forms">
+                                            <label>RFC <span class="login-danger">*</span></label>
+                                            <input class="form-control" [(ngModel)]="rfc" name="rfc"
+                                                type="text" required>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-12 col-md-6 col-xl-6">
+                                        <div class="form-group local-forms">
+                                            <label>Banco<span class="login-danger">*</span></label>
+                                            <input class="form-control" [(ngModel)]="banco" name="banco" type="text"
+                                                required>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-12 col-md-6 col-xl-6" *ngIf="formas_pago_select == 'CHEQUE'">
+                                        <div class="form-group local-forms">
+                                            <label>No cuenta <span class="login-danger">*</span></label>
+                                            <input class="form-control" [(ngModel)]="cuenta" name="cuenta" type="text"
+                                                required>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-12 col-md-6 col-xl-6" *ngIf="formas_pago_select == 'TRANSFERENCIA'">
+                                        <div class="form-group local-forms">
+                                            <label>Clabe Interbancario/tarjeta <span
+                                                    class="login-danger">*</span></label>
+                                            <input class="form-control" [(ngModel)]="clabe" name="clabe" type="text"
+                                                required>
+                                        </div>
+                                    </div>
+                                </div> -->
+                        <div class="col-12 col-md-6 col-xl-4">
+                            <div class="form-group select-gender">
+                                <div class="form-check-inline">
+                                    <label class="form-check-label">
+                                        <input type="radio" name="es_inventario" value="1" [(ngModel)]="es_inventario"
+                                            class="form-check-input">gasto para
+                                        inventario
+                                    </label>
+                                </div>
+                                <div class="form-check-inline">
+                                    <label class="form-check-label">
+                                        <input type="radio" name="es_inventario" value="2" [(ngModel)]="es_inventario"
+                                            class="form-check-input">gasto diferente
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-4 col-xl-4" *ngIf="es_inventario == '1'">
+                            <div class="input-group local-forms">
+                                <label>Selecciona el tipo de inventario <span class="login-danger">*</span></label>
+                                <select class="form-control" [(ngModel)]="tipo_inventario" name="tipo_inventario"
+                                    required>
+                                    <option value="" disabled selected>Selecciona una opción</option>
+                                    <option value="mobiliario">Mobiliario</option>
+                                    <option value="informatica">Informática</option>
+                                    <option value="archivo">Archivo</option>
+                                    <option value="insumos">Insumos</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-md-6 col-xl-4"
+                            *ngIf="tipo_inventario == 'insumos' && es_inventario == '1'">
+                            <div class="input-group local-forms">
+                                <label>Selecciona el tipo de insumo <span class="login-danger">*</span></label>
+                                <select class="form-control" [(ngModel)]="tipo_insumo" name="tipo_insumo" required>
+                                    <option value="" disabled selected>Selecciona una opción</option>
+                                    <option value="Insumos">Insumos</option>
+                                    <option value="Limpieza">Limpieza</option>
+                                    <option value="Papeleria">Papelería</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-md-4 col-xl-4"
+                            *ngIf="tipo_inventario != 'insumos' && tipo_inventario != '' || tipo_insumo != ''">
+                            <div class="form-group local-forms">
+                                <label>Seleccione el artículo <span class="login-danger">*</span></label>
+                                <mat-select class="form-control" [(ngModel)]="articulo" name="articulo" required>
+                                    <mat-option *ngFor="let articulo_inventario of articulos_inventario"
+                                        [value]="articulo_inventario">{{ articulo_inventario.articulo_nombre
+                                        }}</mat-option>
+                                </mat-select>
+                            </div>
+                        </div>
+
+                        <hr>
+                        <ng-container
+                            *ngIf="(tipo_insumo != '' && articulo != '') || (articulo != '' &&(tipo_inventario != 'insumos' && tipo_inventario != '')) || es_inventario == '2'">
+                            <div class="col-12 col-md-6 col-xl-6">
+                                <div class="form-group select-gender">
+                                    <label class="gen-label">Tipo de gasto <span class="login-danger">*</span></label>
+                                    <div class="form-check-inline">
+                                        <label class="form-check-label">
+                                            <input type="radio" name="tipo_gasto" value="1"
+                                                [(ngModel)]="tipo_gasto_select" class="form-check-input">ORDINARIO
+                                        </label>
+                                    </div>
+                                    <div class="form-check-inline">
+                                        <label class="form-check-label">
+                                            <input type="radio" name="tipo_gasto" value="2"
+                                                [(ngModel)]="tipo_gasto_select" class="form-check-input">EXTRAORDINARIO
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 col-xl-6">
+                                <div class="input-group local-forms">
+                                    <label>Importe solicitado <span class="login-danger">*</span></label>
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text">$</span>
+                                    </div>
+                                    <input class="form-control" [(ngModel)]="importe_solicitado"
+                                        name="importe_solicitado" type="text" required>
+                                </div>
+                            </div>
+
+                            <div class="col-12 col-md-12 col-xl-12">
+                                <div class="form-group local-forms">
+                                    <label>Concepto<span class="login-danger">*</span></label>
+                                    <input class="form-control" [(ngModel)]="concepto" name="concepto" type="text"
+                                        required>
+                                </div>
+                            </div>
+
+                            <div class="col-12 col-sm-12">
+                                <div class="form-group local-forms">
+                                    <label>Descripción detallada <span class="login-danger">*</span></label>
+                                    <textarea class="form-control" [(ngModel)]="descripcion_detallada"
+                                        name="descripcion_detallada" rows="5" cols="30"></textarea>
+                                </div>
+                            </div>
+
+                            <app-selector-tipo-pago [pre_datos]="pre_datos" [importe_solicitado]="importe_solicitado"
+                                (datos_tipo_pago)="datos_tipo_pago = $event"></app-selector-tipo-pago>
+
+                            <div class="col-12 col-md-3 col-xl-3">
+                                <div class="form-group select-gender">
+                                    <div class="form-check-inline">
+                                        <label class="form-check-label">
+                                            <input type="checkbox" class="form-check-input" name="selesct_cotizaion"
+                                                [(ngModel)]="selesct_cotizaion" class="form-check-input">Añadir
+                                            contizaciones
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <ng-container *ngIf="selesct_cotizaion">
+                                <div class="col-12 col-md-12 col-xxl-12 pt2 mt-4">
+                                    <div class="col-12">
+                                        <div class="form-heading">
+                                            <h4>Cotizaciones</h4>
+                                        </div>
+                                    </div>
+                                    <h6 class="settings-size mb-4">
+                                        * Recuerda Realizar 3 cotizaciones por solicitud de gasto.
+                                    </h6>
+                                </div>
+
+                                <div class="col-12 col-md-4 col-xl-4">
+                                    <div class="form-group local-top-form">
+                                        <div class="col-12 col-md-12 col-xl-12 mb-4">
+                                            <label class="local-top">1° Cotizacion <span
+                                                    class="login-danger">*</span></label>
+                                            <div class="settings-btn upload-files-avator">
+                                                <input type="file" accept="image/*" [(ngModel)]="cotizacion1"
+                                                    name="cotizacion1" id="file" (change)="loadFile($event , 1)"
+                                                    class="hide-input">
+                                                <label for="file" class="upload">Subir evidencia</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-12 col-md-12 col-xl-12 mb-5 text-center" *ngIf="imagen_prev_1">
+                                            <img [src]="imagen_prev_1" width="250" alt="" srcset=""
+                                                (click)="abrirModalImagen(imagen_prev_1)">
+                                        </div>
+                                    </div>
+                                    <div class="col-12 col-md-12 col-xl-12">
+                                        <div class="form-group local-forms">
+                                            <label>Monto<span class="login-danger">*</span></label>
+                                            <input class="form-control" [(ngModel)]="costo1" name="costo1" type="text"
+                                                required>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-4 col-xl-4">
+                                    <div class="form-group local-top-form">
+                                        <div class="col-12 col-md-12 col-xl-12 mb-4">
+                                            <label class="local-top">2° Cotizacion <span
+                                                    class="login-danger">*</span></label>
+                                            <div class="settings-btn upload-files-avator">
+                                                <input type="file" accept="image/*" [(ngModel)]="cotizacion2"
+                                                    name="cotizacion2" id="file2" (change)="loadFile($event , 2)"
+                                                    class="hide-input">
+                                                <label for="file2" class="upload">Subir evidencia</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-12 col-md-12 col-xl-12 mb-5 text-center" *ngIf="imagen_prev_2">
+                                            <img [src]="imagen_prev_2" width="250" alt="" srcset=""
+                                                (click)="abrirModalImagen(imagen_prev_1)">
+                                        </div>
+                                    </div>
+                                    <div class="col-12 col-md-12 col-xl-12">
+                                        <div class="form-group local-forms">
+                                            <label>Monto<span class="login-danger">*</span></label>
+                                            <input class="form-control" [(ngModel)]="costo2" name="costo2" type="text"
+                                                required>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-4 col-xl-4">
+                                    <div class="form-group local-top-form">
+                                        <div class="col-12 col-md-12 col-xl-12 mb-4">
+                                            <label class="local-top">3° Cotizacion <span
+                                                    class="login-danger">*</span></label>
+                                            <div class="settings-btn upload-files-avator">
+                                                <input type="file" accept="image/*" [(ngModel)]="cotizacion3"
+                                                    name="cotizacion3" id="file3" (change)="loadFile($event , 3)"
+                                                    class="hide-input">
+                                                <label for="file3" class="upload">Subir evidencia</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-12 col-md-12 col-xl-12 mb-5 text-center" *ngIf="imagen_prev_3">
+                                            <img [src]="imagen_prev_3" width="250" alt="" srcset=""
+                                                (click)="abrirModalImagen(imagen_prev_1)">
+                                        </div>
+                                    </div>
+                                    <div class="col-12 col-md-12 col-xl-12">
+                                        <div class="form-group local-forms">
+                                            <label>Monto<span class="login-danger">*</span></label>
+                                            <input class="form-control" [(ngModel)]="costo3" name="costo3" type="text"
+                                                required>
+                                        </div>
+                                    </div>
+                                </div>
+                            </ng-container>
+                        </ng-container>
+
+                        <div class="col-12 col-md-12 col-xl-12">
+                            <div class="form-group row" *ngIf="valid_form">
+                                <div class="col-md-10">
+                                    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                                        <strong>ERROR!</strong> es necesario completar todos los campos <!-- los siguientes campos (Nombre, Logo
+                                               , RFC) -->
+                                        <button type="button" (click)="disabled();" class="btn-close"
+                                            data-bs-dismiss="alert" aria-label="Close">
+                                            <span aria-hidden="true"> </span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group row" *ngIf="valid_form_success">
+                                <div class="col-md-10">
+                                    <div class="alert alert-success alert-dismissible fade show" role="alert">
+                                        <strong>EXITO!</strong> Se ha editado correctamente. <strong>El gasto se verá
+                                            proyectado en la siguiente semana</strong>!
+                                        <button type="button" (click)="disabled();" class="btn-close"
+                                            data-bs-dismiss="alert" aria-label="Close">
+                                            <span aria-hidden="true"> </span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group row" *ngIf="text_validation">
+                                <div class="col-md-10">
+                                    <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                                        <strong>!</strong> {{ text_validation }}.
+                                        <button type="button" (click)="disabled();" class="btn-close"
+                                            data-bs-dismiss="alert" aria-label="Close">
+                                            <span aria-hidden="true"> </span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="doctor-submit text-end">
+                                <button type="button" (click)="save()"
+                                    class="btn btn-primary submit-form me-2">Editar</button>
+
+                                <!-- <button type="submit" class="btn btn-primary cancel-form">Cancel</button> -->
+
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<app-modal-imagen #modalImagen></app-modal-imagen>
+<!-- </div>
+</div> -->

@@ -1,0 +1,182 @@
+<!-- <div class="page-wrapper"> -->
+      
+
+        <!-- Page Header -->
+        <!-- <div class="page-header">
+            <div class="row">
+                <div class="col-sm-12">
+                    <ul class="breadcrumb">
+                        <li class="breadcrumb-item"><a [routerLink]="['../list-ilustraciones']">Diseño Gráfico </a></li>
+                        <li class="breadcrumb-item"><i class="feather icon-chevron-right"></i></li>
+                        <li class="breadcrumb-item active">Editar Solicitud</li>
+                    </ul>
+                </div>
+            </div>
+        </div> -->
+        <!-- /Page Header -->
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="card-box profile-header">
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <form>
+                                <div class="row">
+                                    <div class="col-12">
+                                        <div class="form-heading">
+                                            <h4>Datos del solicitante</h4>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                        <div class="col-md-12">
+                            <div class="profile-view mb-3" >
+                                <div class="profile-img-wrap">
+                                    <div class="profile-img">
+                                        <a href="javascript:void(0);"><img class="avatar" [src]="this.foto"
+                                                width="150" alt=""></a>
+                                    </div>
+                                </div>
+                                <div class="profile-basic">
+                                    <div class="row">
+                                        <div class="col-md-5">
+                                            <div class="profile-info-left">
+                                                <h3 class="user-name m-t-0 mb-0">{{this.name}}</h3>
+                                                <small class="text-muted">{{this.email}}</small>
+                                                <div class="staff-id mt-4">Id: {{this.id_usuario}}</div>
+                                                <div class="staff-id">Empresa: {{this.empresa}}</div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-7">
+                                            <ul class="personal-info">
+                                                <li>
+                                                    <span class="title">Empresa:</span>
+                                                    <span class="text"><a
+                                                            href="#">{{this.empresa}}</a></span>
+                                                </li>
+                                                <li>
+                                                    <span class="title">Departamento:</span>
+                                                    <span class="text">{{this.departamento}}</span>
+                                                </li>
+                                                <li>
+                                                    <span class="title">Puesto:</span>
+                                                    <span class="text">{{this.puesto}}</span>
+                                                </li>
+                                                <li>
+                                                    <span class="title">Rol:</span>
+                                                    <span class="text">{{this.role}}</span>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div> 
+                <div class="card mt-4">
+                    <div class="card-body">
+                        <form>
+                            <div class="row">
+                                <div class="col-12">
+                                    <div class="form-heading">
+                                        <h4>Editar Solicitud</h4>
+                                    </div>
+                                </div>
+                                <!-- <div class="col-12 col-md-12 col-xl-12 mb-5 text-center" *ngIf="imagen_prev">
+                                    <img [src]="imagen_prev" width="250" alt="" srcset="">
+                                </div> -->
+                                <div class="col-12 col-md-6 col-xl-6">
+                                    <div class="form-group local-forms">
+                                        <label>Título <span class="login-danger">*</span></label>
+                                        <input class="form-control" [(ngModel)]="titulo" name="titulo"
+                                            type="text">
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-6 col-xl-6">
+                                    <div class="form-group local-forms">
+                                        <label>Especificaciones <span class="login-danger">*</span></label>
+                                        <input class="form-control" [(ngModel)]="especificaciones" name="especificaciones"
+                                            type="text">
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-6 col-xl-6">
+                                    <div class="form-group local-forms">
+                                        <label>Tipo de archivo (Imagen/Folleto/Infografia/Comunicado/Logo/etc) <span class="login-danger">*</span></label>
+                                        <input class="form-control" [(ngModel)]="tipo_archivo"
+                                            name="tipo_archivo" type="text">
+                                    </div>
+                                </div>
+                                
+                                <div class="col-12 col-md-6 col-xl-6">
+                                    <div class="form-group local-forms">
+                                        <label>Fecha limite de entrega<span class="login-danger">*</span></label>
+                                        <input class="form-control datetimepicker" [(ngModel)]="fecha_final" name="fecha_final" type="text" matInput
+                                            [matDatepicker]="picker2">
+                                        <mat-datepicker #picker2></mat-datepicker>
+                                        <mat-datepicker-toggle matIconSuffix [for]="picker2"></mat-datepicker-toggle>
+                                    </div>
+                                </div>
+                                
+                                <!-- <div class="col-12 col-md-6 col-xl-6">
+                                    <div class="form-group local-forms">
+                                        <label>Fecha limite de entrega <span class="login-danger">*</span></label>
+                                        <input class="form-control" [(ngModel)]="fecha_final"
+                                            name="fecha_final" type="text">
+                                    </div>
+                                </div> -->
+
+
+                                <div class="col-12 col-md-12 col-xl-12">
+                                    <div class="form-group row" *ngIf="valid_form">
+                                        <div class="col-md-10">
+                                            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                                                <strong>ERROR!</strong> es necesario completar todos los campos <!-- los siguientes campos (Nombre, Logo
+                                               , RFC) -->
+                                                <button type="button" (click)="disabled();" class="btn-close"
+                                                    data-bs-dismiss="alert" aria-label="Close">
+                                                    <span aria-hidden="true"> </span>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-group row" *ngIf="valid_form_success">
+                                        <div class="col-md-10">
+                                            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                                                <strong>EXITO!</strong> La empresa se ha editado correctamente!
+                                                <button type="button" (click)="disabled();" class="btn-close"
+                                                    data-bs-dismiss="alert" aria-label="Close">
+                                                    <span aria-hidden="true"> </span>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-group row" *ngIf="text_validation">
+                                        <div class="col-md-10">
+                                            <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                                                <strong>!</strong> {{ text_validation }}.
+                                                <button type="button" (click)="disabled();" class="btn-close"
+                                                    data-bs-dismiss="alert" aria-label="Close">
+                                                    <span aria-hidden="true"> </span>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="doctor-submit text-end">
+                                        <button type="button" (click)="save()"
+                                            class="btn btn-primary submit-form me-2">Editar</button>
+
+                                        <!-- <button type="submit" class="btn btn-primary cancel-form">Cancel</button> -->
+
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    <!-- </div>
+</div> -->

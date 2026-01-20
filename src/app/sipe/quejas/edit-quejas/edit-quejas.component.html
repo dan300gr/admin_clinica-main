@@ -1,0 +1,183 @@
+<!-- Encabezado / Datos del solicitante -->
+<div class="row">
+  <div class="col-sm-12">
+    <div class="card-box profile-header">
+      <div class="row">
+        <div class="col-sm-12">
+          <form>
+            <div class="row">
+              <div class="col-12">
+                <div class="form-heading">
+                  <h4>Datos del solicitante</h4>
+                </div>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <div class="col-md-12">
+          <div class="profile-view mb-3">
+            <div class="profile-img-wrap">
+              <div class="profile-img">
+                <a href="javascript:void(0);">
+                  <img class="avatar" [src]="foto || 'assets/img/user-06.jpg'" width="150" alt="">
+                </a>
+              </div>
+            </div>
+
+            <div class="profile-basic">
+              <div class="row">
+                <div class="col-md-5">
+                  <div class="profile-info-left">
+                    <h3 class="user-name m-t-0 mb-0">{{ name }}</h3>
+                    <small class="text-muted">{{ email }}</small>
+                    <div class="staff-id mt-4">Id: {{ id_usuario || '—' }}</div>
+                    <div class="staff-id">Creado: {{
+                      created_at?.split ? created_at.split(' ')[0] : (created_at | date:'yyyy-MM-dd')
+                    }}</div>
+                  </div>
+                </div>
+
+                <div class="col-md-7">
+                  <ul class="personal-info">
+                    <li>
+                      <span class="title">Departamento:</span>
+                      <span class="text">{{ departamento || '—' }}</span>
+                    </li>
+                    <li>
+                      <span class="title">Puesto:</span>
+                      <span class="text">{{ puesto || '—' }}</span>
+                    </li>
+                    <li>
+                      <span class="title">Rol:</span>
+                      <span class="text">{{ role_name || '—' }}</span>
+                    </li>
+                  </ul>
+                </div>
+              </div> <!-- row -->
+            </div> <!-- profile-basic -->
+          </div> <!-- profile-view -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Formulario de edición -->
+    <div class="card mt-4">
+      <div class="card-body">
+        <form>
+          <div class="row">
+            <div class="col-12">
+              <div class="form-heading">
+                <h4>Editar Queja / Sugerencia</h4>
+              </div>
+            </div>
+
+            <!-- Tipo: queja | sugerencia -->
+            <div class="col-12 col-md-5 col-xl-5">
+              <div class="form-group select-gender">
+                <label class="gen-label">Tipo <span class="login-danger">*</span></label>
+                <div class="form-check-inline">
+                  <label class="form-check-label text-capitalize">
+                    <input type="radio" name="tipo" value="queja"
+                           [(ngModel)]="tipo" class="form-check-input">Queja
+                  </label>
+                </div>
+                <div class="form-check-inline">
+                  <label class="form-check-label text-capitalize">
+                    <input type="radio" name="tipo" value="sugerencia"
+                           [(ngModel)]="tipo" class="form-check-input">Sugerencia
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Datos del reporte (descripcion / telefono / correo) -->
+            <div class="col-12 col-md-7 col-xl-7">
+              <div class="row">
+                <div class="col-12">
+                  <div class="form-group local-forms">
+                    <label>Descripción <span class="login-danger">*</span></label>
+                    <textarea class="form-control"
+                              [(ngModel)]="descripcion"
+                              name="descripcion"
+                              rows="4"
+                              maxlength="2000"
+                              placeholder="Describe tu queja o sugerencia..."></textarea>
+                  </div>
+                </div>
+
+                <div class="col-12 col-sm-6">
+                  <div class="form-group local-forms">
+                    <label>Teléfono</label>
+                    <input class="form-control"
+                           [(ngModel)]="telefono"
+                           name="telefono"
+                           type="text"
+                           placeholder="Opcional (7 a 30 caracteres)">
+                  </div>
+                </div>
+
+                <div class="col-12 col-sm-6">
+                  <div class="form-group local-forms">
+                    <label>Correo</label>
+                    <input class="form-control"
+                           [(ngModel)]="correo"
+                           name="correo"
+                           type="email"
+                           placeholder="Opcional">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Alerts -->
+            <div class="col-12">
+              <div class="form-group row" *ngIf="valid_form">
+                <div class="col-md-10">
+                  <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    <strong>ERROR!</strong> Revisa los campos obligatorios.
+                    <button type="button" (click)="disabled();" class="btn-close" data-bs-dismiss="alert" aria-label="Close">
+                      <span aria-hidden="true"> </span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group row" *ngIf="valid_form_success">
+                <div class="col-md-10">
+                  <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    <strong>ÉXITO!</strong> La queja/sugerencia se ha editado correctamente.
+                    <button type="button" (click)="disabled();" class="btn-close" data-bs-dismiss="alert" aria-label="Close">
+                      <span aria-hidden="true"> </span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group row" *ngIf="text_validation">
+                <div class="col-md-10">
+                  <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                    <strong>!</strong> {{ text_validation }}.
+                    <button type="button" (click)="disabled();" class="btn-close" data-bs-dismiss="alert" aria-label="Close">
+                      <span aria-hidden="true"> </span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Botones -->
+            <div class="col-12">
+              <div class="doctor-submit text-end">
+                <button type="button" (click)="save()" class="btn btn-primary submit-form me-2">
+                  Guardar cambios
+                </button>
+              </div>
+            </div>
+
+          </div> <!-- row -->
+        </form>
+      </div> <!-- card-body -->
+    </div> <!-- card -->
+  </div> <!-- col -->
+</div> <!-- row -->

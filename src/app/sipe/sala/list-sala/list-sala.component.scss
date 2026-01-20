@@ -1,0 +1,34 @@
+::ng-deep .fc-event-custom {
+    display: flex;
+    align-items: center;
+    position: relative;
+  
+    .user-photo {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      margin-right: 5px;
+    }
+
+    .tooltip {
+        display: none;
+        position: absolute;
+        bottom: 100%;           // Aparece arriba del evento
+        left: 50%;
+        transform: translateX(-50%);
+        background-color: rgba(0, 0, 0, 0.75);
+        color: white;
+        padding: 5px 10px;
+        border-radius: 4px;
+        font-size: 10px;
+        white-space: nowrap;
+        z-index: 10;
+        opacity: 0;
+        transition: opacity 0.2s;
+      }
+    
+      &:hover .tooltip {
+        display: block;
+        opacity: 1;
+      }
+  }

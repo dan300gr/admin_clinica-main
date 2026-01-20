@@ -1,0 +1,72 @@
+
+
+<div class="row">
+    <div class="col-sm-6 col-md-6 col-xl-4" *ngFor="let comunicado of comunicadoList">
+        <!-- <div class="col-sm-6 col-md-6 col-xl-4" *ngFor="let data of blogs"> -->
+        <div class="blog grid-blog">
+            <div class="blog-image">
+                <a><img class="img-fluid" [src]="comunicado.comunicado" (click)="abrirModalImagen(comunicado.comunicado)" alt=""></a>
+                <!-- [src]="#" -->
+                <div class="blog-views">
+                    <h4>
+                        <span [ngClass]="{'bg-danger' : comunicado.rolreporte.estado_rol_reporte === '2'}"
+                            class="badge bg-success">{{comunicado.rolreporte.estado_rol_reporte ==
+                            '1'?"Activo":"Expirado"}}</span>
+                    </h4>
+                </div>
+                <ul class="nav view-blog-list blog-views">
+                    <li *ngIf="comunicado.tipo_comunicado === '1'  || comunicado.tipo_comunicado === '2'">
+                        <i class="feather icon-mail"></i>
+                    </li>
+                    <!-- <li><i class="feather icon-clock"></i></li> -->
+                    <li *ngIf="comunicado.tipo_comunicado === '1' || comunicado.tipo_comunicado === '3'">
+                        <i class="feather icon-monitor"></i>
+                    </li>
+                    <!-- <li><i class="feather icon-send"></i></li> -->
+                </ul>
+            </div>
+            <div class="blog-content">
+                <div class="blog-grp-blk">
+                    <div class="blog-img-blk">
+                        <a href="#"><img class="img-fluid" [src]="comunicado.fotouser" alt=""></a>
+                        <!--  -->
+                        <div class="content-blk-blog ms-2">
+                            <h4><a href="#">{{ comunicado.nameuser+' '+ comunicado.app_paterno+ ' '+
+                                    comunicado.app_materno }}</a></h4>
+                            <h5>{{ comunicado.role_name }}</h5>
+                        </div>
+                    </div>
+                </div>
+                <div class="blog-grp-blk">
+                    <span><i class="feather icon-eye me-1"></i>{{comunicado.fecha_inicial.split(' ')[0]}}</span>
+                    <span><i class="feather icon-eye-off me-1"></i>{{comunicado.fecha_final.split('
+                        ')[0]}}</span>
+                </div>
+                <a [routerLink]="[ 'edit-comunicado/',comunicado.id_reporte_comunicado]"
+                    *ngIf="hasPermiso.hasPermiso(['editar_comunicado'], user)"
+                    class="btn btn-sm btn text-success me-2"><i class="far fa-edit me-1"></i> Editar</a>
+                <a class="btn btn-sm btn text-danger" href="javascript:void(0);"
+                    *ngIf="hasPermiso.hasPermiso(['eliminar_comunicado'], user)" data-bs-toggle="modal"
+                    data-bs-target="#delete_paid" (click)="selectComunicado(comunicado)"><i
+                        class="far fa-trash-alt me-1"></i>Eliminar</a>
+
+            </div>
+        </div>
+    </div>
+</div>
+<div id="delete_paid" class="modal fade delete-modal" role="dialog">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-body text-center">
+                <img src="assets/img/sent.png" alt="" width="50" height="46">
+                <h3 *ngIf="comuni_selected">Quieres eliminar el registro {{
+                    comuni_selected.id_reporte_comunicado}}?</h3>
+                <div class="m-t-20"> <a href="javascript:void(0);" class="btn btn-white me-1" #closebutton
+                        data-bs-dismiss="modal">No</a>
+                    <button type="submit" class="btn btn-danger" (click)="deleteUsuario()">Eliminar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<app-modal-imagen #modalImagen></app-modal-imagen>

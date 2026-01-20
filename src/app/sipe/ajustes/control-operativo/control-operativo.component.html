@@ -1,0 +1,144 @@
+<!-- <div class="page-wrapper"> -->
+    <!-- Page Content -->
+    <div class="content container-fluid">
+
+        <!-- Page Header -->
+        <!-- <div class="page-header">
+            <div class="row">
+                <div class="col-sm-12">
+                    <ul class="breadcrumb"> -->
+                        <!-- [routerLink]="routes.adminDashboard" -->
+                        <!-- <li class="breadcrumb-item"><a>Ajustes </a></li> -->
+                        <!-- <li class="breadcrumb-item"><i class="feather icon-chevron-right"></i></li>
+                        <li class="breadcrumb-item active">Settings</li> -->
+                    <!-- </ul>
+                </div>
+            </div>
+        </div> -->
+        <!-- /Page Header -->
+
+        <div class="settings-menu-links">
+            <ul class="nav nav-tabs menu-tabs">
+                <li class="nav-item">
+                    <a class="nav-link" [routerLink]="routes.settings">Configuración de consumo de recursos</a>
+                </li>
+                <li class="nav-item active">
+                    <a class="nav-link" [routerLink]="routes.localizationDetails">Control operativo</a>
+                </li>
+                <!-- <li class="nav-item">
+                    <a class="nav-link" [routerLink]="routes.paymentSettings">Payment Settings</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" [routerLink]="routes.emailSettings">Email Settings</a>
+                </li> -->
+
+            </ul>
+        </div>
+
+        <div class="row">
+
+            <div class="col-md-12">
+
+                <div class="settings-form">
+                    <div class="card">
+                        <div class="card-body pt-0">
+                            <form>
+                                <div class="row g-5">
+                                    <div class="col-md-6">
+                                        <div class="card-header">
+                                            <h5 class="card-title">Tolerancia </h5>
+                                        </div>
+                                        <div class="row">
+                                            <div class="form-group col-md-12 col-xxl-6">
+                                                <label>Tolerancia de Retardo (minutos) <span
+                                                        class="star-red">*</span></label>
+                                                <input type="number" class="form-control" [(ngModel)]="retardo"
+                                                    name="retardo" placeholder="Ingrese en minutos">
+                                            </div>
+                                            <div class="form-group col-md-12 col-xxl-6">
+                                                <label>Tolerancia de Faltas (días) <span
+                                                        class="star-red">*</span></label>
+                                                <input type="number" class="form-control" [(ngModel)]="faltas"
+                                                    name="faltas" placeholder="Ingrese en días">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="card-header">
+                                            <h5 class="card-title ml-5">Mantenimiento Vehicular </h5>
+                                        </div>
+                                        <div class="row">
+
+                                            <div class="form-group col-md-12 col-xxl-6">
+                                                <label>Intervalo de Servicio al Vehículo (kilometros) <span
+                                                        class="star-red">*</span></label>
+                                                <input type="number" class="form-control" [(ngModel)]="serv_vehi"
+                                                    name="serv_vehi"><!-- placeholder="Ingrese en kilometros"> -->
+                                            </div>
+                                            <div class="form-group col-md-12 col-xxl-6">
+                                                <label>Intervalo de mantenimiento de llantas (kilometros) <span
+                                                        class="star-red">*</span></label>
+                                                <input type="number" class="form-control" [(ngModel)]="llantas_vehi"
+                                                    name="llantas_vehi"><!-- placeholder="Ingrese en kilometros"> -->
+                                            </div>
+                                        </div>
+                                        <!-- <h6 class="settings-size mb-4">
+                                            * Es el número de citas que el trabajador puede
+                                            solicitar al mes
+                                        </h6> -->
+                                    </div>
+                                </div>
+                                <div class="form-group mb-0">
+                                    <div class="settings-btns">
+                                        <button type="submit"
+                                            class="border-0 btn btn-primary btn-gradient-primary btn-rounded"
+                                            (click)="save()">Establecer</button>&nbsp;&nbsp;
+                                        <!-- <button type="submit" class="btn btn-secondary btn-rounded">Cancel</button> -->
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-12 col-xl-12">
+
+                        <!-- <div class="form-group row" *ngIf="valid_form"> -->
+                        <!-- <div class="col-md-10">
+                                            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                                                <strong>ERROR!</strong> es necesario que complete todos los campos
+                                                <button type="button" (click)="disabled();" class="btn-close"
+                                                    data-bs-dismiss="alert" aria-label="Close">
+                                                    <span aria-hidden="true"> </span>
+                                                </button>
+                                            </div>
+                                        </div> -->
+                        <!-- </div> -->
+                        <div class="form-group row" *ngIf="valid_form_success">
+                            <div class="col-md-12">
+                                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                                    <strong>EXITO!</strong> Se establecieron los parámetros correctamente!
+                                    <button type="button" (click)="disabled();" class="btn-close"
+                                        data-bs-dismiss="alert" aria-label="Close">
+                                        <span aria-hidden="true"> </span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group row" *ngIf="text_validation">
+                            <div class="col-md-12">
+                                <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                                    <strong>¡</strong> {{ text_validation }}<strong>!</strong>
+                                    <button type="button" (click)="disabled();" class="btn-close"
+                                        data-bs-dismiss="alert" aria-label="Close">
+                                        <span aria-hidden="true"> </span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <!-- /Page Content -->
+<!-- </div> -->

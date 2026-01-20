@@ -1,0 +1,248 @@
+ 
+      
+
+        <!-- Page Header -->
+        <!-- <div class="page-header">
+            <div class="row">
+                <div class="col-sm-12">
+                    <ul class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="#">Recibo de nominas </a></li>
+                        <li class="breadcrumb-item"><i class="feather icon-chevron-right"></i></li>
+                        <li class="breadcrumb-item active">Añadir Recibo de nomina</li>
+                    </ul>
+                </div>
+            </div>
+        </div> -->
+        <!-- /Page Header -->
+        <div class="row">
+            <div class="card-box profile-header">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <form>
+                            <div class="row">
+                                <div class="col-12">
+                                    <div class="form-heading">
+                                        <h4>Datos del trabajador</h4>
+                                    </div>
+                                </div>
+                                <div class="col-3 col-md-3">
+                                    <div class="form-group local-forms">
+                                        <mat-form-field>
+                                            <mat-label>Id usuario: <span class="login-danger">*</span></mat-label>
+                                            <input type="text" matInput [formControl]="control" [matAutocomplete]="auto"
+                                                [value]="null" [(ngModel)]="id_usuario" name="id_usuario">
+                                            <mat-autocomplete (optionSelected)="onOptionSelected($event)"
+                                                autoActiveFirstOption #auto="matAutocomplete">
+                                                <mat-option *ngFor="let usuario of filcountries | async"
+                                                    [value]="usuario.id">
+                                                    {{usuario.id+'.- '+usuario.name+' '+usuario.app_paterno+'
+                                                    '+usuario.app_materno}}
+                                                </mat-option>
+                                            </mat-autocomplete>
+                                        </mat-form-field>
+                                    </div>
+                                </div>
+                                <!-- <div class="col-6 col-md-6">
+                                    <div class="doctor-submit text-muted">
+                                        <button type="submit" (click)="save()"
+                                            class="btn btn-primary submit-form me-2">Buscar</button>
+                                         <button type="submit" class="btn btn-primary cancel-form">Cancel</button> 
+                                    </div>
+                                </div> -->
+                            </div>
+                        </form>
+                    </div>
+                    <div class="col-md-12">
+                        <div class="profile-view mb-3" *ngIf="selectedUser">
+                            <div class="profile-img-wrap">
+                                <div class="profile-img">
+                                    <a href="javascript:void(0);"><img class="avatar" [src]="selectedUser.foto"
+                                            width="150" alt=""></a>
+                                </div>
+                            </div>
+                            <div class="profile-basic">
+                                <div class="row">
+                                    <div class="col-md-5">
+                                        <div class="profile-info-left">
+                                            <h3 class="user-name m-t-0 mb-0">{{this.selectedUser.name}}</h3>
+                                            <small class="text-muted">{{this.selectedUser.email}}</small>
+                                            <div class="staff-id mt-4">Id: {{this.selectedUser.id}}</div>
+                                            <div class="staff-id">Empresa: {{this.selectedUser.nombre_empresa}}</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-7">
+                                        <ul class="personal-info">
+                                            <li>
+                                                <span class="title">Empresa:</span>
+                                                <span class="text"><a
+                                                        href="#">{{this.selectedUser.nombre_empresa}}</a></span>
+                                            </li>
+                                            <li>
+                                                <span class="title">Departamento:</span>
+                                                <span class="text">{{this.selectedUser.departamento}}</span>
+                                            </li>
+                                            <li>
+                                                <span class="title">Puesto:</span>
+                                                <span class="text">{{this.selectedUser.puesto}}</span>
+                                            </li>
+                                            <li>
+                                                <span class="title">Rol:</span>
+                                                <span class="text">{{this.selectedUser.role.name}}</span>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mt-4">
+                <div class="card-body">
+                    <form>
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="form-heading">
+                                    <h4>Recibos de nomina</h4>
+                                </div>
+                            </div>
+                            <div class="col-3 col-md-3 col-xl-3">
+                                <div class="form-group local-forms">
+                                    <label>Folio nomina <span class="login-danger">*</span></label>
+                                    <input class="form-control" [(ngModel)]="folio_nomina" name="folio_nomina"
+                                        [required]="true" type="text" required>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-6 col-xl-6">
+                                <div class="form-group row">
+                                    <div class="col-md-10">
+                                        <input class="form-control" type="file" [ngModel]="archivo_nomina"
+                                            name="archivo_nomina" accept="application/pdf" (change)="loadFile($event)">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-3 col-md-3 col-xl-3">
+                                <div class="form-check-inline">
+                                    <label class="form-check-label">
+                                        <input type="checkbox" class="form-check-input" [(ngModel)]="anidar1"
+                                            name="anidar1"> Añadir
+                                    </label>
+                                </div>
+                                <button class="btn btn-warning submit-form me-2" *ngIf="pdfUrl"
+                                    (click)="openPdf(this.pdfUrl)"><i class="fa fa-eye m-r-5"></i>Abrir PDF</button>
+                            </div>
+                        </div>
+                        <div class="form-group row" *ngIf="anidar1">
+                            <div class="col-3 col-md-3 col-xl-3">
+                                <div class="form-group local-forms">
+                                    <label>Folio nomina <span class="login-danger">*</span></label>
+                                    <input class="form-control" [(ngModel)]="folio_nomina2" name="folio_nomina2"
+                                        [required]="true" [disabled]="!anidar1" type="text" required>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-6 col-xl-6">
+                                <div class="form-group row">
+                                    <div class="col-md-10">
+                                        <input class="form-control" [disabled]="!anidar1" type="file"
+                                            [ngModel]="archivo_nomina2" name="archivo_nomina2" accept="application/pdf"
+                                            (change)="loadFile($event)">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-3 col-md-3 col-xl-3">
+                                <div class="form-check-inline">
+                                    <label class="form-check-label">
+                                        <input type="checkbox" class="form-check-input" [(ngModel)]="anidar2"
+                                            name="anidar2"> Añadir
+                                    </label>
+                                </div>
+                                <button class="btn btn-warning submit-form me-2" *ngIf="pdfUrl2"
+                                    (click)="openPdf(this.pdfUrl2)"><i class="fa fa-eye m-r-5"></i>Abrir PDF</button>
+                            </div>
+                        </div>
+                        <div class="form-group row" *ngIf="anidar2">
+                            <div class="col-3 col-md-3 col-xl-3">
+                                <div class="form-group local-forms">
+                                    <label>Folio nomina <span class="login-danger">*</span></label>
+                                    <input class="form-control" [(ngModel)]="folio_nomina3" name="folio_nomina3"
+                                        [required]="true" type="text" [disabled]="!anidar2" required>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-6 col-xl-6">
+                                <div class="form-group row">
+                                    <div class="col-md-10">
+                                        <input class="form-control" type="file" accept="application/pdf"
+                                            [disabled]="!anidar2" [ngModel]="archivo_nomina3" name="archivo_nomina3"
+                                            (change)="loadFile($event)">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-3 col-md-3 col-xl-3">
+                                <div class="form-check-inline">
+                                    <label class="form-check-label">
+                                        <input type="checkbox" class="form-check-input" [disabled]="!anidar2"
+                                            [(ngModel)]="anidar3" name="anidar3"> Añadir
+                                    </label>
+                                </div>
+                                <button class="btn btn-warning submit-form me-2" *ngIf="pdfUrl3"
+                                    (click)="openPdf(this.pdfUrl3)"><i class="fa fa-eye m-r-5"></i>Abrir PDF</button>
+                            </div>
+                        </div>
+                        <div class="form-group row" *ngIf="anidar3">
+                            <div class="col-3 col-md-3 col-xl-3">
+                                <div class="form-group local-forms">
+                                    <label>Folio nomina <span class="login-danger">*</span></label>
+                                    <input class="form-control" [(ngModel)]="folio_nomina4" name="folio_nomina4"
+                                        [required]="true" type="text" [disabled]="!anidar3" required>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-6 col-xl-6">
+                                <div class="form-group row">
+                                    <div class="col-md-10">
+                                        <input class="form-control" type="file" accept="application/pdf"
+                                            [disabled]="!anidar3" [ngModel]="archivo_nomina4" name="archivo_nomina4"
+                                            (change)="loadFile($event)">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-3 col-md-3 col-xl-3">
+                                <button class="btn btn-warning submit-form me-2" *ngIf="pdfUrl4"
+                                    (click)="openPdf(this.pdfUrl4)"><i class="fa fa-eye m-r-5"></i>Abrir PDF</button>
+                            </div>
+                        </div>
+                        <div class="form-group row" *ngIf="text_validation">
+                            <div class="col-md-10">
+                                <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                                    <strong>!</strong> {{ text_validation }}.
+                                    <button type="button" (click)="disabled();" class="btn-close"
+                                        data-bs-dismiss="alert" aria-label="Close">
+                                        <span aria-hidden="true"> </span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group row" *ngIf="text_validation_success">
+                            <div class="col-md-10">
+                                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                                    <strong>EXITO!</strong> {{ text_validation_success }}
+                                    <button type="button" (click)="disabled();" class="btn-close"
+                                        data-bs-dismiss="alert" aria-label="Close">
+                                        <span aria-hidden="true"> </span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="doctor-submit text-end">
+                                <button type="submit" (click)="save()"
+                                    class="btn btn-primary submit-form me-2">Registrar</button>
+                                <!-- <button type="submit" class="btn btn-primary cancel-form">Cancel</button> -->
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    <!-- </div>
+</div> -->

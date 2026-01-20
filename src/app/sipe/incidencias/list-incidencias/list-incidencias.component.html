@@ -1,0 +1,380 @@
+<div class="row">
+  <div class="col-sm-12">
+    <div class="card card-table show-entire">
+      <div class="card-body">
+        <!-- Tabs -->
+        <div
+          class="tab-content-set mt-4 ms-4 me-4"
+          *ngIf="es_directivo || hasPermiso.hasPermiso(['listado_incidencias'], user)"
+        >
+          <ul class="nav">
+            <li>
+              <a
+                data-bs-toggle="tab"
+                *ngIf="hasPermiso.hasPermiso(['listado_incidencias'], user)"
+                (click)="statustable(3)"
+              >
+                <span class="set-about-icon me-2">
+                  <img src="assets/img/icons/menu-icon-03.svg" alt="" />
+                </span>
+                Incidencias
+              </a>
+            </li>
+            <li>
+              <a *ngIf="es_directivo" data-bs-toggle="tab" (click)="statustable(2)">
+                <span class="set-about-icon me-2">
+                  <img src="assets/img/icons/menu-icon-03.svg" alt="" />
+                </span>
+                Incidencias del Área
+              </a>
+            </li>
+            <li>
+              <a class="active" data-bs-toggle="tab" (click)="statustable(1)">
+                <span class="set-about-icon me-2">
+                  <img src="assets/img/icons/menu-icon-02.svg" alt="" />
+                </span>
+                Mis Incidencias
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Alerts -->
+        <div class="form-group row" *ngIf="valid_success">
+          <div class="col-md-10">
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+              <strong>ÉXITO!</strong> {{ valid_success }}
+              <button type="button" (click)="disabled();" class="btn-close" data-bs-dismiss="alert" aria-label="Close">
+                <span aria-hidden="true"></span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group row" *ngIf="valid">
+          <div class="col-md-10">
+            <div class="alert alert-warning alert-dismissible fade show" role="alert">
+              <strong>!</strong> {{ valid }}.
+              <button type="button" (click)="disabled();" class="btn-close" data-bs-dismiss="alert" aria-label="Close">
+                <span aria-hidden="true"></span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tabla PrimeNG -->
+        <div class="page-table-header mb-2">
+          <div class="row align-items-center">
+            <div class="table-responsive">
+              <p-table #dt [value]="showdatetable" responsiveLayout="stack" [(first)]="pageSize"
+                [totalRecords]="showdatetable.length" dataKey="id_incidencia" [paginator]="true" [rows]="rows"
+                [globalFilterFields]="[
+                          'name','departamento','fecha_incidencia','hora_entrada','hora_salida',
+                          'motivo_incidencia','estado_incidencia'
+                        ]">
+
+                <!-- Caption: limpiar, filtro global, refresh y exportaciones -->
+                <ng-template pTemplate="caption">
+                  <div class="flex justify-between" style="gap: 12px; align-items: center;">
+                    <p-button label="Limpiar" (click)="dt.reset()"></p-button>
+
+                    <input
+                      #globalFilter
+                      pInputText
+                      type="text"
+                      (input)="dt.filterGlobal(globalFilter.value, 'contains')"
+                      placeholder="Buscar..."
+                    />
+
+                    <p-button (click)="actualizartabla(); dt.reset();">
+                      <img src="assets/img/icons/re-fresh.svg" alt="" />
+                    </p-button>
+
+                    <div class="col-auto text-end float-end ms-auto download-grp">
+                      <a (click)="exportPDF(dt)" class=" me-2">
+                        <img src="assets/img/icons/pdf-icon-01.svg" alt="" />
+                      </a>
+                      <a (click)="exportCSV(dt)" class=" me-2">
+                        <img src="assets/img/icons/pdf-icon-03.svg" alt="" />
+                      </a>
+                      <a (click)="exportExcel(dt)">
+                        <img src="assets/img/icons/pdf-icon-04.svg" alt="" />
+                      </a>
+                    </div>
+                  </div>
+
+                  <!-- Filtro de rango y botón PDF de incidencias -->
+                  <div class="mt-3 p-2 border rounded" style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
+                    <div>
+                      <label class="me-2 fw-bold">Desde</label>
+                      <input type="date" [(ngModel)]="fromDate" (change)="onRangeChange()" />
+                    </div>
+                    <div>
+                      <label class="me-2 fw-bold">Hasta</label>
+                      <input type="date" [(ngModel)]="toDate" (change)="onRangeChange()" />
+                    </div>
+
+                    <span class="text-muted" *ngIf="rangeInfo">{{ rangeInfo }}</span>
+
+                    <div class="ms-auto d-flex align-items-center" style="gap:8px;">
+                      <p-button
+                        label="Reporte PDF"
+                        (click)="exportTardanzasSoloEntradaPDF()"
+                        [disabled]="!canExportReporte"
+                      ></p-button>
+                    </div>
+                  </div>
+                </ng-template>
+
+                <ng-template pTemplate="header">
+                  <tr>
+                    <th pSortableColumn="name">
+                      Usuario
+                      <p-sortIcon field="name"></p-sortIcon>
+                      <span (click)="showFilter = !showFilter"> 🔍</span>
+                      <input
+                        *ngIf="showFilter"
+                        #userFilter
+                        pInputText
+                        type="text"
+                        (click)="$event.stopPropagation()"
+                        (input)="dt.filter(userFilter.value, 'name', 'contains')"
+                        placeholder="Filtrar"
+                      />
+                    </th>
+                    <th pSortableColumn="departamento">
+                      Departamento
+                      <p-sortIcon field="departamento"></p-sortIcon>
+                      <span (click)="showFilter = !showFilter"> 🔍</span>
+                      <input
+                        *ngIf="showFilter"
+                        #deptFilter
+                        pInputText
+                        type="text"
+                        (click)="$event.stopPropagation()"
+                        (input)="dt.filter(deptFilter.value, 'departamento', 'contains')"
+                        placeholder="Filtrar"
+                      />
+                    </th>
+                    <th pSortableColumn="fecha_incidencia">
+                      Fecha
+                      <p-sortIcon field="fecha_incidencia"></p-sortIcon>
+                      <span (click)="showFilter = !showFilter"> 🔍</span>
+                      <input
+                        *ngIf="showFilter"
+                        #fechaFilter
+                        pInputText
+                        type="text"
+                        (click)="$event.stopPropagation()"
+                        (input)="dt.filter(fechaFilter.value, 'fecha_incidencia', 'contains')"
+                        placeholder="Filtrar"
+                      />
+                    </th>
+                    <th pSortableColumn="hora_entrada">
+                      Hora Entrada
+                      <p-sortIcon field="hora_entrada"></p-sortIcon>
+                      <span (click)="showFilter = !showFilter"> 🔍</span>
+                      <input
+                        *ngIf="showFilter"
+                        #horaFilter
+                        pInputText
+                        type="text"
+                        (click)="$event.stopPropagation()"
+                        (input)="dt.filter(horaFilter.value, 'hora_entrada', 'contains')"
+                        placeholder="Filtrar"
+                      />
+                    </th>
+                     <th pSortableColumn="hora_salida">
+                      Hora salida
+                      <p-sortIcon field="hora_salida"></p-sortIcon>
+                      <span (click)="showFilter = !showFilter"> 🔍</span>
+                      <input
+                        *ngIf="showFilter"
+                        #horaFilter
+                        pInputText
+                        type="text"
+                        (click)="$event.stopPropagation()"
+                        (input)="dt.filter(horaFilter.value, 'hora_salida', 'contains')"
+                        placeholder="Filtrar"
+                      />
+                    </th>
+                    <th pSortableColumn="motivo_incidencia">
+                      Motivo
+                      <p-sortIcon field="motivo_incidencia"></p-sortIcon>
+                      <span (click)="showFilter = !showFilter"> 🔍</span>
+                      <input
+                        *ngIf="showFilter"
+                        #motivoFilter
+                        pInputText
+                        type="text"
+                        (click)="$event.stopPropagation()"
+                        (input)="dt.filter(motivoFilter.value, 'motivo_incidencia', 'contains')"
+                        placeholder="Filtrar"
+                      />
+                    </th>
+                    <th pSortableColumn="estado_incidencia">
+                      Estado
+                      <p-sortIcon field="estado_incidencia"></p-sortIcon>
+                    </th>
+                  </tr>
+                </ng-template>
+
+                <!-- Filas -->
+                <ng-template pTemplate="body" let-row>
+                  <tr>
+                    <td class="profile-image">
+                      <a href="javascript:void(0);" (click)="selectsolicitud(row)" data-bs-toggle="modal" data-bs-target="#ver_incidencia">
+                        <img width="28" height="28" [src]="row.fotouser ? row.fotouser : 'assets/img/user-06.jpg'" class="rounded-circle m-r-5" alt="" />
+                        {{ row.name || row?.dactilar?.users?.name }}
+                      </a>
+                    </td>
+                    <td>{{ row.departamento || row?.dactilar?.users?.departamento }}</td>
+                    <td>{{ (row.fecha_incidencia || '').split(' ')[0] }}</td>
+                    <td>{{ row?.hora_entrada }}</td>
+                    <td>{{ row?.hora_salida }}</td>
+
+                    <td class="text-wrap">{{ row.motivo_incidencia }}</td>
+                    <td>
+                      <div class="action-label">
+                        <a
+                          class="custom-badge"
+                          [ngClass]="getEstadoTexto(row).style"
+                          href="javascript:void(0);"
+                          data-bs-toggle="modal"
+                          data-bs-target="#ver_incidencia"
+                          (click)="selectsolicitud(row)"
+                        >
+                          {{ getEstadoTexto(row).nombre }} <i class="fas fa-eye"></i>
+                        </a>
+                      </div>
+                    </td>
+                  </tr>
+                </ng-template>
+
+                <!-- Paginador -->
+                <ng-template pTemplate="paginatorleft">
+                  Mostrando
+                  {{
+                  (dt.first + dt.rows) > (dt.filteredValue ? dt.filteredValue.length : showdatetable.length)
+                  ? (dt.filteredValue ? dt.filteredValue.length : showdatetable.length)
+                  : (dt.first + dt.rows)
+                  }}
+                  de {{ showdatetable.length }} registros
+                </ng-template>
+              </p-table>
+            </div>
+          </div>
+          <!-- /Tabla -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal detalle  -->
+  <div id="ver_incidencia" class="modal fade" role="dialog">
+    <div class="modal-dialog modal-dialog-centered modal-xl">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h4 class="modal-title">Incidencia</h4>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" #closebutton></button>
+        </div>
+        <div class="modal-body">
+          <div class="row justify-content-center">
+            <div class="col-lg-12">
+              <div class="card invoice-info-card">
+                <div class="card-body pb-0" *ngIf="incidencia_selected">
+                  <div class="invoice-item invoice-item-one">
+                    <div class="row">
+                      <div class="col-md-6">
+                        <div class="invoice-logo">
+                          <img src="assets/img/logo.png" alt="logo" />
+                        </div>
+                      </div>
+                      <div class="col-md-6">
+                        <div class="invoice-info">
+                          <div class="invoice-head">
+                            <h2 class="text-primary">Detalle</h2>
+                            <p>No. {{ incidencia_selected.id_incidencia }}</p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Bloque de datos -->
+                  <div class="invoice-item invoice-item-bg">
+                    <div class="invoice-circle-img">
+                      <img src="assets/img/invoice-circle1.png" alt="" class="invoice-circle1" />
+                      <img src="assets/img/invoice-circle2.png" alt="" class="invoice-circle2" />
+                    </div>
+                    <div class="row">
+                      <div class="col-lg-4 col-md-12">
+                        <div class="invoice-info">
+                          <strong class="customer-text-one">Datos Usuario</strong>
+                          <h6 class="invoice-name">
+                            <a
+                              [routerLink]="[ '../../usuarios/list-usuarios/profile-usuarios/', incidencia_selected.id_user]">
+                              <img width="28" height="28"
+                                [src]="incidencia_selected.fotouser ? incidencia_selected.fotouser : 'assets/img/user-06.jpg'"
+                                class="rounded-circle m-r-5" alt="">
+                              {{ incidencia_selected.name || incidencia_selected?.dactilar?.users?.name }}
+                            </a>
+                          </h6>
+                          <p class="invoice-details invoice-details-two">
+                            {{ incidencia_selected.departamento || incidencia_selected?.dactilar?.users?.departamento }}
+                            <br />
+                            {{ incidencia_selected.email }} - {{ incidencia_selected.role_name }} <br />
+                          </p>
+                        </div>
+                      </div>
+                      <div class="col-lg-4 col-md-12">
+                        <div class="invoice-info">
+                          <strong class="customer-text-one">Datos Incidencia</strong>
+                          <p class="invoice-details invoice-details-two">
+                            <b>Fecha: </b> {{ (incidencia_selected.fecha_incidencia || '').split(' ')[0] }} <br /><br />
+                            <b>Hora: </b> {{ incidencia_selected.hora_incidencia }} <br /><br />
+                            <b>Motivo: </b> {{ incidencia_selected.motivo_incidencia }} <br />
+                          </p>
+                        </div>
+                      </div>
+                      <div class="col-lg-4 col-md-12">
+                        <div class="invoice-info invoice-info-one border-0">
+                          <strong class="customer-text-one">Observaciones</strong>
+                          <p class="text-wrap">
+                            {{ incidencia_selected.observaciones_incidencia || '—' }}
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="row align-items-center justify-content-center">
+                    <div class="col-lg-6 col-md-6">
+                      <div class="invoice-total-card mt-3">
+                        <div class="invoice-total-box">
+                          <div class="invoice-total-inner">
+                            <p>
+                              Estado
+                              <span class="custom-badge" [ngClass]="getEstadoTexto(incidencia_selected).style">
+                                {{ getEstadoTexto(incidencia_selected).nombre }}
+                                <i class="fas fa-check"></i>
+                              </span>
+                            </p>
+                            <p>
+                              Creado <span>{{ incidencia_selected.created_at }}</span>
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div> <!-- *ngIf -->
+              </div> <!-- card -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+

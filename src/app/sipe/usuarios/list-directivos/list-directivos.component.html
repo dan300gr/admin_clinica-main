@@ -1,0 +1,210 @@
+<!-- Page Header (comentado)
+        <div class="page-header">
+            <div class="row">
+                <div class="col-sm-12">
+                    <ul class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="#">Usuarios </a></li>
+                        <li class="breadcrumb-item"><i class="feather icon-chevron-right"></i></li>
+                        <li class="breadcrumb-item active">Directivos</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        -->
+<div class="row">
+    <div class="col-sm-12">
+        <div class="card">
+            <div class="card-body">
+                <form>
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="form-heading">
+                                <h4>Registrar Directivo</h4>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-6 col-xl-6">
+                            <div class="form-group local-forms">
+                                <mat-form-field>
+                                    <mat-label>Elija usuario: <span class="login-danger">*</span></mat-label>
+                                    <input type="text" matInput [formControl]="control" [matAutocomplete]="auto"
+                                        [value]="null" [(ngModel)]="id_usuario" name="id_usuario">
+                                    <mat-autocomplete (optionSelected)="onOptionSelected($event)" autoActiveFirstOption
+                                        #auto="matAutocomplete">
+                                        <mat-option *ngFor="let usuario of filcountries | async"
+                                            [value]="(usuario.id + '.- ' + usuario.name + ' ' + usuario.app_paterno)">
+                                            {{usuario.id+'.- '+usuario.name+' '+usuario.app_paterno+'
+                                            '+usuario.app_materno}}
+                                        </mat-option>
+                                    </mat-autocomplete>
+                                </mat-form-field>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-6 col-xl-6">
+                            <div class="form-group local-forms">
+                                <label>Departamento / Área <span class="login-danger">*</span></label>
+                                <mat-select [(ngModel)]="area" [ngModelOptions]="{standalone: true}"
+                                    class="form-control select" placeholder="Selecciona una área">
+                                    <mat-option *ngFor="let data of areas" [value]="data">
+                                        {{data}}
+                                    </mat-option>
+                                </mat-select>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-12 col-md-6 col-xl-6">
+                                <div class="form-group local-forms">
+                                    <label class="form-check-label">
+                                        <input type="checkbox" class="form-check-input" [(ngModel)]="agregarArea"
+                                            name="agregarArea" [ngModelOptions]="{standalone: true}">
+                                        Agregar área / departamento
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 col-xl-6" *ngIf="agregarArea">
+                                <div class="form-group local-forms">
+                                    <label>Nuevo departamento / Área <span class="login-danger">*</span></label>
+                                    <input class="form-control" [(ngModel)]="area" name="area" type="text" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-md-12 col-xl-12">
+                            <div class="form-group row" *ngIf="valid_form">
+                                <div class="col-md-10">
+                                    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                                        <strong>ERROR!</strong> es necesario los siguientes campos (Nombre,
+                                        email, Contraseña, foto)
+                                        <button type="button" (click)="disabled();" class="btn-close"
+                                            data-bs-dismiss="alert" aria-label="Close">
+                                            <span aria-hidden="true"> </span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group row" *ngIf="valid_form_success">
+                                <div class="col-md-10">
+                                    <div class="alert alert-success alert-dismissible fade show" role="alert">
+                                        <strong>EXITO!</strong> Directivo registrado correctamente!
+                                        <button type="button" (click)="disabled();" class="btn-close"
+                                            data-bs-dismiss="alert" aria-label="Close">
+                                            <span aria-hidden="true"> </span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group row" *ngIf="text_validation">
+                                <div class="col-md-10">
+                                    <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                                        <strong>!</strong> {{ text_validation }}.
+                                        <button type="button" (click)="disabled();" class="btn-close"
+                                            data-bs-dismiss="alert" aria-label="Close">
+                                            <span aria-hidden="true"> </span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="doctor-submit text-end">
+                                <button type="submit" (click)="save()"
+                                    class="btn btn-primary submit-form me-2">Registrar</button>
+                                <!-- <button type="submit" class="btn btn-primary cancel-form">Cancel</button> -->
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="card-box">
+            <h4 class="card-title">Lista directivos</h4>
+
+            <div class="card card-table show-entire">
+                <div class="card-body">
+
+                    <!-- Table Header -->
+                    <div class="page-table-header mb-2">
+                        <div class="row align-items-center">
+                            <div class="col">
+                                <div class="doctor-table-blk">
+                                    <h3>Directivos</h3>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- /Table Header -->
+
+                    <div class="table-responsive">
+                        <table id="dtabla" class="table border-0 custom-table comman-table datatable mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Id</th>
+                                    <th>Nombre</th>
+                                    <th>Área</th>
+                                    <th>Puesto</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr *ngFor="let data of directivos_list">
+                                    <td>{{ data.id_directivo}}</td>
+                                    <td class="profile-image">
+                                        <a href="#">
+                                            <img width="28" height="28"
+                                                [src]="data.foto ? data.foto : 'assets/img/user-06.jpg'"
+                                                class="rounded-circle m-r-5" alt="">
+                                            {{ data.name }} {{ data.app_paterno }} {{ data.app_materno }}
+                                        </a>
+                                    </td>
+                                    <td>{{ data.area }}</td>
+                                    <td>{{data.users.puesto }}</td>
+                                    <!-- comerfciasla, sistema,s fijancza, jhuridico, conta, operadciones, rh, contraloria, -->
+
+                                    <td class="text-end">
+                                        <div class="dropdown dropdown-action">
+                                            <a href="javascript:void(0);" class="action-icon dropdown-toggle"
+                                                data-bs-toggle="dropdown" aria-expanded="false"><i
+                                                    class="fa fa-ellipsis-v"></i></a>
+                                            <div class="dropdown-menu dropdown-menu-end">
+                                                <a class="dropdown-item"
+                                                    [routerLink]="[ 'edit-directivo/',data.id_directivo]"><i
+                                                        class="fa-solid fa-pen-to-square m-r-5"></i> Editar</a>
+                                                <a class="dropdown-item" href="javascript:void(0);"
+                                                    (click)="selectDirectivo(data)" data-bs-toggle="modal"
+                                                    [attr.data-bs-target]="'#delete_directivo-'+data.id_directivo"><i
+                                                        class="fa fa-trash-alt m-r-5"></i> Eliminar</a>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <div [attr.id]="'delete_directivo-'+data.id_directivo"
+                                        class="modal fade delete-modal" role="dialog">
+                                        <div class="modal-dialog modal-dialog-centered">
+                                            <div class="modal-content">
+                                                <div class="modal-body text-center">
+                                                    <img src="assets/img/sent.png" alt="" width="50" height="46">
+                                                    <h3 *ngIf="bodega_generals">Quieres eliminar el archivo {{
+                                                        bodega_generals.name }}?</h3>
+                                                    <div class="m-t-20"> <a href="javascript:void(0);"
+                                                            class="btn btn-white me-1"
+                                                            data-bs-dismiss="modal">Cancelar</a>
+                                                        <button type="submit" class="btn btn-danger"
+                                                            (click)="deleteDirectivo()">Eliminar</button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+<!-- </div>
+</div> -->

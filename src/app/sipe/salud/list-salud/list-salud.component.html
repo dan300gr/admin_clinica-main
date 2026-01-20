@@ -1,0 +1,116 @@
+
+    <!-- <div class="content">
+        <div class="row">
+            <div class="col-sm-8 col-12">
+                <ul class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="">Citas Medicas </a></li>
+                    <li class="breadcrumb-item"><i class="feather icon-chevron-right"></i></li>
+                    <li class="breadcrumb-item active">Citas</li>
+                </ul>
+            </div>
+        </div> 
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="form-group row" *ngIf="text_validation_success">
+                    <div class="col-md-10">
+                        <div class="alert alert-success alert-dismissible fade show" role="alert">
+                            <strong>EXITO!</strong> {{ text_validation_success }}
+                            <button type="button" (click)="disabled();" class="btn-close" data-bs-dismiss="alert"
+                                aria-label="Close">
+                                <span aria-hidden="true"> </span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-box mb-0">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="full-cal" id="calendar"><full-calendar [options]="options"></full-calendar>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+</div>
+
+<div id="add_event" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-content modal-md">
+            <div class="modal-header">
+                <h4 class="modal-title">Reagendar Cita</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="personal-list-out">
+                    <div class="row">
+                        <div class="col-xl-5 col-md-6">
+                            <div class="detail-personal">
+                                <h2>Nombre</h2>
+                                <h3><img width="28" height="28" [src]="imagen_prev" class="rounded-circle m-r-5" alt="">
+                                    {{ nombre_usuario }}</h3>
+                            </div>
+                        </div>
+                        <div class="col-xl-4 col-md-6">
+                            <div class="detail-personal">
+                                <h2>Cita</h2>
+                                <h3>{{ tipo_cita }}</h3>
+                            </div>
+                        </div>
+                        <div class="col-xl-3 col-md-6">
+                            <div class="detail-personal">
+                                <h2>Fecha</h2>
+                                <h3>{{ fecha_cita }} / {{ hora_incial }} - {{ hora_final }}</h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <form>
+                    <div class="row">
+                        <div class="col-12 col-md-12 col-xl-12 mb-4">
+                            <div class="checkbox">
+                                <label>
+                                    <input type="checkbox" [(ngModel)]="habilitar_agendar" name="habilitar_agendar">
+                                    Reagendar
+                                </label>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-6 col-xl-6">
+                            <div class="form-group local-forms">
+                                <label>Fecha<span class="login-danger">*</span></label>
+                                <input class="form-control datetimepicker" [(ngModel)]="fecha_agendar"
+                                    name="fecha_agendar" type="text" matInput [matDatepicker]="picker"
+                                    [matDatepickerFilter]="filtrarFechas" [disabled]="!habilitar_agendar"
+                                    [min]="minDate" [max]="maxDate">
+                                <mat-datepicker #picker></mat-datepicker>
+                                <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-6 col-xl-6">
+                            <div class="form-group local-forms">
+                                <label>Hora<span class="login-danger">*</span></label>
+                                <input class="form-control" [(ngModel)]="hora_incial" name="hora_incial" type="time"
+                                    [disabled]="!habilitar_agendar" required (change)="validarHora()">
+                            </div>
+                        </div>
+                        <div class="m-t-20 text-center">
+                            <button class="btn btn-primary submit-btn"
+                                [disabled]="!habilitar_agendar" (click)="save()">Notificar</button>
+                        </div>
+                        <div class="form-group row mt-4" *ngIf="text_validation">
+                            <div class="col-md-12">
+                                <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                                    <strong>!</strong> {{ text_validation }}.
+                                    <button type="button" (click)="disabled();" class="btn-close"
+                                        data-bs-dismiss="alert" aria-label="Close">
+                                        <span aria-hidden="true"> </span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div> -->

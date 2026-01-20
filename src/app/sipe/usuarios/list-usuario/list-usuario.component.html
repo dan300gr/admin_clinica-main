@@ -1,0 +1,215 @@
+
+
+<div class="row">
+    <div class="col-sm-2  d-flex justify-content-between align-items-center">
+        <a [routerLink]="[ '../list-directivos/']" class="btn btn-primary " href="javascript:void(0);">
+            Directivos
+        </a>
+    </div>
+    <div class="col-sm-12">
+
+        <div class="card card-table show-entire">
+            <div class="card-body">
+                <div class="tab-content-set mt-4 ms-4 me-4"
+                    *ngIf="es_directivo || hasPermiso.hasPermiso(['listado_usuario'], user)">
+                    <ul class="nav">
+                        <li>
+                            <a data-bs-toggle="tab" *ngIf="hasPermiso.hasPermiso(['listado_diseño'], user)"
+                                (click)="statustable(1)"><span class="set-about-icon me-2"><img
+                                        src="assets/img/icons/menu-icon-03.svg" alt=""></span>Usuarios</a>
+                        </li>
+                        <li>
+                            <a class="active" *ngIf="es_directivo" data-bs-toggle="tab" (click)="statustable(2)"><span
+                                    class="set-about-icon me-2"><img src="assets/img/icons/menu-icon-03.svg"
+                                        alt=""></span>Usuarios Área</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="form-group row" *ngIf="valid_success">
+                    <div class="col-md-10">
+                        <div class="alert alert-success alert-dismissible fade show" role="alert">
+                            <strong>ÉXITO!</strong> {{ valid_success }}
+                            <button type="button" (click)="disabled();" class="btn-close" data-bs-dismiss="alert"
+                                aria-label="Close">
+                                <span aria-hidden="true"> </span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group row" *ngIf="valid">
+                    <div class="col-md-10">
+                        <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                            <strong>!</strong> {{ valid }}.
+                            <button type="button" (click)="disabled();" class="btn-close" data-bs-dismiss="alert"
+                                aria-label="Close">
+                                <span aria-hidden="true"> </span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Table Header -->
+                <div class="page-table-header mb-2">
+                    <div class="row align-items-center">
+                        <div class="table-responsive">
+                            <p-table #dt [value]="showdatetable" [(first)]="pageSize"
+                                [totalRecords]="showdatetable.length" dataKey="id" [paginator]="true" [rows]="rows"
+                                [globalFilterFields]="['id','nameuser','email','nombre_empresa','departamento','rol']">
+                                <ng-template pTemplate="caption">
+                                    <div class="flex justify-between">
+                                        <p-button label="Limpiar" (click)="dt.reset()"></p-button>
+                                        <!-- <p-button (click)="dt.clear()"><img src="assets/img/icons/re-fresh.svg"
+                                                alt=""></p-button> -->
+                                        <input #globalFilter pInputText type="text"
+                                            (input)="dt.filterGlobal(globalFilter.value, 'contains')">
+                                        <p-button (click)="actualizartabla();  dt.reset();"><img
+                                                src="assets/img/icons/re-fresh.svg" alt=""></p-button>
+                                    </div>
+                                    <div style="display:flex; justify-content: space-between; align-items:center;">
+                                        <div class="col-auto text-end float-end ms-auto download-grp">
+
+                                            <a (click)="exportPDF(dt)" class=" me-2"><img
+                                                    src="assets/img/icons/pdf-icon-01.svg" alt=""></a>
+                                            <a (click)="exportCSV(dt)" class=" me-2"><img
+                                                    src="assets/img/icons/pdf-icon-03.svg" alt=""></a>
+                                            <a (click)="exportExcel(dt)"><img src="assets/img/icons/pdf-icon-04.svg"
+                                                    alt=""></a>
+                                        </div>
+                                    </div>
+                                </ng-template>
+                                <ng-template pTemplate="header">
+                                    <tr>
+                                        <th pSortableColumn="id">
+                                            Id
+                                            <p-sortIcon field="id"></p-sortIcon>
+                                            <span (click)="showFilter = !showFilter"> 🔍</span>
+                                            <input *ngIf="showFilter" #nameFilter pInputText type="text"
+                                                (click)="$event.stopPropagation()"
+                                                (input)="dt.filter(nameFilter.value, 'id', 'contains')"
+                                                placeholder="Filtrar">
+                                        </th>
+                                        <th pSortableColumn="nameuser">
+                                            Nombre
+                                            <p-sortIcon field="nameuser"></p-sortIcon>
+                                            <span (click)="showFilter = !showFilter"> 🔍</span>
+                                            <input *ngIf="showFilter" #nameFilter pInputText type="text"
+                                                (click)="$event.stopPropagation()"
+                                                (input)="dt.filter(nameFilter.value, 'nameuser', 'contains')"
+                                                placeholder="Filtrar">
+                                        </th>
+                                        <th pSortableColumn="email">Correo <p-sortIcon field="email"></p-sortIcon>
+                                            <span (click)="showFilter = !showFilter"> 🔍</span>
+                                            <input *ngIf="showFilter" #nameFilter pInputText type="text"
+                                                (click)="$event.stopPropagation()"
+                                                (input)="dt.filter(nameFilter.value, 'email', 'contains')"
+                                                placeholder="Filtrar">
+                                        </th>
+                                        <th pSortableColumn="nombre_empresa" pColumnFilter>Empresa<p-sortIcon
+                                                field="nombre_empresa"></p-sortIcon>
+                                            <span (click)="showFilter = !showFilter"> 🔍</span>
+                                            <input *ngIf="showFilter" #nameFilter pInputText type="text"
+                                                (click)="$event.stopPropagation()"
+                                                (input)="dt.filter(nameFilter.value, 'nombre_empresa', 'contains')"
+                                                placeholder="Filtrar">
+                                        </th>
+                                        <th pSortableColumn="departamento">Departamento <p-sortIcon
+                                                field="departamento"></p-sortIcon>
+                                            <span (click)="showFilter = !showFilter"> 🔍</span>
+                                            <input *ngIf="showFilter" #nameFilter pInputText type="text"
+                                                (click)="$event.stopPropagation()"
+                                                (input)="dt.filter(nameFilter.value, 'departamento', 'contains')"
+                                                placeholder="Filtrar">
+                                        </th>
+                                        <th pSortableColumn="rol">Rol <p-sortIcon field="rol"></p-sortIcon>
+                                            <span (click)="showFilter = !showFilter"> 🔍</span>
+                                            <input *ngIf="showFilter" #nameFilter pInputText type="text"
+                                                (click)="$event.stopPropagation()"
+                                                (input)="dt.filter(nameFilter.value, 'rol', 'contains')"
+                                                placeholder="Filtrar">
+                                        </th>
+                                        <th pSortableColumn="opciones">opciones</th>
+
+                                    </tr>
+                                </ng-template>
+                                <ng-template pTemplate="body" let-showdatetable>
+                                    <tr>
+                                        <td>{{showdatetable.id}}</td>
+                                        <td class="profile-image"><a href="#"><img width="28" height="28"
+                                                    [src]="showdatetable.foto?showdatetable.foto:'assets/img/user-06.jpg'"
+                                                    class="rounded-circle m-r-5" alt=""> {{showdatetable.nameuser}}</a>
+                                        </td>
+                                        <td>{{showdatetable.email}}</td>
+                                        <td>{{showdatetable.nombre_empresa}}</td>
+                                        <td>{{showdatetable.departamento}}</td>
+                                        <td>{{showdatetable.rol}}</td>
+                                        <td class="text-end">
+                                            <div class="dropdown dropdown-action">
+                                                <a href="javascript:void(0);" class="action-icon dropdown-toggle"
+                                                    data-bs-toggle="dropdown" aria-expanded="false"><i
+                                                        class="fa fa-ellipsis-v"></i></a>
+                                                <div class="dropdown-menu dropdown-menu-end">
+                                                    <a class="dropdown-item"
+                                                        *ngIf=" hasPermiso.hasPermiso(['perfil_usuario'], user)"
+                                                        [routerLink]="[ 'profile-usuarios/',showdatetable.id]"><i
+                                                            class="fa-solid fa-user m-r-5"></i> Perfil</a>
+                                                    <a class="dropdown-item"
+                                                        *ngIf=" hasPermiso.hasPermiso(['editar_usuario'], user)"
+                                                        [routerLink]="['edit-usuarios/',showdatetable.id]"><i
+                                                            class="fa-solid fa-pen-to-square m-r-5"></i> Editar</a>
+                                                    <a class="dropdown-item" href="javascript:void(0);"
+                                                        *ngIf=" hasPermiso.hasPermiso(['eliminar_usuario'], user)"
+                                                        (click)="selectUsuario(showdatetable)" data-bs-toggle="modal"
+                                                        data-bs-target="#delete_user"><i
+                                                            class="fa fa-trash-alt m-r-5"></i> Eliminar</a>
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </ng-template>
+                                <!-- Mostrar total y rango en el paginador -->
+                                <ng-template pTemplate="paginatorleft">
+                                    Mostrando
+                                    <span *ngIf="!dt.filteredValue">
+                                        {{ showdatetable.length }} de {{ showdatetable.length }}
+                                    </span>
+                                    <span *ngIf="dt.filteredValue">
+                                        {{ (dt.first + dt.rows) > dt.filteredValue.length ? dt.filteredValue.length
+                                        : (dt.first + dt.rows) }}
+                                        de {{ showdatetable.length }}
+                                    </span>
+                                    registros
+
+                                    <!-- dt.filteredValue ? dt.filteredValue.length : -->
+                                </ng-template>
+
+                            </p-table>
+                        </div>
+                    </div>
+                    <!-- /Table Header -->
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="delete_user" tabindex="-1">
+        <!-- <div #delete_user class="modal fade delete-modal" role="dialog"> -->
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-body text-center">
+                    <img src="assets/img/sent.png" alt="" width="50" height="46">
+                    <h3 *ngIf="opciones_selected">¿Quieres eliminar el registro con ID "<strong> {{
+                            opciones_selected.id}}</strong>"?</h3>
+                    <div class="m-t-20"> <a href="javascript:void(0);" class="btn btn-white me-1"
+                            data-bs-dismiss="modal">Cancelar</a>
+                        <button type="submit" class="btn btn-danger" data-bs-dismiss="modal" #closebutton
+                            (click)="deleteUsuario()">Eliminar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+<!-- </div>
+</div> -->

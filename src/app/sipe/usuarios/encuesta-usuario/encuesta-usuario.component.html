@@ -1,0 +1,385 @@
+<div class="row">
+  <div class="col-sm-12">
+    <div class="card">
+      <div class="card-body">
+        <form>
+
+          <div class="row g-3 g-lg-4">
+
+            <!-- Encabezado -->
+            <div class="col-12 pt2 mt-2">
+              <div class="form-heading d-flex align-items-center gap-2 mb-3">
+                <h4 class="mb-0">Renovación de contrato</h4>
+              </div>
+
+            </div>
+
+            <!-- Línea de tiempo -->
+            <div class="col-12 mt-2 mb-2" *ngIf="getTimelineSteps(renovacion_selected || {}) as steps">
+              <div class="timeline-wrapper">
+                <ul class="timeline-steps">
+                  <li [class.active]="steps[0]?.activo" [style.background]="steps[0]?.color">RH</li>
+                  <li [class.active]="steps[1]?.activo" [style.background]="steps[1]?.color">Área</li>
+                  <li [class.active]="steps[2]?.activo" [style.background]="steps[2]?.color">Fiscal/Contab</li>
+                  <li [class.active]="steps[3]?.activo" [style.background]="steps[3]?.color">Finalizado</li>
+                </ul>
+                <div class="mt-2">
+                  <span class="badge" [ngClass]="{
+                    'bg-success': steps[3]?.activo,
+                    'bg-primary': !steps[3]?.activo && steps[2]?.activo,
+                    'bg-warning': !steps[2]?.activo && steps[1]?.activo,
+                    'bg-secondary': !steps[1]?.activo
+                  }">
+                    {{ steps[3]?.activo ? 'Completado' : (steps[2]?.activo ? 'Fiscal/Contab' : (steps[1]?.activo ? 'Área' : 'RH')) }}
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Datos base (solo lectura) -->
+            <div class="col-12 col-md-4">
+              <div class="form-group local-forms mb-3">
+                <label>No. Contrato</label>
+                <input class="form-control" [ngModelOptions]="{standalone:true}" [ngModel]="renovacion_selected?.id_contrato || '-'" disabled>
+              </div>
+            </div>
+
+            <div class="col-12 col-md-4">
+              <div class="form-group local-forms mb-3">
+                <label>Usuario</label>
+                <input class="form-control" [ngModelOptions]="{standalone:true}" [ngModel]="getNombreUsuario()" disabled>
+              </div>
+            </div>
+
+            <div class="col-12 col-md-4">
+              <div class="form-group local-forms mb-3">
+                <label>Puesto (actual)</label>
+                <input class="form-control" [ngModelOptions]="{standalone:true}" [ngModel]="renovacion_selected?.puesto || '-'" disabled>
+              </div>
+            </div>
+
+            <hr class="my-4">
+
+            <!-- ====================== SECCIÓN RH (EDITABLE) ====================== -->
+            <ng-container *ngIf="hasPermiso.hasPermiso(['renovacion_rh','recursos_humanos'], user)">
+              <div class="col-12 d-flex align-items-center gap-2 mb-4">
+                <div class="form-heading"><h4 class="mb-0">Recursos Humanos</h4></div>
+                <span *ngIf="rhAprobado" class="badge bg-success">Aprobado</span>
+              </div>
+
+              <div class="col-12 col-md-6 col-xl-3">
+                <div class="form-group local-forms mb-3">
+                  <label>Fecha solicitud</label>
+                  <input type="date" class="form-control" [(ngModel)]="rh.fecha_solicitud" name="rh_fecha_solicitud">
+                </div>
+              </div>
+
+              <div class="col-12 col-md-6 col-xl-3">
+                <div class="form-group local-forms mb-3">
+                  <label>Puesto</label>
+                  <input class="form-control" [(ngModel)]="rh.puesto" name="rh_puesto">
+                </div>
+              </div>
+
+              <!-- Jefe inmediato -->
+              <div class="col-12 col-md-6 col-xl-3">
+                <div class="form-group local-forms mb-3">
+                  <label>Jefe inmediato</label>
+                  <select class="form-control" [(ngModel)]="rh.id_jefe_inmediato" name="rh_id_jefe_inmediato">
+                    <option [ngValue]="null">Selecciona jefe inmediato...</option>
+                    <option *ngFor="let u of usersOptions" [ngValue]="u.id">{{ u.nombre }}</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Titular de área -->
+              <div class="col-12 col-md-6 col-xl-3">
+                <div class="form-group local-forms mb-3">
+                  <label>Titular de área</label>
+                  <select class="form-control" [(ngModel)]="rh.id_titular_area" name="rh_id_titular_area">
+                    <option [ngValue]="null">Selecciona titular de área...</option>
+                    <option *ngFor="let u of usersOptions" [ngValue]="u.id">{{ u.nombre }}</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="col-12 col-md-6 col-xl-3">
+                <div class="form-group local-forms mb-3">
+                  <label>Fecha ingreso</label>
+                  <input type="date" class="form-control" [(ngModel)]="rh.fecha_ingreso" name="rh_fecha_ingreso">
+                </div>
+              </div>
+
+              <div class="col-12 col-md-6 col-xl-3">
+                <div class="form-group local-forms mb-3">
+                  <label>Salario contratación</label>
+                  <input type="number" class="form-control" [(ngModel)]="rh.salario_contratacion" name="rh_salario_contratacion">
+                </div>
+              </div>
+
+              <div class="col-12 col-md-6 col-xl-3">
+                <div class="form-group local-forms mb-3">
+                  <label>Salario renovación</label>
+                  <input type="number" class="form-control" [(ngModel)]="rh.salario_renovacion" name="rh_salario_renovacion">
+                </div>
+              </div>
+
+              <div class="col-12 col-md-6 col-xl-3">
+                <div class="form-group local-forms mb-3">
+                  <label>Fecha vencimiento</label>
+                  <input type="date" class="form-control" [(ngModel)]="rh.fecha_vencimiento" name="rh_fecha_vencimiento">
+                </div>
+              </div>
+
+              <div class="col-12 col-md-6 col-xl-4">
+                <div class="form-group local-forms mb-3">
+                  <label>Lugar de actividades</label>
+                  <input class="form-control" [(ngModel)]="rh.lugar_actividades" name="rh_lugar_actividades">
+                </div>
+              </div>
+
+              <div class="col-12 col-md-6 col-xl-4">
+                <div class="form-group local-forms mb-3">
+                  <label>NSS</label>
+                  <input class="form-control" [(ngModel)]="rh.nss" name="rh_nss" placeholder="11 dígitos">
+                </div>
+              </div>
+
+              <div class="col-12 col-md-6 col-xl-4">
+                <div class="form-group local-forms mb-3">
+                  <label>Fecha renov./alta IMSS</label>
+                  <input type="date" class="form-control" [(ngModel)]="rh.fecha_renov_alta_imss" name="rh_fecha_renov_alta_imss">
+                </div>
+              </div>
+
+              <div class="col-12">
+                <div class="form-group local-forms mb-3">
+                  <label>Observaciones (RH)</label>
+                  <textarea class="form-control" rows="2" [(ngModel)]="rh.observaciones" name="rh_observaciones" placeholder="Notas breves"></textarea>
+                </div>
+              </div>
+
+              <!-- ÚNICO BOTÓN RH -->
+              <div class="col-12 d-flex justify-content-end mt-1">
+                <button type="button" class="btn btn-primary" (click)="saveSection('rh')">
+                  Guardar RH
+                </button>
+              </div>
+            </ng-container>
+
+            <hr class="my-4">
+
+            <!-- ====================== SECCIÓN ÁREA (EDITABLE) ====================== -->
+            <ng-container *ngIf="hasPermiso.hasPermiso(['renovacion_area_corresp'], user)">
+              <div class="col-12 d-flex align-items-center gap-2 mb-4">
+                <div class="form-heading"><h4 class="mb-0">Área correspondiente</h4></div>
+                <span *ngIf="areaAprobado" class="badge bg-success">Aprobado</span>
+              </div>
+
+              <div class="col-12 col-md-4">
+                <div class="form-group local-forms mb-3">
+                  <label>Fecha de recepción</label>
+                  <input type="date" class="form-control" [(ngModel)]="area.fecha_recepcion" name="area_fecha_recepcion">
+                </div>
+              </div>
+
+              <div class="col-12 col-md-4">
+                <div class="form-group local-forms mb-3">
+                  <label>Tipo de contrato</label>
+                  <select class="form-control" [(ngModel)]="area.contrato_determinado" name="area_contrato_determinado">
+                    <option [ngValue]="null">Selecciona...</option>
+                    <option [ngValue]="true">Determinado</option>
+                    <option [ngValue]="false">Indeterminado</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="col-12 col-md-4" *ngIf="area.contrato_determinado === true">
+                <div class="form-group local-forms mb-3">
+                  <label>Duración (meses)</label>
+                  <input type="number" class="form-control" [(ngModel)]="area.duracion_meses" name="area_duracion_meses" min="1">
+                </div>
+              </div>
+
+              <div class="col-12 col-md-4" *ngIf="area.contrato_determinado === false">
+                <div class="form-group local-forms mb-3">
+                  <label>Indeterminado</label>
+                  <select class="form-control" [(ngModel)]="area.contrato_indeterminado" name="area_contrato_indeterminado">
+                    <option [ngValue]="null">Selecciona...</option>
+                    <option value="inmediato">Inmediato</option>
+                    <option value="a_la_renovacion">A la renovación</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="col-12 col-md-4">
+                <div class="form-group local-forms mb-3">
+                  <label>Prestaciones</label>
+                  <select class="form-control" [(ngModel)]="area.prestaciones" name="area_prestaciones">
+                    <option [ngValue]="null">Selecciona...</option>
+                    <option [ngValue]="true">Sí</option>
+                    <option [ngValue]="false">No</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="col-12 col-md-4">
+                <div class="form-group local-forms mb-3">
+                  <label>Terminación de contrato</label>
+                  <select class="form-control" [(ngModel)]="area.terminacion_contrato" name="area_terminacion_contrato">
+                    <option [ngValue]="null">Selecciona...</option>
+                    <option [ngValue]="true">Sí</option>
+                    <option [ngValue]="false">No</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="col-12 col-md-4">
+                <div class="form-group select-gender mb-3">
+                  <label class="gen-label">Aprobaciones</label>
+                  <div class="d-flex gap-4">
+                    <label class="form-check-label">
+                      <input type="checkbox" class="form-check-input" [(ngModel)]="area.aprobado_jefe_inmediato" name="area_aprobado_jefe_inmediato">
+                      Jefe inmediato
+                    </label>
+                    <label class="form-check-label">
+                      <input type="checkbox" class="form-check-input" [(ngModel)]="area.aprobado_direccion_area" name="area_aprobado_direccion_area">
+                      Dirección de área
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <!-- ÚNICO BOTÓN ÁREA -->
+              <div class="col-12 d-flex justify-content-end mt-1">
+                <button type="button" class="btn btn-warning" (click)="saveSection('area')">
+                  Guardar Área
+                </button>
+              </div>
+            </ng-container>
+
+            <hr class="my-4">
+
+            <!-- ====================== SECCIÓN FISCAL/CONTAB (EDITABLE) ====================== -->
+            <ng-container *ngIf="hasPermiso.hasPermiso(['renovacion_fiscal_contab','contabilidad_fiscal'], user)">
+              <div class="col-12 d-flex align-items-center gap-2 mb-4">
+                <div class="form-heading"><h4 class="mb-0">Área Fiscal y Contabilidad</h4></div>
+                <span *ngIf="fiscalAprobado" class="badge bg-success">Aprobado</span>
+              </div>
+
+              <div class="col-12 col-md-6 col-xl-3">
+                <div class="form-group local-forms mb-3">
+                  <label>Empresa autorizada</label>
+                  <input class="form-control" [(ngModel)]="fiscal.empresa_autorizada" name="fiscal_empresa_autorizada">
+                </div>
+              </div>
+
+              <div class="col-12 col-md-6 col-xl-3">
+                <div class="form-group local-forms mb-3">
+                  <label>Alta IMSS</label>
+                  <select class="form-control" [(ngModel)]="fiscal.alta_imss" name="fiscal_alta_imss">
+                    <option [ngValue]="null">Selecciona...</option>
+                    <option [ngValue]="true">Sí</option>
+                    <option [ngValue]="false">No</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="col-12 col-md-6 col-xl-3">
+                <div class="form-group local-forms mb-3">
+                  <label>VSM autorizado</label>
+                  <input type="number" class="form-control" [(ngModel)]="fiscal.vsm_autorizado" name="fiscal_vsm_autorizado">
+                </div>
+              </div>
+
+              <div class="col-12 col-md-6 col-xl-3">
+                <div class="form-group local-forms mb-3">
+                  <label>Salario autorizado</label>
+                  <input type="number" class="form-control" [(ngModel)]="fiscal.salario_autorizado" name="fiscal_salario_autorizado">
+                </div>
+              </div>
+
+              <!-- ÚNICO BOTÓN FISCAL/CONTAB -->
+              <div class="col-12 d-flex justify-content-end mt-1">
+                <button type="button" class="btn btn-success" (click)="saveSection('fiscal')">
+                  Guardar Fiscal/Contab
+                </button>
+              </div>
+            </ng-container>
+
+            <!-- ====================== ALERTS ====================== -->
+            <div class="col-12">
+              <div class="form-group row" *ngIf="valid">
+                <div class="col-md-12">
+                  <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    <strong>ERROR!</strong> {{ valid }}
+                    <button type="button" (click)="disabled();" class="btn-close" data-bs-dismiss="alert" aria-label="Close">
+                      <span aria-hidden="true"> </span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group row" *ngIf="text_validation">
+                <div class="col-md-12">
+                  <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                    <strong>!</strong> {{ text_validation }}
+                    <button type="button" (click)="disabled();" class="btn-close" data-bs-dismiss="alert" aria-label="Close">
+                      <span aria-hidden="true"> </span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group row" *ngIf="text_validation_success || valid_success">
+                <div class="col-md-12">
+                  <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    <strong>ÉXITO!</strong> {{ text_validation_success || valid_success }}
+                    <button type="button" (click)="disabled();" class="btn-close" data-bs-dismiss="alert" aria-label="Close">
+                      <span aria-hidden="true"> </span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- ====================== BOTONES FINALES ====================== -->
+            <div class="col-12">
+              <div class="doctor-submit text-end">
+                <button type="button" class="btn btn-primary" (click)="actualizarTabla()">
+                  Refrescar datos
+                </button>
+              </div>
+            </div>
+
+          </div> <!-- row -->
+        </form>
+      </div> <!-- card-body -->
+    </div> <!-- card -->
+  </div>
+</div>
+
+<!-- estilos mínimos para la timeline -->
+<style>
+  .timeline-wrapper { position: relative; }
+  .timeline-steps {
+    list-style: none; padding: 0; margin: 0; display: grid;
+    grid-template-columns: repeat(4, 1fr); gap: 8px; align-items: center;
+  }
+  .timeline-steps li {
+    text-align: center; padding: 8px 12px; border-radius: 999px;
+    background: #e9ecef; color: #000000; font-weight: 600;
+    transition: all .2s ease;
+  }
+  .timeline-steps li.active { color: #000000; }
+  .timeline-steps li.active ~ li { background: #f1f3f5; color: #000000; }
+
+  /* espacio entre títulos y campos */
+  .form-heading + * { margin-top: .25rem; }
+  .form-group.local-forms { margin-bottom: 1rem; }
+  @media (min-width: 992px) {
+    .form-group.local-forms { margin-bottom: 1.1rem; }
+  }
+  hr.my-4 { margin-top: 1.75rem !important; margin-bottom: 1.25rem !important; }
+</style>
+

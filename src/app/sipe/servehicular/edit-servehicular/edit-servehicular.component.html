@@ -1,0 +1,186 @@
+ 
+      
+
+        <!-- Page Header (comentado)
+        <div class="page-header">
+            <div class="row">
+                <div class="col-sm-12">
+                    <ul class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="#">Servicio Vehicular</a></li>
+                        <li class="breadcrumb-item"><i class="feather icon-chevron-right"></i></li>
+                        <li class="breadcrumb-item active">Añadir Vehiculo</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        -->
+        <div class="row">
+            <div class="card-box profile-header">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <form>
+                            <div class="row">
+                                <div class="col-12">
+                                    <div class="form-heading">
+                                        <h4>Datos del trabajador</h4>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="col-md-12">
+                        <div class="profile-view mb-3" >
+                            <div class="profile-img-wrap">
+                                <div class="profile-img">
+                                    <a href="javascript:void(0);"><img class="avatar" [src]="this.foto"
+                                            width="150" alt=""></a>
+                                </div>
+                            </div>
+                            <div class="profile-basic">
+                                <div class="row">
+                                    <div class="col-md-5">
+                                        <div class="profile-info-left">
+                                            <h3 class="user-name m-t-0 mb-0">{{this.name}}</h3>
+                                            <small class="text-muted">{{this.email}}</small>
+                                            <div class="staff-id mt-4">Id: {{this.id_usuario}}</div>
+                                            <div class="staff-id">Empresa: {{this.empresa}}</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-7">
+                                        <ul class="personal-info">
+                                            <li>
+                                                <span class="title">Empresa:</span>
+                                                <span class="text"><a
+                                                        href="#">{{this.empresa}}</a></span>
+                                            </li>
+                                            <li>
+                                                <span class="title">Departamento:</span>
+                                                <span class="text">{{this.departamento}}</span>
+                                            </li>
+                                            <li>
+                                                <span class="title">Puesto:</span>
+                                                <span class="text">{{this.puesto}}</span>
+                                            </li>
+                                            <li>
+                                                <span class="title">Rol:</span>
+                                                <span class="text">{{this.role}}</span>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card mt-4">
+                <div class="card-body">
+                    <form>
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="form-heading">
+                                    <h4>Añadir registro vehicular </h4>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 col-xl-4">
+                                <div class="form-group local-forms">
+                                    <label>Tipo Vehiculo <span class="login-danger">*</span></label>
+                                    <input class="form-control" [(ngModel)]="tipo_vehiculo" name="tipo_vehiculo"
+                                        type="text" required>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 col-xl-4">
+                                <div class="form-group local-forms">
+                                    <label>Tipo Motor <span class="login-danger">*</span></label>
+                                    <input class="form-control" [(ngModel)]="tipo_motor" name="tipo_motor" type="text"
+                                        required>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 col-xl-4">
+                                <div class="form-group local-forms">
+                                    <label>Rendimiento <span class="login-danger">*</span></label>
+                                    <input class="form-control" [(ngModel)]="rendimiento" name="rendimiento" type="text"
+                                        required>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 col-xl-4">
+                                <div class="form-group local-forms">
+                                    <label>Marca<span class="login-danger">*</span></label>
+                                    <input class="form-control" [(ngModel)]="marca" name="marca" type="text" required>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 col-xl-4">
+                                <div class="form-group local-forms">
+                                    <label>Modelo <span class="login-danger">*</span></label>
+                                    <input class="form-control" [(ngModel)]="modelo" name="modelo" type="text" required>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 col-xl-4">
+                                <div class="form-group local-forms">
+                                    <label>Año vehiculo<span class="login-danger">*</span></label>
+                                    <input class="form-control datetimepicker" [(ngModel)]="anio" name="anio"
+                                        type="text" matInput [matDatepicker]="picker">
+                                    <mat-datepicker #picker></mat-datepicker>
+                                    <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 col-xl-4">
+                                <div class="form-group local-forms">
+                                    <label>Kilometraje <span class="login-danger">*</span></label>
+                                    <input class="form-control" [(ngModel)]="kilometraje_total" name="kilometraje_total"
+                                        type="text" required>
+                                </div>
+                            </div>
+
+                            <div class="col-12 col-md-6 col-xl-4">
+                                <div class="form-group local-forms">
+                                    <label>Kilometraje servicio<span class="login-danger">*</span></label>
+                                    <input class="form-control" [(ngModel)]="kilometraje_servicio"
+                                        name="kilometraje_servicio" type="text" required>
+                                </div>
+                            </div>
+
+                            <div class="col-12 col-md-6 col-xl-4">
+                                <div class="form-group local-forms">
+                                    <label>Kilometraje llantas<span class="login-danger">*</span></label>
+                                    <input class="form-control" [(ngModel)]="kilometraje_llantas" name="kilometraje_llantas"
+                                        type="text" required>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group row" *ngIf="text_validation">
+                            <div class="col-md-10">
+                                <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                                    <strong>!</strong> {{ text_validation }}.
+                                    <button type="button" (click)="disabled();" class="btn-close"
+                                        data-bs-dismiss="alert" aria-label="Close">
+                                        <span aria-hidden="true"> </span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group row" *ngIf="text_validation_success">
+                            <div class="col-md-10">
+                                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                                    <strong>EXITO!</strong> {{ text_validation_success }}
+                                    <button type="button" (click)="disabled();" class="btn-close"
+                                        data-bs-dismiss="alert" aria-label="Close">
+                                        <span aria-hidden="true"> </span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="doctor-submit text-end">
+                                <button type="submit" (click)="save()"
+                                    class="btn btn-primary submit-form me-2">Registrar</button>
+                                <!-- <button type="submit" class="btn btn-primary cancel-form">Cancel</button> -->
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    <!-- </div>
+</div> -->

@@ -1,0 +1,66 @@
+<div class="row">
+    <div class="col-sm-6 col-md-6 col-xl-6" *ngFor="let politica of politicasList">
+        <!-- <div class="col-sm-6 col-md-6 col-xl-4" *ngFor="let data of blogs"> -->
+        <div class="blog grid-blog">
+            <div class="d-flex justify-content-between align-items-center">
+                <h4 class="mb-0">
+                    <span class="badge bg-success">{{ (politica.estado_politica == 1) ? 'Activo' : 'Inactivo'
+                        }}</span>
+                </h4>
+                <h4 class="mb-0">
+                    <small>{{ politica.id_politica }}</small>
+                </h4>
+            </div>
+            <div class="blog-image">
+                <a>
+                    <h1>{{ politica.titulo_politica }}</h1>
+                </a>
+                <a class="btn btn-sm btn-outline-danger mb-3" *ngIf="politica.ruta_archivo"
+                    [href]="politica.ruta_archivo"
+                    [attr.download]="(politica.titulo_politica ? (politica.titulo_politica + '.pdf') : null)"
+                    target="_blank" aria-label="Descargar PDF">
+                    <i class="fas fa-file-pdf me-1"></i> Descargar PDF
+                </a>
+            </div>
+            <div class="blog-content">
+                <div class="blog-grp-blk">
+                    <div class="blog-img-blk">
+                        <a href="#"><img class="img-fluid"
+                                [src]="politica.foto ? politica.foto : 'assets/img/user-06.jpg'" alt=""></a>
+                        <!--  -->
+                        <div class="content-blk-blog ms-2">
+                            <h4><a href="#">{{ politica.name }} </a></h4>
+                            <h5>{{ politica.departamento }}</h5>
+                        </div>
+                    </div>
+                </div>
+                <div class="blog-grp-blk">
+                    <span><i class="feather icon-eye me-1"></i>{{ politica.fecha_inicial | date:'dd-MM-yyyy' }}</span>
+                    <span>{{ politica.area }}</span>
+                </div>
+                <a *ngIf="hasPermiso.hasPermiso(['editar_politicas'], user)"
+                    [routerLink]="[ 'edit-politica/',politica.id_politica]" class="btn btn-sm btn text-success me-2"><i
+                        class="far fa-edit me-1"></i> Editar</a>
+                <a *ngIf="hasPermiso.hasPermiso(['eliminar_politicas'], user)" class="btn btn-sm btn text-danger"
+                    href="javascript:void(0);" data-bs-toggle="modal" (click)="selectPolitica(politica)"
+                    data-bs-target="#delete_paid"><i class="far fa-trash-alt me-1"></i>Eliminar</a>
+
+            </div>
+        </div>
+    </div>
+</div>
+<div id="delete_paid" class="modal fade delete-modal" role="dialog">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-body text-center">
+                <img src="assets/img/sent.png" alt="" width="50" height="46">
+                <h3 *ngIf="politica_selected">Quieres eliminar el registro "{{
+                    politica_selected.titulo_politica}}"?</h3>
+                <div class="m-t-20"> <a href="javascript:void(0);" class="btn btn-white me-1" #closebutton
+                        data-bs-dismiss="modal">No</a>
+                    <button type="submit" class="btn btn-danger" (click)="deleteUsuario()">Eliminar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

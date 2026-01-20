@@ -1,0 +1,21 @@
+#dtabla {
+  font-size: 14px;
+  border: 1px solid #ddd;
+
+  th {
+    background-color: #C9961A;
+    color: white;
+    text-align: center;
+  }
+
+  td {
+    text-align: center;
+  }
+}
+
+/* Personalizar botones */
+.custom-btn {
+  border-radius: 8px !important;
+  margin: 2px !important;
+  font-weight: bold !important;
+}

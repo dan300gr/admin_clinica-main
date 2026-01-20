@@ -1,0 +1,278 @@
+ 
+      
+
+        <!-- Page Header -->
+        <!-- <div class="page-header">
+            <div class="row">
+                <div class="col-sm-12">
+                    <ul class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="#">Paqueteria </a></li>
+                        <li class="breadcrumb-item"><i class="feather icon-chevron-right"></i></li>
+                        <li class="breadcrumb-item active">Editar paquetería</li>
+                    </ul>
+                </div>
+            </div>
+        </div> -->
+        <!-- /Page Header -->
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="card">
+                    <div class="card-body">
+                        <form>
+                            <div class="row">
+                                <div class="col-12">
+                                    <div class="form-heading">
+                                        <h4>Datos de paqueteria</h4>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <h5>Dirección de entrega</h5>
+                                </div>
+                                <div class="col-4 col-sm-4 col-md-2 col-xl-2">
+                                    <div class="form-group local-forms">
+                                        <div class="form-check">
+                                            <label class="form-check-label">
+                                                <input class="form-check-input" type="checkbox"
+                                                    [(ngModel)]="tipo_paqueteria" [ngModelOptions]="{standalone: true}"
+                                                    name="tipo_paqueteria">
+                                                Entrega a la oficina </label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-8 col-sm-8 col-md-4 col-xl-3">
+                                    <div class="form-group local-forms">
+                                        <label>Calle y Número <span class="login-danger">*</span></label>
+                                        <input class="form-control" type="text" [(ngModel)]="calle_numero"
+                                            name="calle_numero" required>
+                                        <!--nto_rc" -->
+                                    </div>
+                                </div>
+                                <div class="col-12 col-sm-5 col-md-4 col-xl-3">
+                                    <div class="form-group local-forms">
+                                        <label>Colonia o Barrio <span class="login-danger">*</span></label>
+                                        <input class="form-control" type="text" [(ngModel)]="colonia_barrio"
+                                            name="colonia_barrio" required>
+                                        <!--nto_rc" -->
+                                    </div>
+                                </div>
+                                <div class="col-5 col-sm-3 col-md-2 col-xl-2">
+                                    <div class="form-group local-forms">
+                                        <div class="form-check">
+                                            <label class="form-check-label">
+                                                No. Interior
+                                                <input class="form-check-input" type="checkbox"
+                                                    [(ngModel)]="selectedNumin" [ngModelOptions]="{standalone: true}"
+                                                    name="selectedNumin"></label>
+                                            <!-- <label>Número interior <span class="login-danger">*</span></label> -->
+                                            <input class="form-control" type="text" [(ngModel)]="numero_interior"
+                                                name="numero_interior" *ngIf="selectedNumin">
+                                            <input class="form-control" type="text" [(ngModel)]="numero_interior"
+                                                name="numero_interior" disabled="disabled" *ngIf="!selectedNumin">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-7 col-sm-4 col-md-4 col-xl-2">
+                                    <div class="form-group local-forms">
+                                        <label>Código Postal <span class="login-danger">*</span></label>
+                                        <input class="form-control" type="text" [(ngModel)]="cp" name="cp" required>
+                                        <!--nto_rc" -->
+                                    </div>
+                                </div>
+                                <div class="col-12 col-sm-6 col-md-4 col-xl-6">
+                                    <div class="form-group local-forms">
+                                        <label>Ciudad <span class="login-danger">*</span></label>
+                                        <input class="form-control" type="text" [(ngModel)]="ciudad" name="ciudad"
+                                            required>
+                                        <!--nto_rc" -->
+                                    </div>
+                                </div>
+                                <div class="col-12 col-sm-6 col-md-4 col-xl-6">
+                                    <div class="form-group local-forms">
+                                        <label>Estado <span class="login-danger">*</span></label>
+                                        <!-- <input class="form-control" type="text" [(ngModel)]="estado" name="estado"
+                                            > -->
+
+                                        <!-- lista de estados de México -->
+                                        <select class="form-control" [(ngModel)]="estado" name="estado" required>
+                                            <option value="" disabled selected>Seleccione un estado</option>
+                                            <option value="Aguascalientes">Aguascalientes</option>
+                                            <option value="Baja California">Baja California</option>
+                                            <option value="Baja California Sur">Baja California Sur</option>
+                                            <option value="Campeche">Campeche</option>
+                                            <option value="Chiapas">Chiapas</option>
+                                            <option value="Chihuahua">Chihuahua</option>
+                                            <option value="Ciudad de México">Ciudad de México</option>
+                                            <option value="Coahuila">Coahuila</option>
+                                            <option value="Colima">Colima</option>
+                                            <option value="Durango">Durango</option>
+                                            <option value="Estado de México">Estado de México</option>
+                                            <option value="Guanajuato">Guanajuato</option>
+                                            <option value="Guerrero">Guerrero</option>
+                                            <option value="Hidalgo">Hidalgo</option>
+                                            <option value="Jalisco">Jalisco</option>
+                                            <option value="Michoacán">Michoacán</option>
+                                            <option value="Morelos">Morelos</option>
+                                            <option value="Nayarit">Nayarit</option>
+                                            <option value="Nuevo León">Nuevo León</option>
+                                            <option value="Oaxaca">Oaxaca</option>
+                                            <option value="Puebla">Puebla</option>
+                                            <option value="Querétaro">Querétaro</option>
+                                            <option value="Quintana Roo">Quintana Roo</option>
+                                            <option value="San Luis Potosí">San Luis Potosí</option>
+                                            <option value="Sinaloa">Sinaloa</option>
+                                            <option value="Sonora">Sonora</option>
+                                            <option value="Tabasco">Tabasco</option>
+                                            <option value="Tamaulipas">Tamaulipas</option>
+                                            <option value="Tlaxcala">Tlaxcala</option>
+                                            <option value="Veracruz">Veracruz</option>
+                                            <option value="Yucatán">Yucatán</option>
+                                            <option value="Zacatecas">Zacatecas</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <!-- <div class="col-12"> -->
+                                <div class="col-12 col-sm-4 col-md-3 col-xl-3">
+                                    <div class="row">
+                                        <div class="form-group">
+                                            <h5>Día y hora de entrega</h5>
+                                        </div>
+                                        <div class="col-12">
+                                            <div class="form-group local-forms">
+                                                <label>Día <span class="login-danger">*</span></label>
+                                                <input class="form-control datetimepicker" [(ngModel)]="fecha_inicial"
+                                                    name="fecha_inicial" type="text" matInput
+                                                    [matDatepicker]="pickerInicio">
+                                                <mat-datepicker #pickerInicio></mat-datepicker>
+                                                <mat-datepicker-toggle matIconSuffix
+                                                    [for]="pickerInicio"></mat-datepicker-toggle>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                    <div class="row">
+                                        <!-- <div class="col-12 col-sm-3 col-md-3 col-xl-3"> -->
+                                        <div class="form-group local-forms">
+                                            <label>Hora <span class="login-danger">*</span></label>
+                                            <input class="form-control" [(ngModel)]="hora_inicial" name="hora_inicial"
+                                                type="time" (change)="validarHora()" required>
+                                        </div>
+                                        <!-- </div> -->
+
+                                    </div>
+                                </div>
+
+                                <div class="col-12 col-sm-1 col-xl-1">
+                                    <div class="row">
+                                        <div class="form-group">
+                                            <h5></h5>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-12 col-sm-7 col-md-8 col-xl-8">
+                                    <div class="row">
+                                        <div class="form-group">
+                                            <h5>Datos del destinatario</h5>
+                                        </div>
+                                        <div class="col-12 col-sm-12 col-md-6 col-xl-6 col-xxl-6">
+                                            <div class="form-group local-forms">
+                                                <label>Nombre <span class="login-danger">*</span></label>
+                                                <input class="form-control" type="text" [(ngModel)]="nombre"
+                                                    name="nombre" required>
+                                            </div>
+                                        </div>
+                                        <div class="col-12 col-sm-12 col-md-6 col-xl-6 col-xxl-6">
+                                            <div class="form-group local-forms">
+                                                <label>Teléfono <span class="login-danger">*</span></label>
+                                                <input class="form-control" type="text" [(ngModel)]="telefono"
+                                                    name="telefono" required>
+                                            </div>
+                                        </div>
+                                        <div class="col-12 col-sm-12 col-md-12 col-xxl-12">
+                                            <div class="form-group local-forms">
+                                                <label>Email <span class="login-danger">*</span></label>
+                                                <input class="form-control" type="text" [(ngModel)]="email" name="email"
+                                                    required>
+                                            </div>
+                                        </div>
+                                        <!-- <div class="col-6 col-md-6 col-xl-6 col-xxl-12">
+                                            <div class="form-group">
+                                                    <input class="form-control" type="file" [ngModel]="archivo"
+                                                        name="archivo" accept="application/pdf"
+                                                        (change)="loadFile($event)">
+                                            </div>
+                                            <button class="btn btn-warning submit-form me-2" *ngIf="pdfUrl"
+                                                (click)="openPdf(this.pdfUrl)"><i class="fa fa-eye m-r-5"></i>Abrir
+                                                PDF</button>
+                                        </div> -->
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="form-group local-forms">
+                                        <label>Descripción <span class="login-danger">*</span></label>
+                                        <textarea class="form-control" [(ngModel)]="descripcion" name="descripcion"
+                                            rows="2"></textarea>
+                                    </div>
+                                </div>
+                                <!-- </div> -->
+                            </div>
+                            <div class="row">
+
+
+                                <div class="col-12 col-md-12 col-xl-12">
+
+                                    <div class="form-group row" *ngIf="valid_form">
+                                        <div class="col-md-10">
+                                            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                                                <strong>ERROR!</strong> es necesario que complete todos los campos
+                                                <button type="button" (click)="disabled();" class="btn-close"
+                                                    data-bs-dismiss="alert" aria-label="Close">
+                                                    <span aria-hidden="true"> </span>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-group row" *ngIf="valid_form_success">
+                                        <div class="col-md-10">
+                                            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                                                <strong>EXITO!</strong> La diligencia se creó correctamente!
+                                                <button type="button" (click)="disabled();" class="btn-close"
+                                                    data-bs-dismiss="alert" aria-label="Close">
+                                                    <span aria-hidden="true"> </span>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-group row" *ngIf="text_validation">
+                                        <div class="col-md-10">
+                                            <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                                                <strong>!</strong> {{ text_validation }}.
+                                                <button type="button" (click)="disabled();" class="btn-close"
+                                                    data-bs-dismiss="alert" aria-label="Close">
+                                                    <span aria-hidden="true"> </span>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="doctor-submit text-end">
+                                        <button type="submit" (click)="save()"
+                                            class="btn btn-primary submit-form me-2">Registrar</button>
+                                    </div>
+                                    <!-- <div class="doctor-submit text-end">
+                                        <button type="submit"
+                                            class="btn btn-primary submit-form me-2">Registrar</button>
+                                    </div> -->
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    <!-- </div>
+</div> -->

@@ -1,0 +1,101 @@
+<!-- <div class="page-wrapper"> -->
+      
+
+        <!-- Page Header -->
+        <!-- <div class="page-header">
+            <div class="row">
+                <div class="col-sm-12">
+                    <ul class="breadcrumb">
+                        <li class="breadcrumb-item"><a [routerLink]="['../list-ilustraciones']">Diseño grafico</a></li>
+                        <li class="breadcrumb-item"><i class="feather icon-chevron-right"></i></li>
+                        <li class="breadcrumb-item active">Añadir Solicitud</li>
+                    </ul>
+                </div>
+            </div>
+        </div> -->
+        <!-- /Page Header -->
+        <div class="row g-1">
+            <div class="card mt-4">
+                <div class="card-body">
+                    <form>
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="form-heading">
+                                    <h4>Añadir Solicitud</h4>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-8 col-xl-8">
+                                <div class="row">
+
+                                    <div class="form-group local-forms">
+                                        <label>Titulo <span class="login-danger">*</span></label>
+                                        <input class="form-control" [(ngModel)]="titulo" name="titulo" type="text"
+                                            required>
+                                    </div>
+                                    <div class="col-12 col-md-8 col-xl-8">
+
+                                        <div class="form-group local-forms">
+                                            <label>Tipo de archivo <span class="login-danger">*</span></label>
+                                            <input class="form-control" [(ngModel)]="tipo_archivo" name="tipo_archivo"
+                                                type="text" required
+                                                placeholder="(Image/Folleto/Infografia/Comunicado/Logo/etc)">
+                                        </div>
+                                    </div>
+                                    <div class="col-12 col-md-4 col-xl-4">
+
+                                        <div class="form-group local-forms">
+                                            <label>Limite de entrega<span class="login-danger">*</span></label>
+                                            <input class="form-control datetimepicker" [(ngModel)]="fecha_final"
+                                                name="fecha_final" type="text" matInput [matDatepicker]="picker2">
+                                            <mat-datepicker #picker2></mat-datepicker>
+                                            <mat-datepicker-toggle matIconSuffix
+                                                [for]="picker2"></mat-datepicker-toggle>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-4 col-xl-4">
+                                <div class="form-group local-forms">
+                                    <label>Especificaciones <span class="login-danger">*</span></label>
+                                    <textarea class="form-control" [(ngModel)]="especificaciones"
+                                        name="especificaciones" rows="4" cols="30"></textarea>
+                                </div>
+                            </div>
+
+                        </div>
+                        <div class="form-group row" *ngIf="text_validation">
+                            <div class="col-md-10">
+                                <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                                    <strong>!</strong> {{ text_validation }}.
+                                    <button type="button" (click)="disabled();" class="btn-close"
+                                        data-bs-dismiss="alert" aria-label="Close">
+                                        <span aria-hidden="true"> </span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group row" *ngIf="text_validation_success">
+                            <div class="col-md-10">
+                                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                                    <strong>EXITO!</strong> {{ text_validation_success }}
+                                    <button type="button" (click)="disabled();" class="btn-close"
+                                        data-bs-dismiss="alert" aria-label="Close">
+                                        <span aria-hidden="true"> </span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="doctor-submit text-end">
+                                <button type="submit" (click)="save()"
+                                    class="btn btn-primary submit-form me-2">Registrar</button>
+                                <!-- <button type="submit" class="btn btn-primary cancel-form">Cancel</button> -->
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <app-list-ilustraciones></app-list-ilustraciones>
+    <!-- </div>
+</div> -->

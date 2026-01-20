@@ -1,0 +1,304 @@
+<!-- <div class="page-wrapper">
+  <div class="content"> -->
+
+    <!-- Header -->
+    <!-- <div class="page-header">
+      <div class="row">
+        <div class="col-sm-12">
+          <ul class="breadcrumb">
+            <li class="breadcrumb-item"><a href="#">Inventario</a></li>
+            <li class="breadcrumb-item"><i class="feather icon-chevron-right"></i></li>
+            <li class="breadcrumb-item active">Bodegas</li>
+          </ul>
+        </div>
+      </div>
+    </div> -->
+
+    <div class="row">
+      <div class="col-sm-12">
+        <!-- Formulario Registrar -->
+        <div class="card" *ngIf="hasPermiso.hasPermiso(['registrar_bodega'], user)">
+          <div class="card-body">
+            <form>
+              <div class="row">
+                <div class="col-12">
+                  <div class="form-heading">
+                    <h4>Registrar Bodega</h4>
+                  </div>
+                </div>
+
+                <div class="col-12 col-md-6 col-xl-6">
+                  <div class="form-group local-forms">
+                    <label>Nombre Bodega <span class="login-danger">*</span></label>
+                    <input class="form-control" [(ngModel)]="nombre_bodega" name="nombre_bodega" type="text" required>
+                  </div>
+                </div>
+
+                <div class="col-12 col-md-6 col-xl-6">
+                  <div class="form-group local-forms">
+                    <label>Tipo Bodega <span class="login-danger">*</span></label>
+                    <input class="form-control" [(ngModel)]="tipo_bodega" name="tipo_bodega" type="text" required>
+                  </div>
+                </div>
+
+                <div class="col-12 col-md-6 col-xl-6">
+                  <div class="form-group local-forms">
+                    <label>Empresa <span class="login-danger">*</span></label>
+                    <mat-select [(ngModel)]="id_empresa" [ngModelOptions]="{standalone: true}" class="form-control select" placeholder="Selecciona una empresa">
+                      <mat-option *ngFor="let data of empresas" [value]="data.id_empresa">
+                        {{ data.nombre_empresa }}
+                      </mat-option>
+                    </mat-select>
+                  </div>
+                </div>
+
+                <div class="col-6 col-sm-6">
+                  <div class="form-group local-forms">
+                    <label>Descripción <span class="login-danger">*</span></label>
+                    <textarea class="form-control" [(ngModel)]="observaciones_bodega" name="observaciones_bodega" rows="3" cols="30"></textarea>
+                  </div>
+                </div>
+
+                <!-- Alertas formulario -->
+                <div class="col-12 col-md-12 col-xl-12">
+                  <div class="form-group row" *ngIf="valid_form">
+                    <div class="col-md-10">
+                      <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                        <strong>ERROR!</strong> Es necesario completar los campos obligatorios.
+                        <button type="button" (click)="disabled();" class="btn-close" data-bs-dismiss="alert" aria-label="Close">
+                          <span aria-hidden="true"></span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="form-group row" *ngIf="valid_form_success">
+                    <div class="col-md-10">
+                      <div class="alert alert-success alert-dismissible fade show" role="alert">
+                        <strong>ÉXITO!</strong> La bodega se registró correctamente.
+                        <button type="button" (click)="disabled();" class="btn-close" data-bs-dismiss="alert" aria-label="Close">
+                          <span aria-hidden="true"></span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="form-group row" *ngIf="text_validation">
+                    <div class="col-md-10">
+                      <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                        <strong>!</strong> {{ text_validation }}.
+                        <button type="button" (click)="disabled();" class="btn-close" data-bs-dismiss="alert" aria-label="Close">
+                          <span aria-hidden="true"></span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-12">
+                  <div class="doctor-submit text-end">
+                    <button type="submit" (click)="save()" class="btn btn-primary submit-form me-2">Registrar</button>
+                  </div>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <div class="card card-table show-entire" *ngIf="hasPermiso.hasPermiso(['listado_bodegas'], user)">
+          <div class="card-body">
+
+            <!-- Alertas -->
+            <div class="form-group row" *ngIf="valid_success">
+              <div class="col-md-10">
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                  <strong>ÉXITO!</strong> {{ valid_success }}
+                  <button type="button" (click)="disabled();" class="btn-close" data-bs-dismiss="alert" aria-label="Close">
+                    <span aria-hidden="true"></span>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="form-group row" *ngIf="valid">
+              <div class="col-md-10">
+                <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                  <strong>!</strong> {{ valid }}.
+                  <button type="button" (click)="disabled();" class="btn-close" data-bs-dismiss="alert" aria-label="Close">
+                    <span aria-hidden="true"></span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Header -->
+            <div class="page-table-header mb-2">
+              <div class="row align-items-center">
+                <div class="col">
+                  <div class="doctor-table-blk">
+                    <h3>Bodegas</h3>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tabla PrimeNG -->
+            <div class="table-responsive">
+              <p-table #dt
+                       [value]="showdatetable"
+                       [(first)]="pageSize"
+                       [totalRecords]="showdatetable.length"
+                       dataKey="id_inventario_general"
+                       [paginator]="true"
+                       [rows]="rows"
+                       [globalFilterFields]="['id_inventario_general','nombre_bodega','tipo_bodega','nombre_empresa']">
+
+                <!-- limpiar / buscar / refrescar / add-group / exportar -->
+                <ng-template pTemplate="caption">
+                  <div class="flex justify-between">
+                    <p-button label="Limpiar" (click)="dt.reset()"></p-button>
+                    <input #globalFilter pInputText type="text" placeholder="Buscar..."
+                           (input)="dt.filterGlobal(globalFilter.value, 'contains')">
+                    <p-button (click)="actualizartabla(); dt.reset();">
+                      <img src="assets/img/icons/re-fresh.svg" alt="">
+                    </p-button>
+                    
+                  </div>
+
+                  <div class="d-flex justify-content-between align-items-center mt-2">
+                    <div class="add-group">
+                      <!-- Botón permiso -->
+                      <a routerLink="/roles/registro"
+                         class="btn btn-primary add-pluss ms-2"
+                         *ngIf="hasPermiso.hasPermiso(['registrar_bodega'], user)">
+                        <img src="assets/img/icons/plus.svg" alt="">
+                      </a>
+                    </div>
+
+                    <div class="col-auto text-end float-end ms-auto download-grp"
+                         *ngIf="hasPermiso.hasPermiso(['exportar_bodegas'], user)">
+                      <a (click)="exportPDF(dt)" class="me-2"><img src="assets/img/icons/pdf-icon-01.svg" alt=""></a>
+                      <a (click)="exportCSV(dt)" class="me-2"><img src="assets/img/icons/pdf-icon-03.svg" alt=""></a>
+                      <a (click)="exportExcel(dt)"><img src="assets/img/icons/pdf-icon-04.svg" alt=""></a>
+                    </div>
+                  </div>
+                </ng-template>
+
+                <!-- Encabezados-->
+                <ng-template pTemplate="header">
+                  <tr>
+                    <th pSortableColumn="id_inventario_general">
+                      ID
+                      <p-sortIcon field="id_inventario_general"></p-sortIcon>
+                      <span (click)="showFilter = !showFilter"> 🔍</span>
+                      <input *ngIf="showFilter" #idFilter pInputText type="number"
+                             (click)="$event.stopPropagation()"
+                             (input)="dt.filter(idFilter.value, 'id_inventario_general', 'contains')"
+                             placeholder="Filtrar">
+                    </th>
+
+                    <th pSortableColumn="nombre_bodega">
+                      Nombre
+                      <p-sortIcon field="nombre_bodega"></p-sortIcon>
+                      <span (click)="showFilter = !showFilter"> 🔍</span>
+                      <input *ngIf="showFilter" #nomFilter pInputText type="text"
+                             (click)="$event.stopPropagation()"
+                             (input)="dt.filter(nomFilter.value, 'nombre_bodega', 'contains')"
+                             placeholder="Filtrar">
+                    </th>
+
+                    <th pSortableColumn="tipo_bodega">
+                      Tipo
+                      <p-sortIcon field="tipo_bodega"></p-sortIcon>
+                      <span (click)="showFilter = !showFilter"> 🔍</span>
+                      <input *ngIf="showFilter" #tipoFilter pInputText type="text"
+                             (click)="$event.stopPropagation()"
+                             (input)="dt.filter(tipoFilter.value, 'tipo_bodega', 'contains')"
+                             placeholder="Filtrar">
+                    </th>
+
+                    <th pSortableColumn="nombre_empresa">
+                      Empresa
+                      <p-sortIcon field="nombre_empresa"></p-sortIcon>
+                      <span (click)="showFilter = !showFilter"> 🔍</span>
+                      <input *ngIf="showFilter" #empFilter pInputText type="text"
+                             (click)="$event.stopPropagation()"
+                             (input)="dt.filter(empFilter.value, 'nombre_empresa', 'contains')"
+                             placeholder="Filtrar">
+                    </th>
+
+
+                    <th>Opciones</th>
+                  </tr>
+                </ng-template>
+
+                <!-- Filas -->
+                <ng-template pTemplate="body" let-row>
+                  <tr>
+                    <td>{{ row.id_inventario_general }}</td>
+                    <td>{{ row.nombre_bodega }}</td>
+                    <td>{{ row.tipo_bodega }}</td>
+                    <td>{{ row.nombre_empresa || row.empresa?.nombre }}</td>
+
+                    <td class="text-end">
+                      <div class="dropdown dropdown-action">
+                        <a href="javascript:void(0);" class="action-icon dropdown-toggle"
+                           data-bs-toggle="dropdown" aria-expanded="false">
+                          <i class="fa fa-ellipsis-v"></i>
+                        </a>
+                        <div class="dropdown-menu dropdown-menu-end">
+                          <a class="dropdown-item"
+                             *ngIf="hasPermiso.hasPermiso(['editar_bodega'], user)"
+                             [routerLink]="['edit-bodega/', row.id_inventario_general]">
+                            <i class="fa-solid fa-pen-to-square m-r-5"></i> Editar
+                          </a>
+                          <a class="dropdown-item" href="javascript:void(0);"
+                             *ngIf="hasPermiso.hasPermiso(['eliminar_bodega'], user)"
+                             (click)="selectopciones(row)"
+                             data-bs-toggle="modal"
+                             [attr.data-bs-target]="'#delete_bodega-' + row.id_inventario_general">
+                            <i class="fa fa-trash-alt m-r-5"></i> Eliminar
+                          </a>
+                        </div>
+                      </div>
+                    </td>
+
+                    <!-- Modal -->
+                    <div [attr.id]="'delete_bodega-' + row.id_inventario_general"
+                         class="modal fade delete-modal" role="dialog">
+                      <div class="modal-dialog modal-dialog-centered">
+                        <div class="modal-content">
+                          <div class="modal-body text-center">
+                            <img src="assets/img/sent.png" alt="" width="50" height="46">
+                            <h3 *ngIf="opciones_selected">
+                              ¿Quieres eliminar la bodega
+                              <strong>{{ opciones_selected?.nombre_bodega }}</strong>?
+                            </h3>
+                            <div class="m-t-20">
+                              <a href="javascript:void(0);" class="btn btn-white me-1" data-bs-dismiss="modal">Cancelar</a>
+                              <button type="submit" class="btn btn-danger" (click)="deleteBodega()">Eliminar</button>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </tr>
+                </ng-template>
+
+                <!-- Footer -->
+                <ng-template pTemplate="paginatorleft">
+                  Mostrando {{
+                    (dt.first + dt.rows) > (dt.filteredValue ? dt.filteredValue.length : showdatetable.length)
+                      ? (dt.filteredValue ? dt.filteredValue.length : showdatetable.length)
+                      : (dt.first + dt.rows)
+                  }}
+                  de {{ showdatetable.length }} registros
+                </ng-template>
+
+              </p-table>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+<!-- 
+  </div>
+</div> -->

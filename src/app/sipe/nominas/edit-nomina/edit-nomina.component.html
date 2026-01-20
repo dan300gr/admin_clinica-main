@@ -1,0 +1,172 @@
+
+ 
+      
+
+        <!-- Page Header -->
+        <!-- <div class="page-header">
+            <div class="row">
+                <div class="col-sm-12">
+                    <ul class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="#">Mantenimiento </a></li>
+                        <li class="breadcrumb-item"><i class="feather icon-chevron-right"></i></li>
+                        <li class="breadcrumb-item active">Editar Ticket</li>
+                    </ul>
+                </div>
+            </div>
+        </div> -->
+        <!-- /Page Header -->
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="card-box profile-header">
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <form>
+                                <div class="row">
+                                    <div class="col-12">
+                                        <div class="form-heading">
+                                            <h4>Datos del usuario</h4>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                        <div class="col-md-12">
+                            <div class="profile-view mb-3" >
+                                <div class="profile-img-wrap">
+                                    <div class="profile-img">
+                                        <a href="javascript:void(0);"><img class="avatar" [src]="this.foto"
+                                                width="150" alt=""></a>
+                                    </div>
+                                </div>
+                                <div class="profile-basic">
+                                    <div class="row">
+                                        <div class="col-md-5">
+                                            <div class="profile-info-left">
+                                                <h3 class="user-name m-t-0 mb-0">{{this.name}}</h3>
+                                                <small class="text-muted">{{this.email}}</small>
+                                                <div class="staff-id mt-4">Id: {{this.id_usuario}}</div>
+                                                <div class="staff-id">Empresa: {{this.empresa}}</div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-7">
+                                            <ul class="personal-info">
+                                                <li>
+                                                    <span class="title">Empresa:</span>
+                                                    <span class="text"><a
+                                                            href="#">{{this.empresa}}</a></span>
+                                                </li>
+                                                <li>
+                                                    <span class="title">Departamento:</span>
+                                                    <span class="text">{{this.departamento}}</span>
+                                                </li>
+                                                <li>
+                                                    <span class="title">Puesto:</span>
+                                                    <span class="text">{{this.puesto}}</span>
+                                                </li>
+                                                <li>
+                                                    <span class="title">Rol:</span>
+                                                    <span class="text">{{this.role}}</span>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div> 
+                <div class="card mt-4">
+                    <div class="card-body">
+                        <form>
+                            <div class="row">
+                                <div class="col-12">
+                                    <div class="form-heading">
+                                        <h4>Editar</h4>
+                                    </div>
+                                </div>
+                                <!-- <div class="col-12 col-md-12 col-xl-12 mb-5 text-center" *ngIf="imagen_prev">
+                                    <img [src]="imagen_prev" width="250" alt="" srcset="">
+                                </div> -->
+                                
+                                <div class="col-3 col-md-3 col-xl-3">
+                                    <div class="form-group local-forms">
+                                        <label>Folio nomina <span class="login-danger">*</span></label>
+                                        <input class="form-control" [(ngModel)]="folio_nomina" name="folio_nomina"
+                                            [required]="true" type="text" required>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-md-6 col-xl-6">
+                                    <div class="form-group row">
+                                        <div class="col-md-10">
+                                            <input class="form-control" type="file" [ngModel]="archivo_nomina"
+                                            placeholder="Selecciona un archivo"
+                                            name="archivo_nomina" accept="application/pdf" (change)="loadFile($event)">
+                                        </div>
+                                    </div>
+                                    
+                                </div>
+                                <div class="col-2 col-md-2 col-xl-2">
+                                    <div class="form-group local-forms">
+                                        <button class="btn btn-warning submit-form" *ngIf="!pdfUrl"
+                                                (click)="abrirPDF(archivo_nomina)"><i class="fa fa-eye m-r-5"></i>
+                                                Ver Actual</button>
+                                    </div>
+                                </div>
+                                <div class="col-2 col-md-2 col-xl-2">
+                                    <button class="btn btn-warning submit-form me-2" *ngIf="pdfUrl"
+                                    (click)="openPdf(this.pdfUrl)"><i class="fa fa-eye m-r-5"></i>Nuevo PDF</button>
+                                </div>
+                                <div class="col-12 col-md-12 col-xl-12">
+                                    <div class="form-group row" *ngIf="valid_form">
+                                        <div class="col-md-10">
+                                            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                                                <strong>ERROR!</strong> es necesario completar todos los campos <!-- los siguientes campos (Nombre, Logo
+                                               , RFC) -->
+                                                <button type="button" (click)="disabled();" class="btn-close"
+                                                    data-bs-dismiss="alert" aria-label="Close">
+                                                    <span aria-hidden="true"> </span>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-group row" *ngIf="valid_form_success">
+                                        <div class="col-md-10">
+                                            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                                                <strong>EXITO!</strong> El recibo de nomina se ha editado correctamente!
+                                                <button type="button" (click)="disabled();" class="btn-close"
+                                                    data-bs-dismiss="alert" aria-label="Close">
+                                                    <span aria-hidden="true"> </span>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-group row" *ngIf="text_validation">
+                                        <div class="col-md-10">
+                                            <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                                                <strong>!</strong> {{ text_validation }}.
+                                                <button type="button" (click)="disabled();" class="btn-close"
+                                                    data-bs-dismiss="alert" aria-label="Close">
+                                                    <span aria-hidden="true"> </span>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="doctor-submit text-end">
+                                        <button type="button" (click)="save()"
+                                            class="btn btn-primary submit-form me-2">Editar</button>
+
+                                        <!-- <button type="submit" class="btn btn-primary cancel-form">Cancel</button> -->
+
+                                    </div>
+                                </div>
+                            </div>
+                            
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    <!-- </div>
+</div> -->

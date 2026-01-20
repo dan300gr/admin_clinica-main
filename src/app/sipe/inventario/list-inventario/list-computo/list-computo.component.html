@@ -1,0 +1,351 @@
+<div class="card invoices-tabs-card">
+  <div class="card-body card-body pt-0 pb-0">
+    <div class="invoices-main-tabs">
+      <div class="row align-items-center">
+        <div class="col-lg-8 col-md-8">
+          <div class="invoices-tabs">
+            <ul>
+              <li><a [routerLink]="routes.mobiliario">Mobiliario</a></li>
+              <li><a [routerLink]="routes.insumos">Insumos</a></li>
+              <li><a [routerLink]="routes.computo" class="active">Equipo Cómputo</a></li>
+              <li><a [routerLink]="routes.archivo">Archivo</a></li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-sm-12">
+
+    <div class="card card-table show-entire">
+      <div class="card-body">
+
+        <!-- Alertas -->
+        <div class="form-group row" *ngIf="valid_success">
+          <div class="col-md-10">
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+              <strong>ÉXITO!</strong> {{ valid_success }}
+              <button type="button" (click)="disabled();" class="btn-close" data-bs-dismiss="alert" aria-label="Close">
+                <span aria-hidden="true"></span>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="form-group row" *ngIf="valid">
+          <div class="col-md-10">
+            <div class="alert alert-warning alert-dismissible fade show" role="alert">
+              <strong>!</strong> {{ valid }}.
+              <button type="button" (click)="disabled();" class="btn-close" data-bs-dismiss="alert" aria-label="Close">
+                <span aria-hidden="true"></span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Header -->
+        <div class="page-table-header mb-2">
+          <div class="row align-items-center">
+            <div class="col">
+              <div class="doctor-table-blk">
+                <h3>Equipo de Computo</h3>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Tabla PrimeNG -->
+        <div class="table-responsive">
+          <p-table #dt [value]="showdatetable" [(first)]="pageSize" [totalRecords]="showdatetable.length"
+            dataKey="id_inventario" [paginator]="true" [rows]="rows"
+            [globalFilterFields]="['id_inventario','modelo_equipo','marca_equipo','numeroserie_equipo','fecha_inicial','username']">
+
+            <!-- limpiar / buscar / refrescar / exportar -->
+            <ng-template pTemplate="caption">
+              <div class="flex justify-between">
+                <p-button label="Limpiar" (click)="dt.reset()"></p-button>
+                <input #globalFilter pInputText type="text" placeholder="Buscar..."
+                  (input)="dt.filterGlobal(globalFilter.value, 'contains')">
+                <p-button (click)="actualizartabla(); dt.reset();">
+                  <img src="assets/img/icons/re-fresh.svg" alt="">
+                </p-button>
+              </div>
+              <div style="display:flex; justify-content: space-between; align-items:center;">
+                <div class="col-auto text-end float-end ms-auto download-grp">
+                  <a (click)="exportPDF(dt)" class="me-2"><img src="assets/img/icons/pdf-icon-01.svg" alt=""></a>
+                  <a (click)="exportCSV(dt)" class="me-2"><img src="assets/img/icons/pdf-icon-03.svg" alt=""></a>
+                  <a (click)="exportExcel(dt)"><img src="assets/img/icons/pdf-icon-04.svg" alt=""></a>
+                </div>
+              </div>
+            </ng-template>
+
+            <!-- Encabezados -->
+            <ng-template pTemplate="header">
+              <tr>
+                <th pSortableColumn="id_inventario">
+                  ID
+                  <p-sortIcon field="id_inventario"></p-sortIcon>
+                  <span (click)="showFilter = !showFilter"> 🔍</span>
+                  <input *ngIf="showFilter" #idFilter pInputText type="number" (click)="$event.stopPropagation()"
+                    (input)="dt.filter(idFilter.value, 'id_inventario', 'contains')" placeholder="Filtrar">
+                </th>
+
+                <th pSortableColumn="modelo_equipo">
+                  Modelo
+                  <p-sortIcon field="modelo_equipo"></p-sortIcon>
+                  <span (click)="showFilter = !showFilter"> 🔍</span>
+                  <input *ngIf="showFilter" #artFilter pInputText type="text" (click)="$event.stopPropagation()"
+                    (input)="dt.filter(artFilter.value, 'modelo_equipo', 'contains')" placeholder="Filtrar">
+                </th>
+
+                <th pSortableColumn="marca_equipo">
+                  Marca
+                  <p-sortIcon field="marca_equipo"></p-sortIcon>
+                  <span (click)="showFilter = !showFilter"> 🔍</span>
+                  <input *ngIf="showFilter" #modFilter pInputText type="text" (click)="$event.stopPropagation()"
+                    (input)="dt.filter(modFilter.value, 'marca_equipo', 'contains')" placeholder="Filtrar">
+                </th>
+
+                <th pSortableColumn="numeroserie_equipo">
+                  N/S
+                  <p-sortIcon field="numeroserie_equipo"></p-sortIcon>
+                  <span (click)="showFilter = !showFilter"> 🔍</span>
+                  <input *ngIf="showFilter" #fechaFilter pInputText type="text" (click)="$event.stopPropagation()"
+                    (input)="dt.filter(fechaFilter.value, 'numeroserie_equipo', 'contains')" placeholder="Filtrar">
+                </th>
+
+                <th pSortableColumn="fecha_inicial">
+                  Fecha
+                  <p-sortIcon field="fecha_inicial"></p-sortIcon>
+                  <span (click)="showFilter = !showFilter"> 🔍</span>
+                  <input *ngIf="showFilter" #bodFilter pInputText type="text" (click)="$event.stopPropagation()"
+                    (input)="dt.filter(bodFilter.value, 'fecha_inicial', 'contains')" placeholder="Filtrar">
+                </th>
+
+                <th pSortableColumn="username">
+                  Usuario
+                  <p-sortIcon field="username"></p-sortIcon>
+                  <span (click)="showFilter = !showFilter"> 🔍</span>
+                  <input *ngIf="showFilter" #userFilter pInputText type="text" (click)="$event.stopPropagation()"
+                    (input)="dt.filter(userFilter.value, 'username', 'contains')" placeholder="Filtrar">
+                </th>
+
+                <th>Estado</th>
+                <th>Opciones</th>
+              </tr>
+            </ng-template>
+
+            <!-- Filas -->
+            <ng-template pTemplate="body" let-row>
+              <tr>
+                <td>{{ row.id_inventario }}</td>
+
+                <td class="profile-image">
+                  <a href="javascript:void(0);">
+                    <img width="28" height="28"
+                      [src]="row.evidencia_resguardo ? row.evidencia_resguardo : 'assets/img/user-06.jpg'"
+                      class="rounded-circle m-r-5" alt="">
+                    {{ row.modelo_equipo || row.nombre_mobiliario || row.nombre_insumo }}
+                  </a>
+                </td>
+
+                <td>{{ row.marca_equipo || row.modelo }}</td>
+
+                <td>
+                  {{
+                  (row.numeroserie_equipo?.split
+                  ? row.numeroserie_equipo.split(' ')[0]
+                  : (row.numeroserie_equipo | date:'dd-MM-yyyy'))
+                  }}
+                </td>
+
+                <td>{{ row.fecha_inicial }}</td>
+
+                <td class="profile-image">
+                  <a href="javascript:void(0);">
+                    <img width="28" height="28" [src]="row.fotouser ? row.fotouser : 'assets/img/user-06.jpg'"
+                      class="rounded-circle m-r-5" alt="">
+                    {{ row.username }}
+                  </a>
+                </td>
+
+                <td>
+                  <div class="action-label">
+                    <a class="custom-badge" [ngClass]="getEstadoTexto(row).style" href="javascript:void(0);"
+                      data-bs-toggle="modal" data-bs-target="#ver_solicitud" (click)="selectequipos(row)">
+                      {{ getEstadoTexto(row).nombre }} <i class="fas fa-eye"></i>
+                    </a>
+                  </div>
+                </td>
+
+                <td class="text-end">
+                  <div class="dropdown dropdown-action">
+                    <a href="javascript:void(0);" class="action-icon dropdown-toggle" data-bs-toggle="dropdown"
+                      aria-expanded="false">
+                      <i class="fa fa-ellipsis-v"></i>
+                    </a>
+                    <div class="dropdown-menu dropdown-menu-end">
+                      <a class="dropdown-item" *ngIf="hasPermiso.hasPermiso(['edita_equipos'], user)"
+                        [routerLink]="['../edit-equipos/', row.id_reporte_resguardo]">
+                        <i class="fa-solid fa-pen-to-square m-r-5"></i> Editar
+                      </a>
+                      <a class="dropdown-item" href="javascript:void(0);"
+                        *ngIf="hasPermiso.hasPermiso(['eliminar_equipos'], user)" (click)="selectopciones(row)"
+                        data-bs-toggle="modal" [attr.data-bs-target]="'#delete_equipos-' + row.id_inventario">
+                        <i class="fa fa-trash-alt m-r-5"></i> Eliminar
+                      </a>
+                    </div>
+                  </div>
+                </td>
+
+                <!-- Modal eliminar por fila -->
+                <div [attr.id]="'delete_equipos-' + row.id_inventario" class="modal fade delete-modal" role="dialog">
+                  <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content">
+                      <div class="modal-body text-center">
+                        <img src="assets/img/sent.png" alt="" width="50" height="46">
+                        <h3 *ngIf="opciones_selected">
+                          ¿Quieres eliminar el equipo <strong>{{ opciones_selected?.modelo_equipo ||
+                            opciones_selected?.nombre_mobiliario }}</strong>?
+                        </h3>
+                        <div class="m-t-20">
+                          <a href="javascript:void(0);" class="btn btn-white me-1" data-bs-dismiss="modal">Cancelar</a>
+                          <button type="submit" class="btn btn-danger" (click)="deleteUsuario()">Eliminar</button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+              </tr>
+            </ng-template>
+
+            <!-- Footer del paginador -->
+            <ng-template pTemplate="paginatorleft">
+              Mostrando {{
+              (dt.first + dt.rows) > (dt.filteredValue ? dt.filteredValue.length : showdatetable.length)
+              ? (dt.filteredValue ? dt.filteredValue.length : showdatetable.length)
+              : (dt.first + dt.rows)
+              }}
+              de {{ showdatetable.length }} registros
+            </ng-template>
+
+          </p-table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- Modal de detalle -->
+<div id="ver_solicitud" class="modal fade" role="dialog">
+  <div class="modal-dialog modal-dialog-centered modal-xl">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h4 class="modal-title">Equipo de Cómputo</h4>
+        <div class="d-flex align-items-center">
+          <button type="button" class="btn btn-sm btn-outline-secondary me-2"
+            (click)="hasPermiso.downloadPDF(equipo_selected.id_reporte_resguardo)">
+            <i class="fa fa-file-pdf-o me-1"></i> Descargar PDF
+          </button>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" #closebutton></button>
+        </div>
+        <!-- <button type="button" class="btn-close" data-bs-dismiss="modal" #closebutton></button> -->
+      </div>
+
+      <div class="modal-body" id="pdfContent">
+        <div class="row justify-content-center">
+          <div class="col-lg-12">
+            <div class="card invoice-info-card">
+              <div class="card-body pb-0" *ngIf="equipo_selected">
+
+                <!-- Encabezado -->
+                <div class="invoice-item invoice-item-one">
+                  <div class="row">
+                    <div class="col-md-6">
+                      <div class="invoice-logo">
+                        <img src="assets/img/logo.png" alt="logo">
+                      </div>
+                    </div>
+                    <div class="col-md-6">
+                      <div class="invoice-info">
+                        <div class="invoice-head">
+                          <h2 class="text-primary">Solicitud</h2>
+                          <p>No. {{ equipo_selected.id_reporte_resguardo }}</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Datos -->
+                <div class="invoice-item invoice-item-bg">
+                  <div class="invoice-circle-img">
+                    <img src="assets/img/invoice-circle1.png" alt="" class="invoice-circle1">
+                    <img src="assets/img/invoice-circle2.png" alt="" class="invoice-circle2">
+                  </div>
+                  <div class="row">
+                    <div class="col-lg-4 col-md-12">
+                      <div class="invoice-info">
+                        <strong class="customer-text-one">Datos Equipo</strong>
+                        <h6 class="invoice-name">
+                          <img width="28" height="28"
+                            [src]="equipo_selected.evidencia_resguardo ? equipo_selected.evidencia_resguardo : 'assets/img/user-06.jpg'"
+                            class="rounded-circle m-r-5" alt="">
+                          {{ equipo_selected.modelo_equipo || equipo_selected.nombre_mobiliario ||
+                          equipo_selected.nombre_insumo }}
+                        </h6>
+                        <p class="invoice-details invoice-details-two">
+                          <b>Modelo: </b> {{ equipo_selected.marca_equipo || equipo_selected.modelo }} <br>
+                          <b>Fecha: </b>
+                          {{
+                          (equipo_selected.numeroserie_equipo?.split
+                          ? equipo_selected.numeroserie_equipo.split(' ')[0]
+                          : (equipo_selected.numeroserie_equipo | date:'dd-MM-yyyy'))
+                          }} <br><br>
+                          <b>Bodega: </b> {{ equipo_selected.fecha_inicial }} <br><br>
+                          <b>Descripción: </b> {{ equipo_selected.descripcion_mobiliario || equipo_selected.descripcion
+                          }}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div class="col-lg-4 col-md-12">
+                      <div class="invoice-info">
+                        <strong class="customer-text-one">Datos solicitud</strong>
+                        <h6 class="invoice-name">
+                          <a href="javascript:void(0);">
+                            <img width="28" height="28"
+                              [src]="equipo_selected.fotouser ? equipo_selected.fotouser : 'assets/img/user-06.jpg'"
+                              class="rounded-circle m-r-5" alt="">
+                            {{ equipo_selected.username }}
+                          </a>
+                        </h6>
+                        <p class="invoice-details invoice-details-two">
+                          {{ equipo_selected.departamento }} <br>
+                          {{ equipo_selected.email }} - {{ equipo_selected.puesto }} <br>
+                        </p>
+                      </div>
+                    </div>
+
+                    <div class="col-lg-4 col-md-12">
+                      <div class="invoice-info invoice-info-one border-0">
+                        <strong class="customer-text-one">Observaciones:</strong>
+                        <p>{{ equipo_selected.observaciones || equipo_selected.Observaciones }}</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

@@ -1,0 +1,166 @@
+<div class="row">
+
+    <div class="card-box profile-header">
+        <div class="row">
+            <div class="col-sm-12">
+                <form>
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="form-heading">
+                                <h4>Datos del reporte</h4>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="col-md-12">
+                <div class="profile-view mb-3">
+                    <div class="profile-img-wrap">
+                        <div class="profile-img">
+                            <a href="javascript:void(0);"><img class="avatar" [src]="this.fotouser" width="150"
+                                    alt=""></a>
+                        </div>
+                    </div>
+                    <div class="profile-basic">
+                        <div class="row">
+                            <div class="col-md-5">
+                                <div class="profile-info-left">
+                                    <h3 class="user-name m-t-0 mb-0">{{this.nameuser}}</h3>
+                                    <small class="text-muted">{{this.email}}</small>
+                                </div>
+                            </div>
+
+                            <div class="col-md-7">
+                                <ul class="personal-info">
+                                    <li>
+                                        <span class="title">Tipo Gasto:</span>
+                                        <span class="text"><a href="#">{{this.tipo_gasto}}</a></span>
+                                    </li>
+                                    <li>
+                                        <span class="title">Importe:</span>
+                                        <span class="text">{{this.importe_solicitado}}</span>
+                                    </li>
+                                    <li>
+                                        <span class="title">Concepto:</span>
+                                        <span class="text">{{this.concepto_gasto}}</span>
+                                    </li>
+                                    <li>
+                                        <span class="title">Estado:</span>
+                                        <span class="text">{{this.status_report}}</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="card mt-4">
+        <div class="card-body">
+            <form>
+                <div class="row">
+                    <div class="col-12">
+                        <div class="form-heading">
+                            <h4>Añadir comprobantes al reporte</h4>
+                        </div>
+                    </div>
+                    <div *ngFor="let item of items; let i = index" class="row p-3 rounded-md">
+                        <div class="col-12 col-md-12 col-xl-12">
+                            <div class="form-group row" *ngIf="item.valid_form">
+                                <div class="col-md-10">
+                                    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                                        <strong>ERROR!</strong> {{ item.valid_form }}<!-- los siguientes campos (Nombre, Logo
+                                               , RFC) -->
+                                        <button type="button" (click)="disabled(i);" class="btn-close"
+                                            data-bs-dismiss="alert" aria-label="Close">
+                                            <span aria-hidden="true"> </span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group row" *ngIf="item.valid_form_success">
+                                <div class="col-md-10">
+                                    <div class="alert alert-success alert-dismissible fade show" role="alert">
+                                        <strong>EXITO!</strong> Se ha registrado correctamente. <strong>Muy
+                                            bien</strong>!
+                                        <button type="button" (click)="disabled(i);" class="btn-close"
+                                            data-bs-dismiss="alert" aria-label="Close">
+                                            <span aria-hidden="true"> </span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-6 col-xl-6">
+                            <div class="col-12 col-md-12 col-xl-12">
+                                <div class="form-group row">
+                                    <div class="col-md-10" *ngIf="!item.registrado">
+                                        <input class="form-control" type="file" [ngModel]="archivo_comprobante"
+                                            name="archivo_comprobante" accept="application/image"
+                                            [disabled]="item.registrado" (change)="onFileChange($event, i)">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-12 col-xl-12">
+                                <div class="form-group local-forms">
+                                    <label>Total<span class="login-danger">*</span></label>
+                                    <input class="form-control" [(ngModel)]="item.total" name="total{{i}}"
+                                        [disabled]="item.registrado" [required]="true" type="text" required>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-12 col-xl-12">
+                                <div class="form-group local-forms">
+                                    <label>Forma de pago<span class="login-danger">*</span></label>
+                                    <input class="form-control" [(ngModel)]="item.formaPago" name="formaPago{{i}}"
+                                        [disabled]="item.registrado" [required]="true" type="text" required>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-12 col-xl-12">
+                                <div class="form-group local-forms">
+                                    <label>Descripcion<span class="login-danger">*</span></label>
+                                    <textarea class="form-control" [(ngModel)]="item.descripcion"
+                                        [disabled]="item.registrado" name="descripcion{{i}}" rows="3" required
+                                        cols="30"></textarea>
+                                </div>
+                            </div>
+
+                            <button type="button" (click)="eliminarItem(i)" class="btn btn-danger submit-form me-2">
+                                Eliminar
+                            </button>
+                        </div>
+                        <div class="col-6 col-md-6 col-xl-6 d-flex justify-content-center align-items-center">
+                            <img *ngIf="item.preview" [src]="item.preview" (click)="abrirModalImagen(item.preview)" width="250" alt="Vista previa"
+                                class="img-fluid" />
+                        </div>
+                    </div>
+                    <div class="flex gap-3 mt-4">
+                        <button type="button" (click)="agregarItem()" [disabled]="items.length >= 20"
+                            class="btn btn-primary submit-form me-2">
+                            + Agregar otro
+                        </button>
+                    </div>
+                    <!-- <div class="col-3 col-md-3 col-xl-3">
+                        <div class="form-check-inline">
+                            <label class="form-check-label">
+                                <input type="checkbox" class="form-check-input" [(ngModel)]="anidar" name="anidar1">
+                                Añadir
+                            </label>
+                        </div>
+                        <button class="btn btn-warning submit-form me-2" *ngIf="pdfUrl"
+                            (click)="openPdf(this.pdfUrl)"><i class="fa fa-eye m-r-5"></i>Abrir PDF</button>
+                    </div> -->
+                </div>
+                <div class="col-12">
+                    <div class="doctor-submit text-end">
+                        <button type="submit" (click)="save()"
+                            class="btn btn-primary submit-form me-2">Registrar</button>
+                        <!-- <button type="submit" class="btn btn-primary cancel-form">Cancel</button> -->
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<app-modal-imagen #modalImagen></app-modal-imagen>

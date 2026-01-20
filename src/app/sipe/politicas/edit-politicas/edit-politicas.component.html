@@ -1,0 +1,84 @@
+<div class="row">
+    <div class="card mt-4">
+        <div class="card-body">
+            <form>
+                <div class="row">
+                    <div class="col-12">
+                        <div class="form-heading">
+                            <h4>Añadir Politica</h4>
+                        </div>
+                    </div>
+
+                    <div class="col-6 col-md-6 col-xl-6">
+                        <div class="form-group local-forms">
+                            <label>Titulo politica<span class="login-danger">*</span></label>
+                            <input class="form-control" [(ngModel)]="titulo_politica" name="titulo_politica"
+                                [required]="true" type="text" required>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6 col-xl-6">
+                        <div class="form-group local-forms">
+                            <label>Departamento / Área <span class="login-danger">*</span></label>
+                            <mat-select [(ngModel)]="departamento" [ngModelOptions]="{standalone: true}"
+                                class="form-control select" placeholder="Selecciona una área">
+                                <mat-option *ngFor="let data of areas" [value]="data">
+                                    {{data}}
+                                </mat-option>
+                            </mat-select>
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <div class="col-3 col-md-3 col-xl-3">
+                            <div class="form-group local-forms">
+                                <label>Version<span class="login-danger">*</span></label>
+                                <input class="form-control" [(ngModel)]="version" name="version" [required]="true"
+                                    type="text" required>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-6 col-xl-6">
+                            <div class="form-group row">
+                                <div class="col-md-10">
+                                    <input class="form-control" type="file" accept="application/pdf"
+                                        [ngModel]="ruta_archivo" name="ruta_archivo" (change)="loadFile($event)">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-3 col-md-3 col-xl-3">
+                            <button class="btn btn-warning submit-form me-2" *ngIf="ruta_archivo"
+                                (click)="openPdf(this.pdfUrl)"><i class="fa fa-eye m-r-5"></i>Abrir PDF</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group row" *ngIf="text_validation">
+                    <div class="col-md-10">
+                        <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                            <strong>!</strong> {{ text_validation }}.
+                            <button type="button" (click)="disabled();" class="btn-close" data-bs-dismiss="alert"
+                                aria-label="Close">
+                                <span aria-hidden="true"> </span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group row" *ngIf="text_validation_success">
+                    <div class="col-md-10">
+                        <div class="alert alert-success alert-dismissible fade show" role="alert">
+                            <strong>EXITO!</strong> {{ text_validation_success }}
+                            <button type="button" (click)="disabled();" class="btn-close" data-bs-dismiss="alert"
+                                aria-label="Close">
+                                <span aria-hidden="true"> </span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12">
+                    <div class="doctor-submit text-end">
+                        <button type="submit" (click)="save()"
+                            class="btn btn-primary submit-form me-2">Registrar</button>
+                        <!-- <button type="submit" class="btn btn-primary cancel-form">Cancel</button> -->
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

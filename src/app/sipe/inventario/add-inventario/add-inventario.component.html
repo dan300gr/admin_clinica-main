@@ -1,0 +1,341 @@
+<!-- <div class="page-wrapper"> -->
+
+
+<!-- Page Header (comentado)
+        <div class="page-header">
+            <div class="row">
+                <div class="col-sm-12">
+                    <ul class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="#">Inventario </a></li>
+                        <li class="breadcrumb-item"><i class="feather icon-chevron-right"></i></li>
+                        <li class="breadcrumb-item active">Añadir inventario</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        -->
+<div class="row">
+    <div class="col-sm-12">
+        <div class="card">
+            <div class="card-body">
+                <form>
+                    <div class="row">
+                        <div class="col-12 col-md-6 col-xl-6 mt-3">
+                            <div class="form-group local-forms">
+                                <label>Tipo de resguardo <span class="login-danger">*</span></label>
+                                <mat-select [(ngModel)]="tipo_resguardo_select" [ngModelOptions]="{standalone: true}"
+                                    class="form-control select" placeholder="Seleccionar estado civil">
+                                    <mat-option *ngFor="let data of tipo_resguardo" [value]="data.value">
+                                        {{data.name}}
+                                    </mat-option>
+                                </mat-select>
+                            </div>
+
+                        </div>
+
+                        <div class="col-12 col-md-6 col-xl-6 mt-3">
+                            <div class="form-group local-forms">
+                                <label>Fecha resguardo <span class="login-danger">*</span></label>
+                                <input class="form-control datetimepicker" [(ngModel)]="fecha_inventario"
+                                    name="fecha_inventario" type="text" matInput [matDatepicker]="picker">
+                                <mat-datepicker #picker></mat-datepicker>
+                                <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+                            </div>
+                        </div>
+
+                        <!-- **************************************    I N S U M O S    *******************************-->
+
+                        <div class="row" *ngIf="tipo_resguardo_select == '1'">
+                            <div class="col-12">
+                                <div class="form-heading">
+                                    <h4>Datos Insumos</h4>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 col-xl-6">
+                                <div class="form-group local-forms">
+                                    <label>Articulo <span class="login-danger">*</span></label>
+                                    <input class="form-control" [(ngModel)]="articulo_insumos" name="articulo_insunmos"
+                                        type="text" required>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 col-xl-3">
+                                <div class="form-group local-forms">
+
+                                    <label>Cantidad <span class="login-danger">*</span></label>
+                                    <input class="form-control insumos" [(ngModel)]="cantidad_insumos"
+                                        name="cantidad_insumos" [ngModelOptions]="{standalone: true}" type="number"
+                                        min="0">
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 col-xl-3">
+                                <div class="form-group local-forms">
+                                    <label>Categoría <span class="login-danger">*</span></label>
+                                    <mat-select [(ngModel)]="categoria" [ngModelOptions]="{standalone: true}"
+                                        class="form-control select" placeholder="Selecciona la categoria">
+                                        <mat-option value="Insumo">
+                                            Insumo
+                                        </mat-option>
+                                        <mat-option value="Papeleria">
+                                            Papelería
+                                        </mat-option>
+                                        <mat-option value="Limpieza">
+                                            Limpieza
+                                        </mat-option>
+                                    </mat-select>
+                                </div>
+                            </div>
+
+
+                            <!-- <div class="col-12 col-md-6 col-xl-6">
+                                        <div class="form-group select-gender">
+                                            <label class="gen-label">Género <span class="login-danger">*</span></label>
+                                            <div class="form-check-inline">
+                                                <label class="form-check-label">
+                                                    <input type="radio" name="gender" value="1" [(ngModel)]="genero"
+                                                        class="form-check-input">Masculino
+                                                </label>
+                                            </div>
+                                            <div class="form-check-inline">
+                                                <label class="form-check-label">
+                                                    <input type="radio" name="gender" value="2" [(ngModel)]="genero"
+                                                        class="form-check-input">Femenino
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </div> -->
+                            <div class="col-6 col-sm-7">
+                                <div class="form-group local-forms">
+                                    <label>Descripción <span class="login-danger">*</span></label>
+                                    <textarea class="form-control" [(ngModel)]="descripcion_insumos"
+                                        name="descripcion_insumos" rows="3" cols="30"></textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- **************************************    A R C H I V O S    *******************************-->
+
+                        <div class="row" *ngIf="tipo_resguardo_select == '2'">
+                            <div class="col-12">
+                                <div class="form-heading">
+                                    <h4>Datos Archivo</h4>
+                                </div>
+                            </div>
+
+                            <div class="col-12 col-md-4 col-xl-4">
+                                <div class="form-group local-forms">
+                                    <label>Anaquel </label>
+                                    <input class="form-control" [(ngModel)]="anaquel" name="anaquel" type="text"
+                                        required>
+                                </div>
+                            </div>
+
+                            <div class="col-12 col-md-4 col-xl-4">
+                                <div class="form-group local-forms">
+                                    <label>Caja </label>
+                                    <input class="form-control" [(ngModel)]="caja" name="caja" type="text" required>
+                                </div>
+                            </div>
+
+                            <div class="col-12 col-md-4 col-xl-4">
+                                <div class="form-group local-forms">
+                                    <label>Archivero <span class="login-danger">*</span></label>
+                                    <input class="form-control" [(ngModel)]="archivero" name="archivero" type="text"
+                                        required>
+                                </div>
+                            </div>
+
+                            <div class="col-12 col-md-4 col-xl-4">
+                                <div class="form-group local-forms">
+                                    <label>Carpeta <span class="login-danger">*</span></label>
+                                    <input class="form-control" [(ngModel)]="folio_carpeta" name="folio_carpeta"
+                                        type="text" required>
+                                </div>
+                            </div>
+
+                            <div class="col-12 col-md-4 col-xl-4">
+                                <div class="form-group local-forms">
+                                    <label>Titulo <span class="login-danger">*</span></label>
+                                    <input class="form-control" [(ngModel)]="titulo_archivo" name="titulo_archivo"
+                                        type="text" required>
+                                </div>
+                            </div>
+
+
+
+                            <div class="col-12 col-md-4 col-xl-6">
+                                <div class="form-group local-forms">
+                                    <label>Area <span class="login-danger">*</span></label>
+                                    <input class="form-control" [(ngModel)]="area_documento" name="area_documento"
+                                        type="text" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- **************************************    E Q U I P O  D E   C O M P U T O    *******************************-->
+
+                        <div class="row" *ngIf="tipo_resguardo_select == '3'">
+                            <div class="col-12">
+                                <div class="form-heading">
+                                    <h4>Informática</h4>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 col-xl-4">
+                                <div class="form-group local-forms">
+                                    <label>Marca <span class="login-danger">*</span></label>
+                                    <input class="form-control" [(ngModel)]="marca_equipo" name="marca_equipo"
+                                        type="text" required>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 col-xl-4">
+                                <div class="form-group local-forms">
+                                    <label>Modelo <span class="login-danger">*</span></label>
+                                    <input class="form-control" [(ngModel)]="modelo_equipo" name="modelo_equipo"
+                                        type="text" required>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 col-xl-4">
+                                <div class="form-group local-forms">
+                                    <label>No de serie <span class="login-danger">*</span></label>
+                                    <input class="form-control" [(ngModel)]="serie_equipo" name="serie_equipo"
+                                        type="text" required>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 col-xl-6">
+                                <div class="form-group local-forms">
+                                    <label>Tipo <span class="login-danger">*</span></label>
+                                    <input class="form-control" [(ngModel)]="tipo_equipo" name="tipo_equipo" type="text"
+                                        placeholder="(All in one / gabinete / Laptop)" required>
+                                </div>
+                            </div>
+
+                            <div class="col-6 col-sm-6">
+                                <div class="form-group local-forms">
+                                    <label>Descripción <span class="login-danger">*</span></label>
+                                    <textarea class="form-control" [(ngModel)]="descripcion_equipo"
+                                        name="descripcion_equipo" rows="3" cols="30"></textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- **************************************    M O B I L I A R I O    *******************************-->
+
+                        <div class="row" *ngIf="tipo_resguardo_select == '4'">
+                            <div class="col-12">
+                                <div class="form-heading">
+                                    <h4>Mobiliario</h4>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 col-xl-6">
+                                <div class="form-group local-forms">
+                                    <label>Nombre (tipo) <span class="login-danger">*</span></label>
+                                    <input class="form-control" [(ngModel)]="nombre_mobiliario" name="nombre_mobiliario"
+                                        type="text" required>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 col-xl-6">
+                                <div class="form-group local-forms">
+                                    <label>Modelo <span class="login-danger">*</span></label>
+                                    <input class="form-control" [(ngModel)]="modelo_mobiliario" name="modelo_mobiliario"
+                                        type="text" required>
+                                </div>
+                            </div>
+
+                            <div class="col-6 col-sm-6">
+                                <div class="form-group local-forms">
+                                    <label>Descripción <span class="login-danger">*</span></label>
+                                    <textarea class="form-control" [(ngModel)]="descripcion_mobiliario"
+                                        name="descripcion_mobiliario" rows="3" cols="30"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="form-heading text-center pb-3">
+                                <h5>Datos resguardo</h5>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-6">
+                            <div class="form-group local-forms">
+                                <label>Bodega <span class="login-danger">*</span></label>
+                                <mat-select [(ngModel)]="id_bodega" [ngModelOptions]="{standalone: true}"
+                                    class="form-control select" placeholder="Seleccionar estado civil">
+                                    <mat-option *ngFor="let data of bodegas" [value]="data.id_inventario_general">
+                                        {{data.nombre_bodega}}
+                                    </mat-option>
+                                </mat-select>
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-md-6 col-xl-6">
+                            <div class="form-group local-forms">
+                                <label>Observaciones <span class="login-danger">*</span></label>
+                                <textarea class="form-control" [(ngModel)]="observaciones" name="observaciones" rows="3"
+                                    cols="30"></textarea>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-6 col-xl-6">
+                            <div class="form-group local-top-form">
+                                <label class="local-top">Evidencia <span class="login-danger">*</span></label>
+                                <div class="settings-btn upload-files-avator">
+                                    <input type="file" accept="image/*" [(ngModel)]="imagen" name="imagen" id="file"
+                                        (change)="loadFile($event)" class="hide-input">
+                                    <label for="file" class="upload">Subir archivo</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-12 col-xl-12 mb-5 text-center" *ngIf="imagen">
+                            <img [src]="imagen_prev" (click)="abrirModalImagen(imagen_prev)" width="250" alt="" srcset="">
+                        </div>
+                        <div class="col-12 col-md-12 col-xl-12">
+
+                            <div class="form-group row" *ngIf="valid_form">
+                                <div class="col-md-10">
+                                    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                                        <strong>ERROR!</strong> es necesario los siguientes campos (Nombre,
+                                        email, Contraseña, foto)
+                                        <button type="button" (click)="disabled();" class="btn-close"
+                                            data-bs-dismiss="alert" aria-label="Close">
+                                            <span aria-hidden="true"> </span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group row" *ngIf="valid_form_success">
+                                <div class="col-md-10">
+                                    <div class="alert alert-success alert-dismissible fade show" role="alert">
+                                        <strong>EXITO!</strong> se agregó al inventario correctamente!
+                                        <button type="button" (click)="disabled();" class="btn-close"
+                                            data-bs-dismiss="alert" aria-label="Close">
+                                            <span aria-hidden="true"> </span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group row" *ngIf="text_validation">
+                                <div class="col-md-10">
+                                    <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                                        <strong>!</strong> {{ text_validation }}.
+                                        <button type="button" (click)="disabled();" class="btn-close"
+                                            data-bs-dismiss="alert" aria-label="Close">
+                                            <span aria-hidden="true"> </span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="doctor-submit text-end">
+                                <button type="submit" (click)="save()"
+                                    class="btn btn-primary submit-form me-2">Registrar</button>
+                                <!-- <button type="submit" class="btn btn-primary cancel-form">Cancel</button> -->
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<app-modal-imagen #modalImagen></app-modal-imagen>
+
+<!-- </div>
+</div> -->

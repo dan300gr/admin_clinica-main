@@ -1,0 +1,155 @@
+<div class="row">
+  <div class="col-sm-12">
+    <div class="card">
+      <div class="card-body">
+        <form>
+          <div class="row">
+            <div class="col-12">
+              <div class="form-heading">
+                <h4>Datos de la solicitud</h4>
+              </div>
+            </div>
+
+            <!-- Tipo: queja | sugerencia -->
+            <div class="col-12 col-md-5 col-xl-5">
+              <div class="form-group select-gender">
+                <label class="gen-label">Tipo <span class="login-danger">*</span></label>
+                <div class="form-check-inline">
+                  <label class="form-check-label text-capitalize">
+                    <input
+                      type="radio"
+                      name="tipo"
+                      value="queja"
+                      [(ngModel)]="tipo"
+                      class="form-check-input"
+                    />Queja
+                  </label>
+                </div>
+                <div class="form-check-inline">
+                  <label class="form-check-label text-capitalize">
+                    <input
+                      type="radio"
+                      name="tipo"
+                      value="sugerencia"
+                      [(ngModel)]="tipo"
+                      class="form-check-input"
+                    />Sugerencia
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Campos de la queja/sugerencia -->
+            <div class="col-12 col-md-7 col-xl-7">
+              <div class="row">
+                <div class="col-12">
+                  <div class="form-group local-forms">
+                    <label>Descripción <span class="login-danger">*</span></label>
+                    <textarea
+                      class="form-control"
+                      [(ngModel)]="descripcion"
+                      name="descripcion"
+                      rows="4"
+                      maxlength="2000"
+                      placeholder="Describe tu queja o sugerencia..."
+                    ></textarea>
+                  </div>
+                </div>
+
+                <div class="col-12 col-sm-6">
+                  <div class="form-group local-forms">
+                    <label>Teléfono</label>
+                    <input
+                      class="form-control"
+                      [(ngModel)]="telefono"
+                      name="telefono"
+                      type="text"
+                      placeholder="Opcional"
+                    />
+                  </div>
+                </div>
+
+                <div class="col-12 col-sm-6">
+                  <div class="form-group local-forms">
+                    <label>Correo</label>
+                    <input
+                      class="form-control"
+                      [(ngModel)]="correo"
+                      name="correo"
+                      type="email"
+                      placeholder="Opcional"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Alerts -->
+            <div class="col-12">
+              <div class="form-group row" *ngIf="valid_form">
+                <div class="col-md-10">
+                  <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    <strong>ERROR!</strong> Revisa los campos obligatorios.
+                    <button
+                      type="button"
+                      (click)="disabled();"
+                      class="btn-close"
+                      data-bs-dismiss="alert"
+                      aria-label="Close"
+                    >
+                      <span aria-hidden="true"> </span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group row" *ngIf="valid_form_success">
+                <div class="col-md-10">
+                  <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    <strong>ÉXITO!</strong> {{ valid_success || 'La solicitud se registró correctamente.' }}
+                    <button
+                      type="button"
+                      (click)="disabled();"
+                      class="btn-close"
+                      data-bs-dismiss="alert"
+                      aria-label="Close"
+                    >
+                      <span aria-hidden="true"> </span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group row" *ngIf="text_validation">
+                <div class="col-md-10">
+                  <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                    <strong>!</strong> {{ text_validation }}.
+                    <button
+                      type="button"
+                      (click)="disabled();"
+                      class="btn-close"
+                      data-bs-dismiss="alert"
+                      aria-label="Close"
+                    >
+                      <span aria-hidden="true"> </span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Botón -->
+            <div class="col-12">
+              <div class="doctor-submit text-end">
+                <button type="button" (click)="save()" class="btn btn-primary submit-form me-2">
+                  Registrar
+                </button>
+                <!-- <button type="button" class="btn btn-light cancel-form">Cancelar</button> -->
+              </div>
+            </div>
+          </div>
+        </form>
+      </div> <!-- card-body -->
+    </div> <!-- card -->
+  </div>
+</div>

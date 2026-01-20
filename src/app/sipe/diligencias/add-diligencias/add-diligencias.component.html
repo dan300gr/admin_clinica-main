@@ -1,0 +1,597 @@
+<!-- Page Header (comentado)
+        <div class="page-header">
+            <div class="row">
+                <div class="col-sm-12">
+                    <ul class="breadcrumb">
+                        <li class="breadcrumb-item"><a [routerLink]="['../list-diligencia']">Diligencias </a></li>
+                        <li class="breadcrumb-item"><i class="feather icon-chevron-right"></i></li>
+                        <li class="breadcrumb-item active">Añadir diligencia</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        -->
+<div class="row">
+    <div class="col-sm-12">
+        <div class="card">
+            <div class="card-body">
+                <form>
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="form-heading">
+                                <h4>Datos de diligencia</h4>
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-md-6 col-xl-6">
+                            <div class="col-12 col-md-11 col-xl-11">
+                                <div class="form-group">
+                                    <h5>Fechas</h5>
+                                </div>
+                                <div class="row">
+                                    <div class="col-12 col-sm-6 col-md-6 col-xl-6">
+                                        <div class="form-group local-forms">
+                                            <label>Salida <span class="login-danger">*</span></label>
+                                            <input (dateChange)="calculaGasto()" class="form-control datetimepicker"
+                                                [(ngModel)]="fecha_inicial" name="fecha_inicial" type="text" matInput
+                                                [matDatepicker]="pickerInicio">
+                                            <mat-datepicker #pickerInicio (click)="calculaGasto()"></mat-datepicker>
+                                            <mat-datepicker-toggle matIconSuffix
+                                                [for]="pickerInicio"></mat-datepicker-toggle>
+                                        </div>
+                                    </div>
+                                    <div class="col-12 col-sm-6 col-md-6 col-xl-6">
+                                        <div class="form-group local-forms">
+                                            <label>Llegada <span class="login-danger">*</span></label>
+                                            <input class="form-control datetimepicker" (dateChange)="calculaGasto()"
+                                                [(ngModel)]="fecha_final" name="fecha_final" type="text" matInput
+                                                [matDatepicker]="pickerFin">
+                                            <mat-datepicker #pickerFin></mat-datepicker>
+                                            <mat-datepicker-toggle matIconSuffix
+                                                [for]="pickerFin"></mat-datepicker-toggle>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-6 col-xl-6">
+                            <div class="form-group">
+                                <h5>Horas</h5>
+                            </div>
+                            <div class="row">
+                                <div class="col-12 col-sm-6 col-md-6 col-xl-6">
+                                    <div class="form-group local-forms">
+                                        <label>Salida del {{fecha_inicial | date:'MMM d'}}<span
+                                                class="login-danger">*</span></label>
+                                        <input class="form-control" [(ngModel)]="hora_inicial" name="hora_inicial"
+                                            type="time" (change)="validarHora(); calculaGasto();" required>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-sm-6 col-md-6 col-xl-6">
+                                    <div class="form-group local-forms">
+                                        <label>Llegada del {{fecha_final | date:'MMM d'}}<span
+                                                class="login-danger">*</span></label>
+                                        <input class="form-control" [(ngModel)]="hora_final" name="hora_final"
+                                            type="time" (change)="validarHora(); calculaGasto();" required>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-9 col-xl-9 mb-2">
+                            <label for="">Ruta (indica punto A y punto B) <span class="login-danger">*</span></label>
+                            <!-- <div>Latitude: {{display?.lat}}</div>
+                                    <div>Longitude: {{display?.lng}}</div> -->
+                        </div>
+                        <div class="col-12 col-md-8 col-xl-8 mb-3">
+                            <div class="google-map-responsive">
+                                <google-map id="mapa" [center]="center" [width]="'100%'" [zoom]="zoom"
+                                    (mapClick)="onMapClick($event)">
+                                    <map-marker *ngIf="origin" [position]="origin" label="A" [options]="markerOptions"
+                                        (mapDragend)="marcadorDragEnd($event, 'origin')"></map-marker>
+                                    <!-- (directionsChanged)="onDirectionsChanged($event)" -->
+                                    <!-- (mapClick)="marcadorClick($event)" -->
+                                    <map-marker *ngIf="destination" [position]="destination" [options]="markerOptions"
+                                        (mapDragend)="marcadorDragEnd($event, 'destination')" label="B"></map-marker>
+                                    <map-directions-renderer *ngIf="directionsResults" [directions]="directionsResults"
+                                        [options]="routeOptions">
+
+
+                                    </map-directions-renderer>
+                                </google-map>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-4 col-xl-4 mb-2" *ngIf="routeInfo">
+                            <div class="row">
+                                <div class="col-12 col-md-6 col-xl-6">
+                                    <button class="btn btn-light col-12" (click)="reset()">Reiniciar</button>
+                                </div>
+                                <div class="col-12 col-md-6 col-xl-6">
+                                    <button class="btn btn-light col-12" (click)="agregarRuta()">Agregar
+                                        ruta</button>
+                                </div>
+                            </div>
+                            <!-- <div *ngFor="let ruta of routeInfo; let i = index">
+                                        <p>De: {{ routeInfo[i].start }} <br> a: {{ routeInfo[i].end}}</p>
+                                        <p>Distancia: {{ routeInfo[i].distance }} -- Duración: {{
+                                            routeInfo[i].duration}}
+                                            <button class="custom-badge" (click)="modificarRuta(i)">Modificar</button>
+                                            <button class="custom-badge" (click)="quitarRuta(i)">Quitar</button>
+                                        </p>
+                                    </div> -->
+
+                            <div class="card flex-fill comman-shadow ">
+                                <div class="card-header">
+                                    <h4 class="card-title d-inline-block">Estado Reporte</h4>
+                                </div>
+                                <div class="card-body " [ngStyle]="{ 'height.px': 400, 'overflow-y': 'auto'}">
+                                    <div class="teaching-card">
+                                        <ul class="steps-history">
+                                            <li *ngFor="let ruta of routeInfo; let i = index">
+                                                Ruta {{ i +1 }}</li>
+                                        </ul>
+                                        <ul class="activity-feed">
+                                            <li class="feed-item d-flex align-items-center "
+                                                *ngFor="let ruta of routeInfo; let i = index">
+                                                <div class="dolor-activity hide-activity ">
+                                                    <ul class="doctor-date-list mb-2">
+                                                        <li class=" dropdown ongoing-blk ">
+                                                            <a href="javascript:void(0);"
+                                                                class="dropdown-toggle  active-doctor"
+                                                                data-bs-toggle="dropdown">
+                                                                <i class="fas fa-circle me-2 active-circles"></i>
+                                                                {{ routeInfo[i].distance }} -
+                                                                <span>
+                                                                    {{
+                                                                    routeInfo[i].duration}}</span><span
+                                                                    class="ongoing-drapt">Ver<i
+                                                                        class="feather icon-chevron-down ms-2"></i></span>
+                                                            </a>
+                                                            <ul class="doctor-sub-list dropdown-menu p-2">
+                                                                <li class="patient-new-list dropdown-item ">
+                                                                    Origen:<span class=" text-wrap text-break">{{
+                                                                        routeInfo[i].start}}</span>
+                                                                </li>
+                                                                <li class="patient-new-list dropdown-item ">
+                                                                    Destino:<span class="text-wrap text-break">
+                                                                        {{
+                                                                        routeInfo[i].end
+                                                                        }}
+                                                                    </span>
+                                                                </li>
+                                                                <li class="schedule-blk mb-0 pt-2 dropdown-item">
+                                                                    <ul class="nav schedule-time">
+                                                                        <a href="javascript:;"
+                                                                            (click)="modificarRuta(i)"
+                                                                            class="new-dot status-blue"><i
+                                                                                class="fas fa-circle me-1 fa-2xs"></i>Editar</a>
+                                                                    </ul>
+                                                                    <a href="javascript:;" (click)="quitarRuta(i)"
+                                                                        class="new-dot status-red"><i
+                                                                            class="fas fa-circle me-1 fa-2xs"></i>Eliminar</a>
+                                                                </li>
+                                                            </ul>
+                                                        </li>
+                                                    </ul>
+                                                </div>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- <div class="row">
+                                    <div class="col-12 col-md-9 col-xl-9" *ngIf="routeInfo"
+                                        style="margin-top: 1rem; font-weight: bold;">
+                                        <br />
+                                        <button (click)="reset()">Reiniciar selección</button>
+                                        <button (click)="agregarRuta()">Agregar ruta</button>
+                                        <div *ngFor="let ruta of routeInfo; let i = index">
+                                            <p>De: {{ routeInfo[i].start }} <br> a: {{ routeInfo[i].end}}</p>
+                                            <p>Distancia: {{ routeInfo[i].distance }} -- Duración: {{
+                                                routeInfo[i].duration}}
+                                                <button (click)="modificarRuta(i)">Modificar</button>
+                                                <button (click)="quitarRuta(i)">Quitar</button>
+                                            </p>
+                                        </div>
+                                        <br />
+                                    </div>
+                                </div> -->
+                        <div class="col-12 col-sm-7 col-md-7 col-xl-7">
+                            <div class="row">
+                                <div class="form-group local-forms">
+                                    <label>Tipo diligencia <span class="login-danger">*</span></label>
+                                    <mat-select [(ngModel)]="tipo_diligencia" [ngModelOptions]="{standalone: true}"
+                                        class="form-control select" placeholder="Selecciona el tipo diligencia">
+                                        <mat-option [value]="1">
+                                            Mensajería
+                                        </mat-option>
+                                        <mat-option [value]="2">
+                                            Auto propio
+                                        </mat-option>
+                                        <mat-option [value]="3">
+                                            Auto de la empresa
+                                        </mat-option>
+                                        <mat-option [value]="4">
+                                            Taxi de sitio
+                                        </mat-option>
+                                        <mat-option [value]="5">
+                                            Otros
+                                        </mat-option>
+                                    </mat-select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-5" *ngIf="tipo_diligencia == '5'">
+                            <div class="form-group local-forms">
+                                <label>Especifíque <span class="login-danger">*</span></label>
+                                <textarea class="form-control" [(ngModel)]="otros" name="otros" rows="2"
+                                    cols="30"></textarea>
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-12 col-md-12 col-xl-6">
+                            <div class="form-group local-forms">
+                                <label>Motivo diligencia <span class="login-danger">*</span></label>
+                                <textarea (click)="calculaGasto()" class="form-control" [(ngModel)]="motivo"
+                                    name="motivo" rows="3" cols="30"></textarea>
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-sm-4 col-md-4 col-xl-2 ">
+                            <div class="form-group local-forms">
+                                <!-- <label>Descripción detallada <span class="login-danger">*</span></label> -->
+                                <label class="form-check-label">
+                                    <input type="checkbox" class="read-more d-none" [(ngModel)]="gasolina"
+                                        name="gasolina">
+                                    Gasto Gasolina
+                                </label>
+                            </div>
+                            <div class="">
+                                <div class="form-group local-forms">
+                                    <label class="form-check-label">
+                                        <div class="input-group">
+
+                                            <div class="input-group-prepend"><span class="input-group-text">$</span>
+                                            </div>
+
+                                            <input type="text" class="form-control" disabled="disabled"
+                                                [(ngModel)]="gasto_gasolina" name="gasto_gasolina">
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-4 col-md-4 col-xl-2">
+                            <div class="form-group local-forms">
+                                <!-- <label>Descripción detallada <span class="login-danger">*</span></label> -->
+                                <label class="form-check-label">
+                                    <input type="checkbox" class="read-more d-none" [(ngModel)]="comida" name="comida">
+                                    Gasto Comida
+                                </label>
+                            </div>
+
+                            <div class="">
+                                <div class="form-group local-forms">
+                                    <label class="form-check-label">
+                                        <div class="input-group">
+
+                                            <div><span class="input-group-text">$</span></div>
+
+                                            <input type="text" class="form-control" disabled="disabled"
+                                                [(ngModel)]="gasto_comidas" name="gasto_comida">
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-4 col-md-4 col-xl-2">
+                            <div class="form-group local-forms">
+                                <!-- <label>Descripción detallada <span class="login-danger">*</span></label> -->
+                                <label class="form-check-label">
+                                    <input type="checkbox" class="read-more d-none" [(ngModel)]="hospedaje"
+                                        name="hospedaje">
+                                    Gasto Hospedaje
+                                </label>
+                            </div>
+
+                            <div class="">
+                                <div class="form-group local-forms">
+                                    <label class="form-check-label">
+                                        <div class="input-group">
+
+                                            <div><span class="input-group-text">$</span></div>
+
+                                            <input type="text" class="form-control" disabled="disabled"
+                                                [(ngModel)]="gasto_hospedaje" name="gasto_hospedaje">
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div *ngIf="comida || gasolina || hospedaje">
+                            <br><br>
+                        </div>
+                        <br>
+
+                        <app-selector-tipo-pago [importe_solicitado]="x"
+                            (datos_tipo_pago)="datos_tipo_pago = $event"></app-selector-tipo-pago>
+
+                        <!-- <div class="col-12 col-md-12 col-xl-12 mb-3">
+                                    <div class="form-group select-gender">
+                                        <label class="gen-label">Formas de pago <span
+                                                class="login-danger">*</span></label>
+                                        <div class="form-check-inline">
+                                            <label class="form-check-label">
+                                                <input type="radio" name="formas_pago" value="EFECTIVO"
+                                                    [(ngModel)]="forma_pago_select" class="form-check-input">EFECTIVO
+                                            </label>
+                                        </div>
+                                        <div class="form-check-inline">
+                                            <label class="form-check-label">
+                                                <input type="radio" name="formas_pago" value="CHEQUE"
+                                                    [(ngModel)]="forma_pago_select" class="form-check-input">CHEQUE
+                                            </label>
+                                        </div>
+                                        <div class="form-check-inline">
+                                            <label class="form-check-label">
+                                                <input type="radio" name="formas_pago" value="TRANSFERENCIA"
+                                                    [(ngModel)]="forma_pago_select"
+                                                    class="form-check-input">TRANSFERENCIA
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+
+
+                                <div class="row" *ngIf="forma_pago_select == 'EFECTIVO'">
+
+                                    <div class="col-12">
+                                        <div class="form-heading text-center pb-3">
+                                            <h5>Pago en efectivo</h5>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-12 col-md-4 col-xl-4">
+                                        <div class="form-group select-gender">
+                                            <label class="gen-label">Factura <span class="login-danger">*</span></label>
+                                            <div class="form-check-inline">
+                                                <label class="form-check-label">
+                                                    <input type="radio" name="factura" value="Si" [(ngModel)]="factura"
+                                                        class="form-check-input">Si
+                                                </label>
+                                            </div>
+                                            <div class="form-check-inline">
+                                                <label class="form-check-label">
+                                                    <input type="radio" name="factura" value="No" [(ngModel)]="factura"
+                                                        class="form-check-input">No
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </div>
+
+
+
+                                </div>
+
+
+
+                                <div class="row"
+                                    *ngIf="forma_pago_select == 'CHEQUE' || forma_pago_select == 'TRANSFERENCIA' ">
+                                    <div class="col-12">
+                                        <div class="form-heading text-center pb-3">
+                                            <h5>Pago con cheque/transferencia</h5>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-12 col-md-6 col-xl-6">
+                                        <div class="form-group local-forms">
+                                            <label>Beneficiario <span class="login-danger">*</span></label>
+                                            <input class="form-control" [(ngModel)]="beneficiario" name="beneficiario"
+                                                type="text" required>
+                                        </div>
+                                    </div>
+                                    <div class="col-12 col-md-6 col-xl-6">
+                                        <div class="form-group local-forms">
+                                            <label>RFC <span class="login-danger">*</span></label>
+                                            <input class="form-control" [(ngModel)]="rfc" name="rfc" type="text"
+                                                required>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-12 col-md-6 col-xl-6">
+                                        <div class="form-group local-forms">
+                                            <label>Banco<span class="login-danger">*</span></label>
+                                            <input class="form-control" [(ngModel)]="banco" name="banco" type="text"
+                                                required>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-12 col-md-6 col-xl-6" *ngIf="forma_pago_select == 'CHEQUE'">
+                                        <div class="form-group local-forms">
+                                            <label>No cuenta <span class="login-danger">*</span></label>
+                                            <input class="form-control" [(ngModel)]="cuenta" name="cuenta" type="text"
+                                                required>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-12 col-md-6 col-xl-6" *ngIf="forma_pago_select == 'TRANSFERENCIA'">
+                                        <div class="form-group local-forms">
+                                            <label>Clabe Interbancario/tarjeta <span
+                                                    class="login-danger">*</span></label>
+                                            <input class="form-control" [(ngModel)]="clabe" name="clabe" type="text"
+                                                required>
+                                        </div>
+                                    </div>
+                                </div> -->
+
+                        <hr><br>
+                        <div class="form-group">
+                            <h5>Involucrados</h5>
+                        </div>
+
+                        <!-- 
+                                <div class="col-12 col-md-3">
+                                    <div class="form-group local-forms">
+                                        <mat-form-field>
+                                            <mat-label>Involucrado:</mat-label>
+                                            <input class="involucrados" type="text" matInput [formControl]="control[0]"
+                                                [matAutocomplete]="auto" [value]="null"> -->
+                        <!-- [(ngModel)]="selectedUser" name="selectedUser"> -->
+                        <!-- <mat-autocomplete (optionSelected)="onOptionSelected($event)"
+                                                autoActiveFirstOption #auto="matAutocomplete">
+                                                <mat-option *ngFor="let usuario of filcountries$ | async"
+                                                    [value]="(usuario.id + '. ' + usuario.name+' - '+usuario.puesto)">
+                                                    {{usuario.name+' '+usuario.app_paterno+'
+                                                    '+usuario.app_materno + ' ● ' + usuario.puesto}}
+                                                </mat-option>
+                                            </mat-autocomplete>
+                                        </mat-form-field>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-7">
+                                    <div class="form-group local-forms">
+                                        <label>Descripción detallada</label>
+                                        <textarea class="form-control" name="observaciones" rows="2"
+                                            [(ngModel)]="observaciones[0]" cols="30"></textarea>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-2" *ngIf="involucradosFront.length > 0">
+                                    <div class="form-group local-forms">
+                                        <label class="form-check-label">
+                                            <input type="checkbox" class="read-more d-none" (change)="removeInvolucrado(0)"
+                                                name="add_involucrado">Quitar<i class="fa fa-add ms-2"></i>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-2" *ngIf="involucradosFront.length == 0">
+                                    <div class="form-group local-forms">
+                                        <label class="form-check-label">
+                                            <input type="checkbox" class="read-more d-none"
+                                                (change)="addInvolucradoFront(1)" name="add_involucrado">Agregar<i
+                                                class="fa fa-add ms-2"></i>
+                                        </label>
+                                    </div>
+                                </div> -->
+
+
+                        <div *ngFor="let involucrado of involucradosFront; let i = index">
+                            <div class="row">
+                                <div class="col-12 col-md-3">
+                                    <div class="form-group local-forms">
+                                        <mat-form-field>
+                                            <mat-label>Involucrado {{i+1}}: <span
+                                                    class="login-danger">*</span></mat-label>
+                                            <input class="involucrados" type="text" matInput [formControl]="control[i]"
+                                                [matAutocomplete]="auto" [value]="null">
+                                            <!-- [(ngModel)]="selectedUser" name="selectedUser"> -->
+                                            <mat-autocomplete (optionSelected)="onOptionSelected($event)"
+                                                autoActiveFirstOption #auto="matAutocomplete">
+                                                <ng-container *ngFor="let usuario of filcountries$ | async">
+                                                    <mat-option *ngIf="!involucrados.includes(usuario.id.toString())"
+                                                        [value]="(usuario.id + '. ' + usuario.name + ' - ' + usuario.puesto)">
+                                                        {{usuario.id + '. ' + usuario.name+'
+                                                        '+usuario.app_paterno+'
+                                                        '+usuario.app_materno + ' ● ' + usuario.puesto}}
+
+                                                        <!-- aqui poner un for donde se compare y asi se oculten o agreguen los usuarios -->
+                                                    </mat-option>
+                                                </ng-container>
+                                            </mat-autocomplete>
+                                        </mat-form-field>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-7">
+                                    <div class="form-group local-forms">
+                                        <label>Descripción detallada</label>
+                                        <textarea class="form-control observaciones" name="observaciones" rows="2"
+                                            id="observaciones" cols="30"></textarea>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-2">
+                                    <!-- *ngIf="involucradosFront.length != i+1" -->
+                                    <div class="form-group local-forms">
+                                        <label class="form-check-label">
+                                            <input type="checkbox" class="read-more d-none"
+                                                (change)="removeInvolucrado(i)" name="add_involucrado">Quitar<i
+                                                class="fa fa-remove ms-2"></i>
+                                        </label>
+                                    </div>
+                                </div>
+                                <!-- <div class="col-12 col-md-2" *ngIf="involucradosFront.length == i+1">
+                                            <div class="form-group local-forms">
+                                                <label class="form-check-label">
+                                                    <input type="checkbox" class="read-more d-none"
+                                                        (change)="addInvolucradoFront(i)" name="add_involucrado">Agregar
+                                                    otro<i class="fa fa-add ms-2"></i>
+                                                </label>
+                                            </div>
+                                        </div> -->
+                            </div>
+                        </div>
+
+                        <div class="col-12">
+                            <div class="form-heading text-center pb-3">
+                                <label class="form-check-label">
+                                    <input type="checkbox" class="read-more d-none"
+                                        (change)="addInvolucradoFront(involucradosFront.length)"
+                                        name="add_involucrado">Agregar
+                                    involucrado<i class="fa fa-add ms-2"></i>
+                                </label>
+                            </div>
+                        </div>
+
+
+                        <div class="col-12 col-md-12 col-xl-12">
+
+                            <div class="form-group row" *ngIf="valid_form">
+                                <div class="col-md-10">
+                                    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                                        <strong>ERROR!</strong> es necesario que complete todos los campos
+                                        <button type="button" (click)="disabled();" class="btn-close"
+                                            data-bs-dismiss="alert" aria-label="Close">
+                                            <span aria-hidden="true"> </span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group row" *ngIf="valid_form_success">
+                                <div class="col-md-10">
+                                    <div class="alert alert-success alert-dismissible fade show" role="alert">
+                                        <strong>EXITO!</strong> La diligencia se creó correctamente!
+                                        <button type="button" (click)="disabled();" class="btn-close"
+                                            data-bs-dismiss="alert" aria-label="Close">
+                                            <span aria-hidden="true"> </span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group row" *ngIf="text_validation">
+                                <div class="col-md-10">
+                                    <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                                        <strong>¡</strong> {{ text_validation }} <strong>!</strong>
+                                        <button type="button" (click)="disabled();" class="btn-close"
+                                            data-bs-dismiss="alert" aria-label="Close">
+                                            <span aria-hidden="true"> </span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="doctor-submit text-end">
+                                <button type="submit" (click)="save()"
+                                    class="btn btn-primary submit-form me-2">Registrar</button>
+                            </div>
+                            <!-- <div class="doctor-submit text-end">
+                                        <button type="submit"
+                                            class="btn btn-primary submit-form me-2">Registrar</button>
+                                    </div> -->
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<app-list-diligencias></app-list-diligencias>
+<!-- </div>
+</div> -->

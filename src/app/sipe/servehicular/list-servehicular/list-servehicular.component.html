@@ -1,0 +1,445 @@
+<div class="row">
+    <div class="col-sm-12">
+
+        <div class="card card-table show-entire">
+            <div class="card-body">
+                <div class="tab-content-set mt-4 ms-4 me-4" *ngIf="hasPermiso.hasPermiso(['listado_diseño'], user)">
+                    <ul class="nav">
+                        <li>
+                            <a data-bs-toggle="tab" *ngIf="hasPermiso.hasPermiso(['listado_diseño'], user)"
+                                (click)="statustable(3)"><span class="set-about-icon me-2"><img
+                                        src="assets/img/icons/menu-icon-03.svg" alt=""></span>Registros</a>
+                        </li>
+                        <li>
+                            <a class="active" data-bs-toggle="tab" (click)="statustable(1)"><span
+                                    class="set-about-icon me-2"><img src="assets/img/icons/menu-icon-02.svg"
+                                        alt=""></span>
+                                Mis Registros</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="form-group row" *ngIf="valid_success">
+                    <div class="col-md-10">
+                        <div class="alert alert-success alert-dismissible fade show" role="alert">
+                            <strong>ÉXITO!</strong> {{ valid_success }}
+                            <button type="button" (click)="disabled();" class="btn-close" data-bs-dismiss="alert"
+                                aria-label="Close">
+                                <span aria-hidden="true"> </span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group row" *ngIf="valid">
+                    <div class="col-md-10">
+                        <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                            <strong>!</strong> {{ valid }}.
+                            <button type="button" (click)="disabled();" class="btn-close" data-bs-dismiss="alert"
+                                aria-label="Close">
+                                <span aria-hidden="true"> </span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="page-table-header mb-2">
+                    <div class="row align-items-center">
+                        <div class="table-responsive">
+                            <p-table #dt [value]="showdatetable" [(first)]="pageSize" responsiveLayout="stack"
+                                [totalRecords]="showdatetable.length" dataKey="id_registros_vehicular"
+                                [paginator]="true" [rows]="rows"
+                                [globalFilterFields]="['id_registros_vehicular','nameuser','modelo','anio','kilometraje_total','status']">
+                                <ng-template pTemplate="caption">
+                                    <div class="flex justify-between">
+                                        <p-button label="Limpiar" (click)="dt.reset()"></p-button>
+                                        <!-- <p-button (click)="dt.clear()"><img src="assets/img/icons/re-fresh.svg"
+                                                alt=""></p-button> -->
+                                        <input #globalFilter pInputText type="text"
+                                            (input)="dt.filterGlobal(globalFilter.value, 'contains')">
+                                        <p-button (click)="actualizartabla();  dt.reset();"><img
+                                                src="assets/img/icons/re-fresh.svg" alt=""></p-button>
+                                    </div>
+                                    <div style="display:flex; justify-content: space-between; align-items:center;">
+                                        <div class="col-auto text-end float-end ms-auto download-grp">
+
+                                            <a (click)="exportPDF(dt)" class=" me-2"><img
+                                                    src="assets/img/icons/pdf-icon-01.svg" alt=""></a>
+                                            <a (click)="exportCSV(dt)" class=" me-2"><img
+                                                    src="assets/img/icons/pdf-icon-03.svg" alt=""></a>
+                                            <a (click)="exportExcel(dt)"><img src="assets/img/icons/pdf-icon-04.svg"
+                                                    alt=""></a>
+                                        </div>
+                                    </div>
+                                </ng-template>
+                                <ng-template pTemplate="header">
+                                    <tr>
+                                        <th pSortableColumn="id_registros_vehicular">
+                                            Id
+                                            <p-sortIcon field="id_registros_vehicular"></p-sortIcon>
+                                            <span (click)="showFilter = !showFilter"> 🔍</span>
+                                            <input *ngIf="showFilter" #nameFilter pInputText type="text"
+                                                (click)="$event.stopPropagation()"
+                                                (input)="dt.filter(nameFilter.value, 'id_registros_vehicular', 'contains')"
+                                                placeholder="Filtrar">
+                                        </th>
+                                        <th pSortableColumn="nameuser">Responsable <p-sortIcon
+                                                field="nameuser"></p-sortIcon>
+                                            <span (click)="showFilter = !showFilter"> 🔍</span>
+                                            <input *ngIf="showFilter" #nameFilter pInputText type="text"
+                                                (click)="$event.stopPropagation()"
+                                                (input)="dt.filter(nameFilter.value, 'nameuser', 'contains')"
+                                                placeholder="Filtrar">
+                                        </th>
+                                        <th pSortableColumn="modelo">
+                                            Modelo
+                                            <p-sortIcon field="modelo"></p-sortIcon>
+                                            <span (click)="showFilter = !showFilter"> 🔍</span>
+                                            <input *ngIf="showFilter" #nameFilter pInputText type="text"
+                                                (click)="$event.stopPropagation()"
+                                                (input)="dt.filter(nameFilter.value, 'modelo', 'contains')"
+                                                placeholder="Filtrar">
+                                        </th>
+                                        <th pSortableColumn="kilometraje_total" pColumnFilter>Kilometraje<p-sortIcon
+                                                field="kilometraje_total"></p-sortIcon>
+                                            <span (click)="showFilter = !showFilter"> 🔍</span>
+                                            <input *ngIf="showFilter" #nameFilter pInputText type="text"
+                                                (click)="$event.stopPropagation()"
+                                                (input)="dt.filter(nameFilter.value, 'kilometraje_total', 'contains')"
+                                                placeholder="Filtrar">
+                                        </th>
+                                        <th pSortableColumn="status">Estado <p-sortIcon field="status"></p-sortIcon>
+                                        </th>
+                                        <th pSortableColumn="opciones">opciones</th>
+
+                                    </tr>
+                                </ng-template>
+                                <ng-template pTemplate="body" let-showdatetable>
+                                    <tr>
+                                        <td>{{showdatetable.id_registros_vehicular}}</td>
+                                        <td class="profile-image"><a href="#"><img width="28" height="28"
+                                                    [src]="showdatetable.fotouser?showdatetable.fotouser:'assets/img/user-06.jpg'"
+                                                    class="rounded-circle m-r-5" alt=""> {{showdatetable.nameuser}}</a>
+                                        </td>
+                                        <td> {{showdatetable.marca + ' ' + showdatetable.modelo + ' ' +
+                                            showdatetable.anio }} </td>
+                                        <td>{{showdatetable.kilometraje_total}}</td>
+                                        <td>
+                                            <div class=" action-label">
+                                                <a class="custom-badge status-orange" href="javascript:void(0);"
+                                                    data-bs-toggle="modal" data-bs-target="#ver_registro"
+                                                    (click)="selectsolicitud(showdatetable)">
+                                                    ver <i class="fas fa-eye"></i>
+                                                </a>
+                                            </div>
+                                        </td>
+                                        <td class="text-end">
+                                            <div class="dropdown dropdown-action">
+                                                <a href="javascript:void(0);" class="action-icon dropdown-toggle"
+                                                    data-bs-toggle="dropdown" aria-expanded="false"><i
+                                                        class="fa fa-ellipsis-v"></i></a>
+                                                <div class="dropdown-menu dropdown-menu-end">
+                                                    <a class="dropdown-item"
+                                                        *ngIf=" hasPermiso.hasPermiso(['editar_visita'], user)"
+                                                        [routerLink]="['edit-servehicular/',showdatetable.id_registros_vehicular]"><i
+                                                            class="fa-solid fa-pen-to-square m-r-5"></i> Editar</a>
+                                                    <a class="dropdown-item" href="javascript:void(0);"
+                                                        *ngIf=" hasPermiso.hasPermiso(['eliminar_visita'], user)"
+                                                        (click)="selectUsuario(showdatetable)" data-bs-toggle="modal"
+                                                        data-bs-target="#delete_user"><i
+                                                            class="fa fa-trash-alt m-r-5"></i> Eliminar</a>
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </ng-template>
+                                <!-- Mostrar total y rango en el paginador -->
+                                <ng-template pTemplate="paginatorleft">
+                                    Mostrando
+                                    <span *ngIf="!dt.filteredValue">
+                                        {{ showdatetable.length }} de {{ showdatetable.length }}
+                                    </span>
+                                    <span *ngIf="dt.filteredValue">
+                                        {{ (dt.first + dt.rows) > dt.filteredValue.length ? dt.filteredValue.length
+                                        : (dt.first + dt.rows) }}
+                                        de {{ showdatetable.length }}
+                                    </span>
+                                    registros
+
+                                    <!-- dt.filteredValue ? dt.filteredValue.length : -->
+                                </ng-template>
+
+                            </p-table>
+                        </div>
+                    </div>
+                    <!-- /Table Header -->
+                </div>
+
+
+
+                <!-- <div class="table-responsive">
+                    <table id="dtabla" class="table border-0 custom-table comman-table datatable mb-0">
+                        <thead>
+                            <tr>
+                                <th>Usuario</th>
+                                <th>Modelo</th>
+                                <th>Kilometraje</th>'id_registros_vehicular','nameuser',
+                                'modelo','anio','kilometraje_total','status'
+                                <th>Estado</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let data of vehiculos_generals">
+                                <td class="profile-image"><a href="#"><img width="28" height="28"
+                                            [src]="data.fotouser?data.fotouser:'assets/img/user-06.jpg'"
+                                            class="rounded-circle m-r-5" alt=""> {{data.nameuser}}</a></td>
+                                <td> {{data.marca + ' ' + data.modelo + ' ' + data.anio }} </td>
+                                <td>{{data.kilometraje_total}}</td>
+                                <td>
+
+                                    <div class=" action-label">
+                                        <a class="custom-badge status-orange" href="javascript:void(0);"
+                                            data-bs-toggle="modal" data-bs-target="#ver_registro"
+                                            (click)="selectsolicitud(data)">
+                                            ver <i class="fas fa-eye"></i>
+                                        </a>
+                                    </div>
+
+                                </td>
+                                <td class="text-end">
+                                    <div class="dropdown dropdown-action">
+                                        <a href="javascript:void(0);" class="action-icon dropdown-toggle"
+                                            data-bs-toggle="dropdown" aria-expanded="false"><i
+                                                class="fa fa-ellipsis-v"></i></a>
+                                        <div class="dropdown-menu dropdown-menu-end">
+                                            <a class="dropdown-item"
+                                                *ngIf=" hasPermiso.hasPermiso(['editar_visita'], user)"
+                                                [routerLink]="[ 'edit-servehicular/',data.id_registros_vehicular]"><i
+                                                    class="fa-solid fa-pen-to-square m-r-5"></i> Editar</a>
+                                            <a class="dropdown-item" href="javascript:void(0);"
+                                                (click)="selectUsuario(data)" data-bs-toggle="modal"
+                                                *ngIf=" hasPermiso.hasPermiso(['eliminar_visita'], user)"
+                                                [attr.data-bs-target]="'#delete_serve_vehic-'+data.id_registros_vehicular"><i
+                                                    class="fa fa-trash-alt m-r-5"></i> Eliminar</a>
+                                        </div>
+                                    </div>
+                                </td>
+                               
+                            </tr>
+                        </tbody>
+                    </table>
+
+                </div> -->
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="delete_user" tabindex="-1">
+    <!-- <div #delete_user class="modal fade delete-modal" role="dialog"> -->
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-body text-center">
+                <img src="assets/img/sent.png" alt="" width="50" height="46">
+                <h3 *ngIf="vehiculo_selected">¿Quieres eliminar el registro "<strong> {{
+                        vehiculo_selected.id_registros_vehicular}}</strong>"?</h3>
+                <div class="m-t-20"> <a href="javascript:void(0);" class="btn btn-white me-1"
+                        data-bs-dismiss="modal">Cancelar</a>
+                    <button type="submit" class="btn btn-danger" data-bs-dismiss="modal" #closebutton
+                        (click)="deleteUsuario()">Eliminar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- <div [attr.id]="'delete_serve_vehic-'+data.id_registros_vehicular" class="modal fade delete-modal" role="dialog">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-body text-center">
+                <img src="assets/img/sent.png" alt="" width="50" height="46">
+                <h3 *ngIf="vehiculo_selected">Quieres eliminar el registro {{
+                    vehiculo_selected.name }}?</h3>
+                <div class="m-t-20"> <a href="javascript:void(0);" class="btn btn-white me-1"
+                        data-bs-dismiss="modal">Cancelar</a>
+                    <button type="submit" class="btn btn-danger" (click)="deleteUsuario()">Eliminar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div> -->
+
+<div id="ver_registro" class="modal fade" role="dialog">
+    <div class="modal-dialog modal-dialog-centered modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title">Servicio vehicular</h4>
+                <div class="d-flex align-items-center">
+                    <button type="button" class="btn btn-sm btn-outline-secondary me-2"
+                        (click)="hasPermiso.downloadPDF(vehiculo_selected.id_registros_vehicular)">
+                        <i class="fa fa-file-pdf-o me-1"></i> Descargar PDF
+                    </button>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" #closebutton></button>
+                </div>
+                <!-- <button type="button" class="btn-close" data-bs-dismiss="modal" #closebutton></button> -->
+            </div>
+            <div class="modal-body" id="pdfContent">
+                <div class="row justify-content-center">
+                    <div class="col-lg-12">
+                        <div class="card invoice-info-card">
+                            <div class="card-body pb-0" *ngIf="vehiculo_selected">
+                                <div class="invoice-item invoice-item-one">
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="invoice-logo">
+                                                <img src="assets/img/logo.png" alt="logo">
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="invoice-info">
+                                                <div class="invoice-head">
+                                                    <h2 class="text-primary">Vehiculo</h2>
+                                                    <p>ID. {{ vehiculo_selected.id_registros_vehicular }} </p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+
+                                <div class="invoice-item invoice-item-bg">
+                                    <div class="invoice-circle-img">
+                                        <img src="assets/img/invoice-circle1.png" alt="" class="invoice-circle1">
+                                        <img src="assets/img/invoice-circle2.png" alt="" class="invoice-circle2">
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-4 col-md-12">
+                                            <div class="invoice-info">
+                                                <strong class="customer-text-one">Datos Usuario</strong>
+                                                <h6 class="invoice-name"><a href="#"><img width="28" height="28"
+                                                            [src]="vehiculo_selected.fotouser?vehiculo_selected.fotouser:'assets/img/user-06.jpg'"
+                                                            class="rounded-circle m-r-5" alt="">
+                                                        {{vehiculo_selected.nameuser}}</a></h6>
+                                                <p class="invoice-details invoice-details-two">
+                                                    {{vehiculo_selected.departamento}} <br>
+                                                    {{vehiculo_selected.email}} -
+                                                    {{vehiculo_selected.puesto}} <br>
+                                                </p>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-4 col-md-12">
+                                            <div class="invoice-info">
+                                                <strong class="customer-text-one">Datos del vehiculo</strong>
+                                                <p class="invoice-details invoice-details-two">
+                                                    <b>Tipo: </b> {{
+                                                    vehiculo_selected.tipo_vehiculo}}
+                                                    <b>Marca: </b> {{
+                                                    vehiculo_selected.marca }} <br> <br>
+                                                    <b>Modelo: </b> {{
+                                                    vehiculo_selected.modelo }}
+                                                    <b>Año: </b> {{
+                                                    vehiculo_selected.anio.split('
+                                                    ')[0] }} <br> <br>
+                                                    <b>Tipo motor: </b> {{
+                                                    vehiculo_selected.tipo_motor}}
+                                                    <b>Rendimiento: </b> {{
+                                                    vehiculo_selected.rendimiento }}
+
+                                                </p>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-4 col-md-12">
+                                            <div class="invoice-info invoice-info-one border-0">
+                                                <strong class="customer-text-one"> Datos de mantenimiento:</strong>
+                                                <p class="invoice-details invoice-details-two">
+                                                    <b>Kilometraje servicio: </b> {{
+                                                    vehiculo_selected.kilometraje_servicio }} <br> <br>
+                                                    <b>Kilometraje llantas: </b> {{
+                                                    vehiculo_selected.kilometraje_llantas }}
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- Invoice Item -->
+                                <div class="invoice-item invoice-table-wrap">
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <div class="table-responsive">
+                                                <table class="invoice-table table table-center mb-0">
+                                                    <thead>
+                                                        <tr>
+                                                            <th>Fecha servicio</th>
+                                                            <th>Tipo servicio</th>
+                                                            <th>km registrado</th>
+                                                            <th>Estado</th>
+                                                            <th>Descripcion</th>
+                                                            <th class="text-end">Id reporte gasto</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr>
+                                                            <td>Dell Laptop</td>
+                                                            <td>Laptop</td>
+                                                            <td>$1,110</td>
+                                                            <td>2</td>
+                                                            <td>2%</td>
+                                                            <td class="text-end">$400</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>HP Laptop</td>
+                                                            <td>Laptop</td>
+                                                            <td>$1,500</td>
+                                                            <td>3</td>
+                                                            <td>6%</td>
+                                                            <td class="text-end">$3,000</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>Apple Ipad</td>
+                                                            <td>Ipad</td>
+                                                            <td>$11,500</td>
+                                                            <td>1</td>
+                                                            <td>10%</td>
+                                                            <td class="text-end">$11,000</td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- /Invoice Item -->
+                                <div class="row align-items-center justify-content-center">
+                                    <div class="col-lg-6 col-md-6">
+                                        <div class="invoice-payment-box">
+                                            <h4>Kilometraje Recorrido</h4>
+                                            <div class="payment-details">
+                                                <p>{{ vehiculo_selected.kilometraje_total }}</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6 col-md-6">
+                                        <div class="invoice-total-card">
+                                            <div class="invoice-total-box">
+                                                <div class="invoice-total-inner">
+                                                    <p>Servicio motor <span> <button
+                                                                (click)="servicioVehicular('Motor')"
+                                                                class="btn btn-primary submit-btn">Solicitar
+                                                            </button></span></p>
+                                                    <p>Servicio llantas <span> <button
+                                                                (click)="servicioVehicular('Llantas')"
+                                                                class="btn btn-primary submit-btn">Solicitar
+                                                            </button></span></p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

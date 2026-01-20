@@ -1,0 +1,131 @@
+<div class="col-sm-12">
+    <div class="card">
+        <div class="card-body">
+            <form>
+                <div class="row">
+                    <div class="col-12">
+                        <div class="form-heading">
+                            <h4>Datos de la visita</h4>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="form-group local-forms">
+                            <label>Fecha de visita <span class="login-danger">*</span></label>
+                            <input class="form-control datetimepicker" [(ngModel)]="fecha_visita" name="fecha_visita"
+                                type="text" matInput [matDatepicker]="picker" disabled>
+                            <mat-datepicker #picker></mat-datepicker>
+                            <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="form-group local-forms">
+                            <label>Hora Visita <span class="login-danger">*</span></label>
+                            <input class="form-control" [(ngModel)]="hora_visita" name="hora_visita" type="time"
+                                [min]="minDate" (change)="validarHora()" required disabled>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="form-group local-forms">
+                            <label>Nombre visita<span class="login-danger">*</span></label>
+                            <input class="form-control" [(ngModel)]="nombre_visita" name="nombre_visita" type="text"
+                                required>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="form-group local-forms">
+                            <label>Motivo<span class="login-danger">*</span></label>
+                            <input class="form-control" [(ngModel)]="motivo" name="motivo" type="text" required>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-md-12 col-lg-7">
+                        <div class="form-group select-gender">
+                            <label class="gen-label">Estacionamiento <span class="login-danger">*</span></label>
+                            <div class="form-check-inline">
+                                <label class="form-check-label">
+                                    <input type="radio" name="estacionamiento" value="1" [(ngModel)]="estacionamiento"
+                                        class="form-check-input">Si
+                                </label>
+                            </div>
+                            <div class="form-check-inline">
+                                <label class="form-check-label">
+                                    <input type="radio" name="estacionamiento" value="2" [(ngModel)]="estacionamiento"
+                                        class="form-check-input">No
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-12 col-lg-5">
+                        <div class="form-group local-forms" *ngIf="estacionamiento == '1'">
+                            <label>Lugares <span class="login-danger">*</span></label>
+                            <input class="form-control" [(ngModel)]="cantidad" name="cantidad" type="number" required
+                                min="1">
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="form-group local-forms">
+                            <label>Proveedor <span class="login-danger">*</span></label>
+                            <mat-select [(ngModel)]="id_proveedor" [ngModelOptions]="{standalone: true}"
+                                class="form-control select" placeholder="Seleccionar proveedor">
+                                <mat-option *ngFor="let data of proveedores" [value]="data.id_proveedor">
+                                    {{data.giro_proveedor}}
+                                </mat-option>
+                            </mat-select>
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+                        <div class="form-group local-forms">
+                            <label>Descripción de la visita <span class="login-danger">*</span></label>
+                            <textarea class="form-control" [(ngModel)]="descripcion" name="descripcion"
+                                type="text" required rows="2"> </textarea>
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+                        <div class="form-group row" *ngIf="valid_form">
+                            <div class="col-12">
+                                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                                    <strong>ERROR!</strong> es necesario completar todos los campos
+                                    <button type="button" (click)="disabled();" class="btn-close"
+                                        data-bs-dismiss="alert" aria-label="Close">
+                                        <span aria-hidden="true"> </span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group row" *ngIf="valid_form_success">
+                            <div class="col-12">
+                                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                                    <strong>EXITO!</strong> La visita se creó correctamente!
+                                    <button type="button" (click)="disabled();" class="btn-close"
+                                        data-bs-dismiss="alert" aria-label="Close">
+                                        <span aria-hidden="true"> </span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group row" *ngIf="text_validation">
+                            <div class="col-12">
+                                <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                                    <strong>!</strong> {{ text_validation }}.
+                                    <button type="button" (click)="disabled();" class="btn-close"
+                                        data-bs-dismiss="alert" aria-label="Close">
+                                        <span aria-hidden="true"> </span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- <div class="col-12" >
+                        <div class="doctor-submit text-end">
+                            <button type="submit" (click)="save()"
+                                class="btn btn-primary submit-form me-2">Registrar</button>
+                        </div>
+                    </div> -->
+                </div>
+            </form>
+        </div>
+
+    </div>
+</div>

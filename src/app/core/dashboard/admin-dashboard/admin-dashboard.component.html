@@ -1,0 +1,468 @@
+﻿<div class="page-wrapper">
+    <div class="content">
+
+        <!-- Page Header -->
+        <div class="page-header">
+            <div class="row">
+                <div class="col-sm-12">
+                    <ul class="breadcrumb">
+                        <li class="breadcrumb-item"><a [routerLink]="routes.adminDashboard">Dashboard </a></li>
+                        <li class="breadcrumb-item"><i class="feather icon-chevron-right"></i></li>
+                        <li class="breadcrumb-item active">Admin Dashboard</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <!-- /Page Header -->
+
+        <div class="good-morning-blk">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="morning-user">
+                        <h2>Buenos días, <span>{{ user.name }}</span></h2>
+                        <p>¡Que tengas un día productivo!</p>
+                    </div>
+                </div>
+                <div class="col-md-6 position-blk">
+                    <div class="morning-img">
+                        <img src="assets/img/morning-img-01.png" alt="">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6 col-sm-6 col-lg-6 col-xl-3">
+                <div class="dash-widget">
+                    <div class="dash-boxs comman-flex-center">
+                        <img src="assets/img/icons/calendar.svg" alt="">
+                    </div>
+                    <div class="dash-content dash-count">
+                        <h4>Incidencias</h4>
+                                                <h2>
+                                                    <ng-container *ngIf="loadingMetrics; else showIncidencias">
+                                                        <div class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></div>
+                                                    </ng-container>
+                                                    <ng-template #showIncidencias>
+                                                        <span class="counter-up" [countUp]="incidenciasCount" [options]="{duration: 10}">{{ incidenciasCount }}</span>
+                                                    </ng-template>
+                                                </h2>
+                        <p><span class="passive-view"><i class="feather icon-alert-circle me-1"></i>Abiertas</span></p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-sm-6 col-lg-6 col-xl-3">
+                <div class="dash-widget">
+                    <div class="dash-boxs comman-flex-center">
+                        <img src="assets/img/icons/profile-add.svg" alt="">
+                    </div>
+                    <div class="dash-content dash-count">
+                        <h4>Permisos Pendientes</h4>
+                                                <h2>
+                                                    <ng-container *ngIf="loadingMetrics; else showPermisos">
+                                                        <div class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></div>
+                                                    </ng-container>
+                                                    <ng-template #showPermisos>
+                                                        <span class="counter-up" [countUp]="permisosCount" [options]="{duration: 10}">{{ permisosCount }}</span>
+                                                    </ng-template>
+                                                </h2>
+                        <p><span class="passive-view"><i class="feather icon-clock me-1"></i>Por Revisar</span></p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-sm-6 col-lg-6 col-xl-3">
+                <div class="dash-widget">
+                    <div class="dash-boxs comman-flex-center">
+                        <img src="assets/img/icons/scissor.svg" alt="">
+                    </div>
+                    <div class="dash-content dash-count">
+                        <h4>Reclutamiento</h4>
+                                                <h2>
+                                                    <ng-container *ngIf="loadingMetrics; else showReclutamiento">
+                                                        <div class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></div>
+                                                    </ng-container>
+                                                    <ng-template #showReclutamiento>
+                                                        <span class="counter-up" [countUp]="reclutamientoCount" [options]="{duration: 10}">{{ reclutamientoCount }}</span>
+                                                    </ng-template>
+                                                </h2>
+                        <p><span class="passive-view"><i class="feather icon-users me-1"></i>Procesos Activos</span></p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-sm-6 col-lg-6 col-xl-3">
+                <div class="dash-widget">
+                    <div class="dash-boxs comman-flex-center">
+                        <img src="assets/img/icons/empty-wallet.svg" alt="">
+                    </div>
+                    <div class="dash-content dash-count">
+                        <h4>Viaticos</h4>
+                                                <h2>
+                                                    <ng-container *ngIf="loadingMetrics; else showViaticos">
+                                                        <div class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></div>
+                                                    </ng-container>
+                                                    <ng-template #showViaticos>
+                                                        <span class="counter-up" [countUp]="viaticosCount" [options]="{duration: 10}">{{ viaticosCount }}</span>
+                                                    </ng-template>
+                                                </h2>
+                        <p><span class="passive-view"><i class="feather icon-briefcase me-1"></i>Por Reembolsar</span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div *ngIf="errorMetrics" class="row mt-2">
+            <div class="col-12">
+                <div class="alert alert-warning mb-0">{{ errorMetrics }}</div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12 col-md-12 col-lg-6">
+                <div class="card">
+                    <div class="card-header">
+                        <h4 class="card-title d-inline-block">Comunicados Recientes</h4>
+                        <a [routerLink]="routes.comunicadoList" class="patient-views float-end">Ver todos</a>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="comunicados-list">
+                            <div class="comunicado-item p-3 border-bottom">
+                                <div class="d-flex justify-content-between">
+                                    <h5 class="mb-1"><strong>Comunicado Importante</strong></h5>
+                                    <small class="text-muted">Hace 2 horas</small>
+                                </div>
+                                <p class="mb-0 text-muted">Se informan cambios en la política de permisos a partir del mes de enero...</p>
+                            </div>
+                            <div class="comunicado-item p-3 border-bottom">
+                                <div class="d-flex justify-content-between">
+                                    <h5 class="mb-1"><strong>Nuevas Políticas</strong></h5>
+                                    <small class="text-muted">Hace 1 día</small>
+                                </div>
+                                <p class="mb-0 text-muted">Actualización de políticas de seguridad en la empresa...</p>
+                            </div>
+                            <div class="comunicado-item p-3">
+                                <div class="d-flex justify-content-between">
+                                    <h5 class="mb-1"><strong>Capacitación Disponible</strong></h5>
+                                    <small class="text-muted">Hace 3 días</small>
+                                </div>
+                                <p class="mb-0 text-muted">Sesión de capacitación en seguridad industrial abierta para todos...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-md-12 col-lg-6">
+                <div class="card">
+                    <div class="card-header">
+                        <h4 class="card-title d-inline-block">Próximas Visitas</h4>
+                        <a [routerLink]="routes.visitasList" class="patient-views float-end">Ver todas</a>
+                    </div>
+                    <div class="card-body p-0 table-dash">
+                        <div class="table-responsive">
+                            <table class="table mb-0 border-0 custom-table">
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <div class="activity-boxs comman-flex-center">
+                                                <i class="fa fa-calendar"></i>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <h5>Visita Área de Recursos</h5>
+                                            <p class="text-muted">15 de Diciembre, 10:00 AM</p>
+                                        </td>
+                                        <td class="text-end"><span class="custom-badge status-green">Confirmada</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="activity-boxs comman-flex-center">
+                                                <i class="fa fa-calendar"></i>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <h5>Inspección de Seguridad</h5>
+                                            <p class="text-muted">18 de Diciembre, 2:00 PM</p>
+                                        </td>
+                                        <td class="text-end"><span class="custom-badge status-orange">Pendiente</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="activity-boxs comman-flex-center">
+                                                <i class="fa fa-calendar"></i>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <h5>Revisión de Inventario</h5>
+                                            <p class="text-muted">20 de Diciembre, 9:00 AM</p>
+                                        </td>
+                                        <td class="text-end"><span class="custom-badge status-gray">Programada</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12 col-md-12 col-xl-4">
+                <div class="card top-departments">
+                    <div class="card-header">
+                        <h4 class="card-title mb-0">Quejas y Reclamos</h4>
+                    </div>
+                    <div class="card-body">
+                        <div class="activity-top">
+                            <div class="activity-boxs comman-flex-center" style="background-color: #f5365c;">
+                                <i class="fa fa-exclamation-circle"></i>
+                            </div>
+                            <div class="departments-list">
+                                <h4>Crítica</h4>
+                                <p>5 Activas</p>
+                            </div>
+                        </div>
+                        <div class="activity-top">
+                            <div class="activity-boxs comman-flex-center" style="background-color: #fb6340;">
+                                <i class="fa fa-alert-circle"></i>
+                            </div>
+                            <div class="departments-list">
+                                <h4>Alta Prioridad</h4>
+                                <p>8 Pendientes</p>
+                            </div>
+                        </div>
+                        <div class="activity-top">
+                            <div class="activity-boxs comman-flex-center" style="background-color: #ffc107;">
+                                <i class="fa fa-info-circle"></i>
+                            </div>
+                            <div class="departments-list">
+                                <h4>Media Prioridad</h4>
+                                <p>12 Registradas</p>
+                            </div>
+                        </div>
+                        <div class="activity-top">
+                            <div class="activity-boxs comman-flex-center" style="background-color: #17a2b8;">
+                                <i class="fa fa-check-circle"></i>
+                            </div>
+                            <div class="departments-list">
+                                <h4>Resueltas</h4>
+                                <p>24 Este Mes</p>
+                            </div>
+                        </div>
+                        <div class="activity-top mb-0">
+                            <div class="activity-boxs comman-flex-center" style="background-color: #6c757d;">
+                                <i class="fa fa-eye-slash"></i>
+                            </div>
+                            <div class="departments-list">
+                                <h4>En Revisión</h4>
+                                <p>3 Pendientes</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-md-12  col-xl-8">
+                <div class="card">
+                    <div class="card-header">
+                        <h4 class="card-title d-inline-block">Tareas Asignadas y Actividades</h4>
+                        <a [routerLink]="routes.adminDashboard" class="patient-views float-end">Ver más</a>
+                    </div>
+                    <div class="card-body p-0 table-dash">
+                        <div class="table-responsive">
+                            <table class="table mb-0 border-0 datatable custom-table">
+                                <thead>
+                                    <tr>
+                                        <th>Descripción</th>
+                                        <th>Módulo</th>
+                                        <th>Fecha Límite</th>
+                                        <th>Estado</th>
+                                        <th></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <h5>Revisar solicitud de permiso</h5>
+                                            <p class="text-muted">Pendiente de aprobación</p>
+                                        </td>
+                                        <td><span class="badge bg-light-primary">Permisos</span></td>
+                                        <td>15 Dic 2025</td>
+                                        <td><button class="custom-badge status-orange">Urgente</button></td>
+                                        <td class="text-end">
+                                            <div class="dropdown dropdown-action">
+                                                <a href="javascript:void(0);" class="action-icon dropdown-toggle"
+                                                    data-bs-toggle="dropdown" aria-expanded="false"><i
+                                                        class="fa fa-ellipsis-v"></i></a>
+                                                <div class="dropdown-menu dropdown-menu-end">
+                                                    <a class="dropdown-item" href="javascript:void(0);"><i
+                                                            class="fa-solid fa-check m-r-5"></i> Aprobar</a>
+                                                    <a class="dropdown-item" href="javascript:void(0);"><i
+                                                            class="fa-solid fa-times m-r-5"></i> Rechazar</a>
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <h5>Atender incidencia #127</h5>
+                                            <p class="text-muted">Problema reportado en sistema</p>
+                                        </td>
+                                        <td><span class="badge bg-light-danger">Incidencias</span></td>
+                                        <td>14 Dic 2025</td>
+                                        <td><button class="custom-badge status-red">Crítica</button></td>
+                                        <td class="text-end">
+                                            <div class="dropdown dropdown-action">
+                                                <a href="javascript:void(0);" class="action-icon dropdown-toggle"
+                                                    data-bs-toggle="dropdown" aria-expanded="false"><i
+                                                        class="fa fa-ellipsis-v"></i></a>
+                                                <div class="dropdown-menu dropdown-menu-end">
+                                                    <a class="dropdown-item" href="javascript:void(0);"><i
+                                                            class="fa-solid fa-eye m-r-5"></i> Ver Detalle</a>
+                                                    <a class="dropdown-item" href="javascript:void(0);"><i
+                                                            class="fa-solid fa-check m-r-5"></i> Resolver</a>
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <h5>Procesar solicitud de reclutamiento</h5>
+                                            <p class="text-muted">Candidatos en etapa de entrevista</p>
+                                        </td>
+                                        <td><span class="badge bg-light-success">Reclutamiento</span></td>
+                                        <td>20 Dic 2025</td>
+                                        <td><button class="custom-badge status-green">En Progreso</button></td>
+                                        <td class="text-end">
+                                            <div class="dropdown dropdown-action">
+                                                <a href="javascript:void(0);" class="action-icon dropdown-toggle"
+                                                    data-bs-toggle="dropdown" aria-expanded="false"><i
+                                                        class="fa fa-ellipsis-v"></i></a>
+                                                <div class="dropdown-menu dropdown-menu-end">
+                                                    <a class="dropdown-item" href="javascript:void(0);"><i
+                                                            class="fa-solid fa-eye m-r-5"></i> Ver Candidatos</a>
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12 col-xl-12">
+                <div class="card">
+                    <div class="card-header pb-0">
+                        <h4 class="card-title d-inline-block">Empleados Bajo Mi Supervisión</h4>
+                        <a [routerLink]="routes.usuarioList" class="float-end patient-views">Ver todos</a>
+                    </div>
+                    <div class="card-block table-dash">
+                        <div class="table-responsive">
+                            <table matSort (matSortChange)="sortData($event)"
+                                class="table mb-0 border-0 datatable custom-table">
+                                <thead>
+                                    <tr>
+                                        <th mat-sort-header="checkbox">
+                                            <div class="form-check check-tables">
+                                                <input class="form-check-input" type="checkbox" value="something">
+                                            </div>
+                                        </th>
+                                        <th mat-sort-header="no">No</th>
+                                        <th mat-sort-header="nombre">Nombre</th>
+                                        <th mat-sort-header="cargo">Cargo</th>
+                                        <th mat-sort-header="departamento">Departamento</th>
+                                        <th mat-sort-header="estado">Estado</th>
+                                        <th></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <div class="form-check check-tables">
+                                                <input class="form-check-input" type="checkbox" value="something">
+                                            </div>
+                                        </td>
+                                        <td>01</td>
+                                        <td class="table-image">
+                                            <img width="28" height="28" class="rounded-circle" src="assets/img/avatar-01.jpg" alt="">
+                                            <h2>Carlos Martínez</h2>
+                                        </td>
+                                        <td>Asistente Administrativo</td>
+                                        <td>Recursos Humanos</td>
+                                        <td><button class="custom-badge status-green">Activo</button></td>
+                                        <td class="text-end">
+                                            <div class="dropdown dropdown-action">
+                                                <a href="javascript:void(0);" class="action-icon dropdown-toggle"
+                                                    data-bs-toggle="dropdown" aria-expanded="false"><i
+                                                        class="fa fa-ellipsis-v"></i></a>
+                                                <div class="dropdown-menu dropdown-menu-end">
+                                                    <a class="dropdown-item" href="javascript:void(0);"><i
+                                                            class="fa-solid fa-eye m-r-5"></i> Ver Perfil</a>
+                                                    <a class="dropdown-item" href="javascript:void(0);"><i
+                                                            class="fa-solid fa-pen-to-square m-r-5"></i> Editar</a>
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="form-check check-tables">
+                                                <input class="form-check-input" type="checkbox" value="something">
+                                            </div>
+                                        </td>
+                                        <td>02</td>
+                                        <td class="table-image">
+                                            <img width="28" height="28" class="rounded-circle" src="assets/img/avatar-02.jpg" alt="">
+                                            <h2>María García</h2>
+                                        </td>
+                                        <td>Especialista en Nómina</td>
+                                        <td>Recursos Humanos</td>
+                                        <td><button class="custom-badge status-green">Activo</button></td>
+                                        <td class="text-end">
+                                            <div class="dropdown dropdown-action">
+                                                <a href="javascript:void(0);" class="action-icon dropdown-toggle"
+                                                    data-bs-toggle="dropdown" aria-expanded="false"><i
+                                                        class="fa fa-ellipsis-v"></i></a>
+                                                <div class="dropdown-menu dropdown-menu-end">
+                                                    <a class="dropdown-item" href="javascript:void(0);"><i
+                                                            class="fa-solid fa-eye m-r-5"></i> Ver Perfil</a>
+                                                    <a class="dropdown-item" href="javascript:void(0);"><i
+                                                            class="fa-solid fa-pen-to-square m-r-5"></i> Editar</a>
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="form-check check-tables">
+                                                <input class="form-check-input" type="checkbox" value="something">
+                                            </div>
+                                        </td>
+                                        <td>03</td>
+                                        <td class="table-image">
+                                            <img width="28" height="28" class="rounded-circle" src="assets/img/avatar-03.jpg" alt="">
+                                            <h2>Juan Rodríguez</h2>
+                                        </td>
+                                        <td>Coordinador de Seguridad</td>
+                                        <td>Seguridad</td>
+                                        <td><button class="custom-badge status-gray">Permiso</button></td>
+                                        <td class="text-end">
+                                            <div class="dropdown dropdown-action">
+                                                <a href="javascript:void(0);" class="action-icon dropdown-toggle"
+                                                    data-bs-toggle="dropdown" aria-expanded="false"><i
+                                                        class="fa fa-ellipsis-v"></i></a>
+                                                <div class="dropdown-menu dropdown-menu-end">
+                                                    <a class="dropdown-item" href="javascript:void(0);"><i
+                                                            class="fa-solid fa-eye m-r-5"></i> Ver Perfil</a>
+                                                    <a class="dropdown-item" href="javascript:void(0);"><i
+                                                            class="fa-solid fa-pen-to-square m-r-5"></i> Editar</a>
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
